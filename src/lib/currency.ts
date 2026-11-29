@@ -9,7 +9,7 @@ export type Currency = "USD" | "NGN";
 // form is exact. A $3.85m ask renders as $3.85m; a price that does not divide
 // cleanly (e.g. $4,853,000) falls back to the full comma string rather than
 // misrepresenting the asking price. Never cents.
-function compact(symbol: string, value: number): string {
+export function compactPrice(symbol: string, value: number): string {
   const exact = (n: number) => Math.abs(n - Math.round(n * 100) / 100) < 1e-9;
   const strip = (n: number) => (Math.round(n * 100) / 100).toString();
   if (value >= 1_000_000_000 && exact(value / 1_000_000_000)) return `${symbol}${strip(value / 1_000_000_000)}bn`;
@@ -33,10 +33,10 @@ export function formatConvertedPrice(
   const nativeIsNgn = (listingCurrency ?? "USD").toUpperCase().includes("NGN") || (listingCurrency ?? "").includes("₦");
   if (nativeIsNgn) {
     return currency === "NGN"
-      ? compact("₦", priceValue)
-      : compact("$", Math.round(priceValue / NGN_PER_USD));
+      ? compactPrice("₦", priceValue)
+      : compactPrice("$", Math.round(priceValue / NGN_PER_USD));
   }
   return currency === "NGN"
-    ? compact("₦", Math.round(priceValue * NGN_PER_USD))
-    : compact("$", priceValue);
+    ? compactPrice("₦", Math.round(priceValue * NGN_PER_USD))
+    : compactPrice("$", priceValue);
 }
