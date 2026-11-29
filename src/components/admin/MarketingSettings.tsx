@@ -69,6 +69,7 @@ export default function MarketingSettings() {
     resendFrom: "",
   });
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
 
@@ -87,7 +88,7 @@ export default function MarketingSettings() {
         setLoading(false);
       })
       .catch(() => {
-        setError("Failed to load marketing settings.");
+        setLoadFailed(true);
         setLoading(false);
       });
   }, []);
@@ -119,6 +120,22 @@ export default function MarketingSettings() {
     return (
       <div className="flex items-center gap-3 text-muted py-8">
         <Loader2 size={18} className="animate-spin" /> Loading marketing settings…
+      </div>
+    );
+  }
+
+  // Never render the form when values are unknown — saving a blank form
+  // would delete every configured pixel.
+  if (loadFailed) {
+    return (
+      <div className="py-8 space-y-3">
+        <p className="text-sm text-red-400">Could not load current marketing settings.</p>
+        <button
+          onClick={() => window.location.reload()}
+          className="text-sm text-gold hover:underline"
+        >
+          Reload the page to try again
+        </button>
       </div>
     );
   }
