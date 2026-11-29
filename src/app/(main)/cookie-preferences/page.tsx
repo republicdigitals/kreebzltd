@@ -1,3 +1,5 @@
+import CookiePreferencesControls from "@/components/CookiePreferencesControls";
+
 export const metadata = {
   title: "Cookie Preferences - Kreebz Ltd",
   description: "Cookie preferences and policy for Kreebz Ltd.",
@@ -37,8 +39,9 @@ export default function CookiePreferencesPage() {
           </ul>
 
           <h2 className="font-serif text-2xl mt-12 mb-6 text-off-white border-b border-border pb-4">4. Manage Your Preferences</h2>
+          <CookiePreferencesControls />
           <p className="mb-4">
-            You can manage your cookies preferences by changing your browser settings to block or delete cookies. To find out more about cookies, including how to see what cookies have been set and how to manage and delete them, visit wikipedia.org, www.allaboutcookies.org, or your browser&apos;s help pages.
+            You can also manage cookies by changing your browser settings to block or delete them. To find out more about cookies, including how to see what cookies have been set and how to manage and delete them, visit wikipedia.org, www.allaboutcookies.org, or your browser&apos;s help pages.
           </p>
         </div>
       </div>
