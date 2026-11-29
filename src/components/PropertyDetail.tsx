@@ -197,7 +197,7 @@ export default function PropertyDetail({ property, nextProperty, projectClips, p
             </span>
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/20" />
 
         <button
           onClick={() => router.back()}
@@ -213,11 +213,11 @@ export default function PropertyDetail({ property, nextProperty, projectClips, p
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
           >
-            <p className="eyebrow text-gold-light mb-4 flex items-center gap-3">
-              <MapPin size={13} strokeWidth={1.5} />
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/75 mb-4 flex items-center gap-3">
+              <span className="block w-2 h-2 bg-[#f96300] shrink-0" aria-hidden="true" />
               {property.neighbourhood} &mdash; {property.city}
             </p>
-            <h1 className="display-serif text-white max-w-4xl">{displayAddress}</h1>
+            <h1 className="font-editorial font-light text-white text-[clamp(2.2rem,5.2vw,4.25rem)] leading-[1.04] tracking-[-0.01em] max-w-4xl">{displayAddress}</h1>
           </motion.div>
         </div>
 
