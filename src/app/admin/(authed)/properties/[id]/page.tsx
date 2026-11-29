@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { ArrowLeft, Save, Loader2, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
+import { AMENITY_CATALOG, amenityKey } from "@/lib/amenities";
 import MediaUploader, { MediaItem } from "@/components/admin/MediaUploader";
 import FloorPlanUploader, { FloorPlanRow as FPR } from "@/components/admin/FloorPlanUploader";
 
@@ -132,7 +133,7 @@ export default function PropertyEditor() {
   const [media, setMedia] = useState<MediaItem[]>([]);
   const [rooms, setRooms] = useState<RoomRow[]>([]);
   const [floorPlans, setFloorPlans] = useState<FloorPlanRow[]>([]);
-  const [amenitiesText, setAmenitiesText] = useState("");
+  const [amenityKeys, setAmenityKeys] = useState<string[]>([]);
   const [inclusionsText, setInclusionsText] = useState("");
   const [exclusionsText, setExclusionsText] = useState("");
   const [projects, setProjects] = useState<ProjectOption[]>([]);
@@ -186,7 +187,7 @@ export default function PropertyEditor() {
             if (Array.isArray(data.floorPlans)) {
               setFloorPlans(data.floorPlans);
             }
-            if (Array.isArray(data.amenities)) setAmenitiesText(data.amenities.join("\n"));
+            if (Array.isArray(data.amenities)) setAmenityKeys(data.amenities.map((a: string) => amenityKey(a) ?? a));
             if (Array.isArray(data.inclusions)) setInclusionsText(data.inclusions.join("\n"));
             if (Array.isArray(data.exclusions)) setExclusionsText(data.exclusions.join("\n"));
           } else {
@@ -222,7 +223,7 @@ export default function PropertyEditor() {
       const cleanRooms = rooms.filter(r => r.heading.trim() || r.body.trim());
       const toLines = (t: string) => t.split("\n").map(l => l.trim()).filter(Boolean);
       const listData = {
-        amenities: toLines(amenitiesText),
+        amenities: amenityKeys,
         inclusions: toLines(inclusionsText),
         exclusions: toLines(exclusionsText),
       };
@@ -653,12 +654,44 @@ export default function PropertyEditor() {
             <h3 className="text-lg font-medium text-neutral-900">Amenities & inclusions</h3>
             <p className="text-sm text-neutral-500">What the home comes with — and what it does not.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-neutral-700">Amenities</label>
-              <textarea value={amenitiesText} onChange={(e) => setAmenitiesText(e.target.value)} rows={4} className="w-full bg-white border border-neutral-300 focus:border-neutral-900 rounded-lg px-4 py-3 text-neutral-900 transition-colors resize-none" placeholder="Pool&#10;Gym&#10;Smart home" />
-              <p className="text-xs text-neutral-400">One item per line.</p>
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-neutral-700">Amenities — tick everything the home has</label>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+              {AMENITY_CATALOG.map(({ key, label, Icon }) => {
+                const checked = amenityKeys.includes(key);
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setAmenityKeys(checked ? amenityKeys.filter((k) => k !== key) : [...amenityKeys, key])}
+                    aria-pressed={checked}
+                    className={`flex items-center gap-2 border rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${
+                      checked ? "border-neutral-900 bg-neutral-900 text-white" : "border-neutral-300 bg-white text-neutral-700 hover:border-neutral-500"
+                    }`}
+                  >
+                    <Icon className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+                    <span>{label}</span>
+                  </button>
+                );
+              })}
+              {/* Uncatalogued legacy/custom entries — preserved so editing never
+                  silently erases data; removable individually. */}
+              {amenityKeys.filter((k) => !AMENITY_CATALOG.some((c) => c.key === k)).map((k) => (
+                <span key={k} className="flex items-center gap-2 border border-dashed border-neutral-400 rounded-lg px-3 py-2.5 text-sm text-neutral-600">
+                  <span>{k}</span>
+                  <button
+                    type="button"
+                    aria-label={`Remove ${k}`}
+                    onClick={() => setAmenityKeys(amenityKeys.filter((x) => x !== k))}
+                    className="text-neutral-400 hover:text-red-600"
+                  >
+                    ×
+                  </button>
+                </span>
+              ))}
             </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
               <label className="text-sm font-medium text-neutral-700">Inclusions</label>
               <textarea value={inclusionsText} onChange={(e) => setInclusionsText(e.target.value)} rows={4} className="w-full bg-white border border-neutral-300 focus:border-neutral-900 rounded-lg px-4 py-3 text-neutral-900 transition-colors resize-none" placeholder="Kitchen appliances&#10;Generator" />

@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Property } from "@/data/properties";
+import { amenityDef, completionLabel } from "@/lib/amenities";
 import { getProjectBySlug } from "@/data/projects";
 import Button from "./ui/Button";
 import FloorPlanViewer from "./FloorPlanViewer";
@@ -437,7 +438,7 @@ export default function PropertyDetail({ property, nextProperty, projectClips, p
         const legalRows = [
           property.titleStatus && { label: "Title", value: property.titleStatus },
           property.tenure && { label: "Tenure", value: property.tenure },
-          property.completionStatus && { label: "Completion", value: property.completionStatus },
+          property.completionStatus && { label: "Completion", value: completionLabel(property.completionStatus) },
           property.handoverDate && { label: "Handover", value: property.handoverDate },
           property.availabilityNote && { label: "Availability", value: property.availabilityNote },
           property.inspectionInfo && { label: "Inspections", value: property.inspectionInfo },
@@ -460,14 +461,32 @@ export default function PropertyDetail({ property, nextProperty, projectClips, p
                     {lists.map((list) => (
                       <div key={list.title}>
                         <h3 className="eyebrow text-gold mb-5">{list.title}</h3>
-                        <ul className="space-y-2.5">
-                          {list.items.map((item) => (
-                            <li key={item} className="flex items-start gap-3 text-body text-off-white/85">
-                              <span className="mt-2 w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
+                        {list.title === "Amenities" ? (
+                          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
+                            {list.items.map((item) => {
+                              const def = amenityDef(item);
+                              return (
+                                <li key={item} className="flex items-center gap-3 text-body text-off-white/85">
+                                  {def ? (
+                                    <def.Icon size={16} strokeWidth={1.5} className="text-gold shrink-0" />
+                                  ) : (
+                                    <span className="w-4 flex justify-center shrink-0"><span className="w-1.5 h-1.5 rounded-full bg-gold" /></span>
+                                  )}
+                                  {def ? def.label : item}
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        ) : (
+                          <ul className="space-y-2.5">
+                            {list.items.map((item) => (
+                              <li key={item} className="flex items-start gap-3 text-body text-off-white/85">
+                                <span className="mt-2 w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </div>
                     ))}
                   </div>
