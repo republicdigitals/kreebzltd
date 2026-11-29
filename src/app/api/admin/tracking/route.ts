@@ -65,30 +65,48 @@ export async function PUT(request: NextRequest) {
     return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
   }
 
+  // Validate every provided field before writing anything — a rejected
+  // save must never leave half the form applied.
+  const writes: Array<{ key: Key; value: string | null }> = [];
+
   for (const [field, key] of Object.entries(FIELD_MAP)) {
     const value = (parsed.data as Record<string, string | undefined>)[field];
     if (value === undefined) continue;
 
     const trimmed = value.trim();
     if (trimmed === "") {
-      await prisma.serverConfig.deleteMany({ where: { key } });
+      writes.push({ key, value: null });
       continue;
     }
 
     if (key === "RESEND_FROM") {
-      // Display-name + address form; no whitespace control characters
-      if (/[\r\n<>]/.test(trimmed.replace(/<[^>]+>/, ""))) {
-        return NextResponse.json({ error: `Invalid value for ${field}` }, { status: 400 });
+      // Either a bare address or "Display Name <address>"; anything else
+      // (including a missing @) makes Resend reject every alert.
+      const bare = /^[^<>@\s]+@[^<>@\s]+\.[^<>@\s]+$/.test(trimmed);
+      const named = /^[^<>\r\n]+<[^<>@\s]+@[^<>@\s]+\.[^<>@\s]+>$/.test(trimmed);
+      if (!bare && !named) {
+        return NextResponse.json(
+          { error: "Sender must be an address like alerts@kreebzltd.com or a name with address like Kreebz <alerts@kreebzltd.com>" },
+          { status: 400 }
+        );
       }
     } else if (!PATTERNS[key as Exclude<Key, "RESEND_FROM">].test(trimmed)) {
       return NextResponse.json({ error: `Invalid value for ${field}` }, { status: 400 });
     }
 
-    await prisma.serverConfig.upsert({
-      where: { key },
-      update: { value: trimmed },
-      create: { key, value: trimmed },
-    });
+    writes.push({ key, value: trimmed });
+  }
+
+  for (const write of writes) {
+    if (write.value === null) {
+      await prisma.serverConfig.deleteMany({ where: { key: write.key } });
+    } else {
+      await prisma.serverConfig.upsert({
+        where: { key: write.key },
+        update: { value: write.value },
+        create: { key: write.key, value: write.value },
+      });
+    }
   }
 
   return NextResponse.json({ success: true });
