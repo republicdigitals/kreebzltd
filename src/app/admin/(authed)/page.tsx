@@ -35,6 +35,7 @@ export default async function AdminDashboard() {
     totalBookings,
     recentBookings,
     newLeads,
+    newLeadCount,
   ] = await Promise.all([
     getAdminProperties(),
     prisma.lead.count(),
@@ -54,6 +55,7 @@ export default async function AdminDashboard() {
       take: 5,
       select: { id: true, name: true, interest: true, createdAt: true },
     }),
+    prisma.lead.count({ where: { status: "New" } }),
   ]);
 
   const activeProperties = properties.filter((p: Property) => p.publicationStatus !== "ARCHIVED");
@@ -79,7 +81,7 @@ export default async function AdminDashboard() {
     alerts.push({
       href: "/admin/leads",
       tone: "warn",
-      title: `${newLeads.length} new lead${newLeads.length !== 1 ? "s" : ""} awaiting first response`,
+      title: `${newLeadCount} new lead${newLeadCount !== 1 ? "s" : ""} awaiting first response`,
       detail: `Latest: ${newLeads[0].name} — ${newLeads[0].interest.replace(/-/g, " ")}`,
     });
   }
