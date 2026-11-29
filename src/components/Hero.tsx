@@ -87,9 +87,9 @@ export default function Hero({
           animate={{ opacity: 1 }}
           transition={{ duration: 1.1, delay: 0.4 }}
           className="relative mt-12 lg:mt-8"
-          aria-hidden="true"
         >
           <svg
+            aria-hidden="true"
             viewBox="0 0 1200 260"
             className="block w-full h-auto text-black/80"
             fill="none"
