@@ -75,10 +75,13 @@ export default function MediaLibraryPage() {
         credentials: "same-origin",
         body: JSON.stringify({ name: item.name }),
       });
-      if (!res.ok) throw new Error();
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        throw new Error(data?.error || "Failed to delete file.");
+      }
       setItems((prev) => prev.filter((i) => i.name !== item.name));
-    } catch {
-      setError("Failed to delete file.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to delete file.");
     } finally {
       setDeleting(null);
     }
