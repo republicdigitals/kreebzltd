@@ -287,15 +287,16 @@ export default function PropertyDetail({ property, nextProperty, projectClips, p
               {specRows.map((row) => (
                 <div
                   key={row.label}
-                  className="flex items-center justify-between gap-4 py-4 border-b border-border last:border-b-0"
+                  className="flex items-baseline justify-between gap-6 py-4 border-b border-border last:border-b-0"
                 >
-                  <span className="flex items-center gap-3">
-                    <row.icon size={16} strokeWidth={1.5} className="text-muted shrink-0" />
-                    <span className="eyebrow text-gold">{row.label}</span>
+                  <span className="text-[11px] uppercase tracking-[0.14em] text-muted shrink-0">
+                    {row.label}
                   </span>
                   <span
-                    className={`font-sans font-bold text-right ${
-                      row.highlight ? "text-gold text-lg" : "text-off-white"
+                    className={`text-right ${
+                      row.highlight
+                        ? "font-serif font-light text-off-white text-xl"
+                        : "font-sans font-medium text-off-white text-sm"
                     }`}
                   >
                     {row.value}

@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
-import { formatConvertedPrice, type Currency } from "@/lib/currency";
+import { formatConvertedPrice, cleanPriceString, type Currency } from "@/lib/currency";
 
 interface CurrencyContextValue {
   currency: Currency;
@@ -43,7 +43,7 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
       if (priceValue != null && priceValue > 0) {
         return formatConvertedPrice(priceValue, currency, listingCurrency);
       }
-      return fallback;
+      return cleanPriceString(fallback);
     },
     [currency]
   );
