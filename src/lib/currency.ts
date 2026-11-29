@@ -5,17 +5,17 @@ export const NGN_PER_USD = 1500;
 
 export type Currency = "USD" | "NGN";
 
-// Luxury compact notation: $4.8m, $215k, ₦7.2bn. Never cents, never long
-// comma strings — that is how prime brokerages write prices.
+// Luxury compact notation: $4.8m, $215k, ₦7.2bn — but only when the compact
+// form is exact. A $3.85m ask renders as $3.85m; a price that does not divide
+// cleanly (e.g. $4,853,000) falls back to the full comma string rather than
+// misrepresenting the asking price. Never cents.
 function compact(symbol: string, value: number): string {
-  if (value >= 1_000_000_000) return `${symbol}${trimDecimal(value / 1_000_000_000)}bn`;
-  if (value >= 1_000_000) return `${symbol}${trimDecimal(value / 1_000_000)}m`;
-  if (value >= 1_000) return `${symbol}${Math.round(value / 1_000)}k`;
+  const exact = (n: number) => Math.abs(n - Math.round(n * 100) / 100) < 1e-9;
+  const strip = (n: number) => (Math.round(n * 100) / 100).toString();
+  if (value >= 1_000_000_000 && exact(value / 1_000_000_000)) return `${symbol}${strip(value / 1_000_000_000)}bn`;
+  if (value >= 1_000_000 && exact(value / 1_000_000)) return `${symbol}${strip(value / 1_000_000)}m`;
+  if (value >= 1_000 && value % 1000 === 0) return `${symbol}${value / 1000}k`;
   return `${symbol}${value.toLocaleString()}`;
-}
-
-function trimDecimal(n: number): string {
-  return (Math.round(n * 10) / 10).toString();
 }
 
 // Strip trailing ".00" cents from stored display strings ("$4,800,000.00").
