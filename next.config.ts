@@ -12,6 +12,9 @@ const scriptSrc = [
   "https://www.googletagmanager.com",
   "https://www.google-analytics.com",
   "https://maps.googleapis.com",
+  "https://connect.facebook.net",
+  "https://analytics.tiktok.com",
+  "https://static.ads-twitter.com",
 ].join(" ");
 
 const csp = [
@@ -19,8 +22,8 @@ const csp = [
   `script-src ${scriptSrc}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com",
   "font-src 'self' https://fonts.gstatic.com https://cdn.fontshare.com data:",
-  "img-src 'self' data: blob: https://*.supabase.co https://*.supabase.in https://images.unsplash.com https://www.google-analytics.com https://www.googletagmanager.com",
-  "connect-src 'self' https://*.supabase.co https://*.supabase.in wss://*.supabase.co https://www.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://api.paystack.co https://checkout.paystack.com",
+  "img-src 'self' data: blob: https://*.supabase.co https://*.supabase.in https://images.unsplash.com https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com https://analytics.tiktok.com https://analytics.twitter.com https://t.co",
+  "connect-src 'self' https://*.supabase.co https://*.supabase.in wss://*.supabase.co https://www.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://api.paystack.co https://checkout.paystack.com https://www.facebook.com https://analytics.tiktok.com https://analytics.twitter.com https://px.ads.twitter.com https://t.co",
   "media-src 'self' https://*.supabase.co https://*.supabase.in",
   "frame-src 'self' https://www.google.com https://checkout.paystack.com https://js.paystack.co",
   "child-src 'self' https://www.google.com https://checkout.paystack.com https://js.paystack.co",

@@ -4,6 +4,7 @@ import prisma from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth-guard";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
 import { createLeadSchema } from "@/lib/validations/lead";
+import { sendLeadNotification } from "@/lib/notify";
 
 /**
  * GET /api/leads
@@ -81,6 +82,22 @@ export async function POST(request: NextRequest) {
         landingPage: data.landingPage ?? null,
         status: "New",
       },
+    });
+
+    // Awaited so serverless does not freeze the send; the helper itself
+    // never throws, so a broken email pipeline cannot lose the lead.
+    await sendLeadNotification({
+      kind: "lead",
+      name: lead.name,
+      email: lead.email,
+      phone: lead.phone,
+      interest: lead.interest,
+      message: lead.message,
+      utmSource: lead.utmSource,
+      utmMedium: lead.utmMedium,
+      utmCampaign: lead.utmCampaign,
+      referrer: lead.referrer,
+      landingPage: lead.landingPage,
     });
 
     return NextResponse.json(lead, { status: 201 });
