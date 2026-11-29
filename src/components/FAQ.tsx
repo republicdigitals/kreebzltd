@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Minus } from "lucide-react";
+import { Plus, Minus, ArrowRight } from "lucide-react";
 
 export interface FaqItem {
   question: string;
@@ -50,47 +51,63 @@ export default function FAQ({
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="py-24 bg-obsidian-light border-y border-border">
-      <div className="max-w-[800px] mx-auto px-6 lg:px-12">
-        <div className="text-center mb-16">
-          <h2 className="display-serif-sm text-off-white mb-4">{heading}</h2>
-          <p className="uppercase tracking-[0.2em] text-[10px] text-muted">{eyebrow}</p>
-        </div>
+    <section className="py-20 lg:py-28 bg-white border-b border-black/10">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-4 lg:sticky lg:top-28">
+            <p className="eyebrow text-[#f96300] mb-4">{eyebrow}</p>
+            <h2 className="display-serif-sm text-black">{heading}</h2>
+            <p className="mt-4 text-sm leading-relaxed text-black/60 max-w-xs">
+              Direct answers for buyers, diaspora investors, and asset owners.
+            </p>
+            <Link
+              href="/contact"
+              className="mt-6 inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-black hover:text-[#f96300] transition-colors"
+            >
+              <span>Speak with a principal</span>
+              <ArrowRight size={14} strokeWidth={1.5} />
+            </Link>
+          </div>
 
-        <div className="space-y-4">
-          {items.map((faq, i) => {
-            const isOpen = openIndex === i;
-            return (
-              <div 
-                key={faq.question} 
-                className={`border border-border rounded-lg overflow-hidden transition-colors duration-300 ${isOpen ? 'bg-obsidian border-border-strong' : 'bg-transparent'}`}
-              >
-                <button
-                  onClick={() => setOpenIndex(isOpen ? null : i)}
-                  className="w-full flex items-center justify-between p-6 text-left focus:outline-none"
+          <div className="lg:col-span-8 border-t border-black/15">
+            {items.map((faq, i) => {
+              const isOpen = openIndex === i;
+              return (
+                <div
+                  key={faq.question}
+                  className="border-b border-black/12 transition-colors duration-200"
                 >
-                  <span className="font-sans font-medium text-lg text-off-white pr-8">{faq.question}</span>
-                  <div className={`shrink-0 w-8 h-8 rounded-full border flex items-center justify-center transition-colors ${isOpen ? 'border-off-white text-off-white' : 'border-border-strong text-muted'}`}>
-                    {isOpen ? <Minus size={16} /> : <Plus size={16} />}
-                  </div>
-                </button>
-                <AnimatePresence>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                    >
-                      <div className="px-6 pb-6 pt-0 text-muted leading-relaxed">
-                        {faq.answer}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
+                  <button
+                    onClick={() => setOpenIndex(isOpen ? null : i)}
+                    aria-expanded={isOpen}
+                    className="w-full flex items-center justify-between py-6 text-left focus:outline-none group"
+                  >
+                    <span className="font-sans font-medium text-[17px] lg:text-[18px] text-black group-hover:text-[#f96300] transition-colors pr-8">
+                      {faq.question}
+                    </span>
+                    <span className={`shrink-0 w-7 h-7 border flex items-center justify-center transition-colors ${isOpen ? 'border-black bg-black text-white' : 'border-black/25 text-black/60 group-hover:border-black group-hover:text-black'}`}>
+                      {isOpen ? <Minus size={14} /> : <Plus size={14} />}
+                    </span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: "easeInOut" }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pb-6 pr-10 text-[15px] text-black/65 leading-relaxed max-w-2xl">
+                          {faq.answer}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

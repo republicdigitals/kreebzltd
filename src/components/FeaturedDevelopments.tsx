@@ -12,7 +12,7 @@ export default function FeaturedDevelopments({ projects }: FeaturedDevelopmentsP
   if (featured.length === 0) return null;
 
   return (
-    <section className="border-t border-black/10 py-20 lg:py-28">
+    <section id="developments" className="border-b border-black/10 bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
         <div className="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end lg:mb-14">
           <div>

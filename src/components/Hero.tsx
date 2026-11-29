@@ -1,14 +1,23 @@
-"use client";
+const PRACTICE_INDEX = [
+  { num: "01", label: "Private Residences", detail: "Ikoyi & Banana Island" },
+  { num: "02", label: "Developments", detail: "Bourdillon · 12 Homes" },
+  { num: "03", label: "Private Aviation", detail: "On-Demand Charter" },
+] as const;
 
-import { motion, useReducedMotion } from "framer-motion";
+const CHAPTERS = [
+  { num: "01", label: "The Standard", href: "#standard" },
+  { num: "02", label: "Portfolio", href: "#portfolio" },
+  { num: "03", label: "Developments", href: "#developments" },
+  { num: "04", label: "Services", href: "#services" },
+] as const;
 
 /**
- * Typography-led editorial hero — deliberately no photography, video,
- * drawings or buttons. The statement is the design; the only ask is
- * that you scroll into the rest of the page.
+ * Institutional obsidian editorial hero — pure typography, structured practice
+ * ledger, and a clear scroll invitation into the page below. No CGI media,
+ * no drawings, no competing CTA buttons.
  */
 export default function Hero({
-  eyebrow = "Kreebz Ltd * Lagos",
+  eyebrow = "Kreebz Ltd · Lagos",
   title = "The right property. None of the hard part.",
   subtitle = "A private practice for homes, management and aviation — for people who would rather be advised than sold to.",
 }: {
@@ -16,84 +25,121 @@ export default function Hero({
   title?: string;
   subtitle?: string;
 }) {
-  const reduceMotion = useReducedMotion();
-  const ease = [0.23, 1, 0.32, 1] as const;
-
-  // First sentence sets roman; the rest answers in italic — a deliberate
-  // two-part rhythm. Falls back to all-roman when there is one sentence.
+  // First sentence sets crisp white roman; the counter-statement answers in italic.
   const splitAt = title.indexOf(". ");
   const roman = splitAt > 0 ? title.slice(0, splitAt + 1) : title;
   const italic = splitAt > 0 ? title.slice(splitAt + 2) : "";
 
   return (
-    <section id="hero" className="relative overflow-hidden border-b border-black bg-white text-black">
-      <div className="flex min-h-[100svh] flex-col px-6 pt-[calc(var(--nav-height-mobile)+32px)] sm:px-10 lg:pt-[calc(var(--nav-height-desktop)+48px)] lg:px-12">
+    <section
+      id="hero"
+      className="relative overflow-hidden bg-[#0a0a0a] text-white border-b border-white/10"
+    >
+      {/* Subtle architectural column grid — pure structural framing */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 mx-auto max-w-[1400px] px-6 lg:px-12"
+      >
+        <div className="grid h-full grid-cols-4 lg:grid-cols-12">
+          <div className="border-l border-white/[0.05] lg:col-span-4" />
+          <div className="border-l border-white/[0.05] lg:col-span-4" />
+          <div className="border-l border-white/[0.05] hidden lg:block lg:col-span-4 border-r" />
+        </div>
+      </div>
 
-        {/* Eyebrow with hairline */}
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease }}
-          className="flex items-center gap-5"
-        >
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#f96300] min-w-0">
-            {eyebrow}
+      <div className="relative mx-auto flex min-h-[100svh] max-w-[1400px] flex-col px-6 pt-[calc(var(--nav-height-mobile)+28px)] lg:px-12 lg:pt-[calc(var(--nav-height-desktop)+44px)]">
+        {/* Top institutional metadata strip */}
+        <div className="hero-enter flex items-center justify-between gap-4 border-b border-white/12 pb-5">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="h-1.5 w-1.5 shrink-0 bg-[#f96300]" aria-hidden="true" />
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/85 min-w-0 break-words">
+              {eyebrow}
+            </p>
+          </div>
+          <p className="hidden sm:block text-[10px] font-medium uppercase tracking-[0.22em] text-white/45 shrink-0">
+            Ikoyi · Banana Island · Victoria Island
           </p>
-          <span className="h-px flex-1 bg-black/15" aria-hidden="true" />
-          <span className="hidden sm:block text-[10px] uppercase tracking-[0.18em] text-black/40">Est. Lagos</span>
-        </motion.div>
+        </div>
 
-        {/* Composition: statement + asymmetric meta column. No buttons —
-            the page is the pitch; the hero only asks you to keep reading. */}
-        <div className="flex-1 flex flex-col justify-center py-10 lg:py-0">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-6 items-end">
-            <motion.h1
-              initial={reduceMotion ? false : { opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.08, ease }}
-              className="lg:col-span-8 font-editorial font-light text-[clamp(2.6rem,7.2vw,6.2rem)] leading-[1.02] tracking-[-0.02em]"
-            >
-              {roman}
-              {italic && (
-                <>
-                  {" "}
-                  <em className="font-light">{italic}</em>
-                </>
-              )}
-            </motion.h1>
+        {/* Centerpiece: monumental editorial headline + practice ledger */}
+        <div className="flex-1 flex flex-col justify-center py-10 lg:py-16">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+            <div className="lg:col-span-7 xl:col-span-8">
+              <h1 className="hero-enter hero-enter-delay-1 font-editorial font-light text-[clamp(2.65rem,7vw,6.25rem)] leading-[0.99] tracking-[-0.025em] text-white">
+                {roman}
+                {italic && (
+                  <>
+                    {" "}
+                    <em className="font-light text-white/68">{italic}</em>
+                  </>
+                )}
+              </h1>
+            </div>
 
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.24, ease }}
-              className="lg:col-span-4 lg:pb-3 lg:pl-6 lg:border-l lg:border-black/15"
-            >
-              <p className="max-w-sm text-[15px] lg:text-[16px] leading-relaxed text-black/65">
+            <div className="hero-enter hero-enter-delay-2 lg:col-span-5 xl:col-span-4">
+              <div className="h-0.5 w-8 bg-[#f96300] mb-5" aria-hidden="true" />
+              <p className="text-[15px] lg:text-[16px] leading-relaxed text-white/75 pb-6 lg:pb-7">
                 {subtitle}
               </p>
-            </motion.div>
+
+              <div className="border-t border-white/15">
+                {PRACTICE_INDEX.map((item) => (
+                  <div
+                    key={item.num}
+                    className="flex items-baseline justify-between gap-4 border-b border-white/10 py-3"
+                  >
+                    <div className="flex items-baseline gap-3 min-w-0">
+                      <span className="text-[10px] font-bold tracking-[0.18em] text-[#f96300] shrink-0">
+                        {item.num}
+                      </span>
+                      <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-white/90 truncate">
+                        {item.label}
+                      </span>
+                    </div>
+                    <span className="text-[12px] text-white/45 text-right shrink-0">
+                      {item.detail}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Scroll invitation + practice strip */}
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="pb-5"
-        >
-          <div className="flex items-end justify-between pb-6">
-            <div className="flex items-center gap-4">
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/45">Scroll</span>
-              <span className="scroll-cue relative block h-10 w-px bg-black/20 overflow-hidden" aria-hidden="true" />
-            </div>
-          </div>
-          <div className="flex items-center justify-between border-t border-black/15 pt-4 text-[10px] font-bold uppercase tracking-[0.14em] text-black/56">
-            <span>Homes</span>
-            <span>Management</span>
-            <span>Aviation</span>
-          </div>
-        </motion.div>
+        {/* Bottom bar: unmistakable scroll cue on the left (clears the floating
+            concierge pill on desktop) + chapter index */}
+        <div className="hero-enter hero-enter-delay-3 flex items-center justify-between gap-6 border-t border-white/12 pt-5 pb-24 lg:pb-8 lg:pr-48">
+          <a
+            href="#standard"
+            className="group flex w-full md:w-auto items-center justify-between md:justify-start gap-4 text-white/85 hover:text-white transition-colors"
+          >
+            <span
+              className="scroll-cue relative block h-9 w-px bg-white/20 overflow-hidden shrink-0 order-2 md:order-1"
+              aria-hidden="true"
+            />
+            <span className="text-[11px] font-bold uppercase tracking-[0.24em] order-1 md:order-2">
+              Scroll to explore
+            </span>
+          </a>
+
+          <nav
+            aria-label="Homepage sections"
+            className="hidden md:flex items-center gap-8"
+          >
+            {CHAPTERS.map((chapter) => (
+              <a
+                key={chapter.num}
+                href={chapter.href}
+                className="group inline-flex items-baseline gap-2 text-[10px] font-medium uppercase tracking-[0.2em] text-white/45 transition-colors hover:text-white"
+              >
+                <span className="text-white/25 group-hover:text-[#f96300] transition-colors">
+                  {chapter.num}
+                </span>
+                <span>{chapter.label}</span>
+              </a>
+            ))}
+          </nav>
+        </div>
       </div>
     </section>
   );
