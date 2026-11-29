@@ -50,14 +50,14 @@ export function amenityKey(raw: string): string | null {
   const norm = raw.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   if (byKey.has(norm)) return norm;
   const aliases: Record<string, string> = {
-    "swimming-pool": "pool", "private-pool": "pool", "pool-deck": "pool",
+    "swimming-pool": "pool", "private-pool": "pool",
     "smart-home-system": "smart-home", "home-automation": "smart-home",
     "standby-power": "generator", "backup-generator": "generator",
     "inverter": "solar", "solar-power": "solar", "solar-inverter": "solar",
     "24hr-security": "security", "24-7-security": "security", "manned-security": "security",
     "gated-community": "gated", "gated-estate": "gated",
     "bq": "staff-quarters", "boys-quarters": "staff-quarters", "servant-quarters": "staff-quarters",
-    "internet": "wifi", "fibre": "wifi", "fibre-internet": "wifi",
+    "fibre": "wifi", "fibre-internet": "wifi",
     "air-conditioning": "ac", "aircon": "ac", "central-ac": "ac",
     "kitchen": "fitted-kitchen", "fitted-kitchens": "fitted-kitchen",
     "lift": "elevator",
