@@ -53,6 +53,7 @@ export const metadata: Metadata = {
 
 import Script from "next/script";
 import AppProviders from "@/components/AppProviders";
+import Pixels from "@/components/Pixels";
 
 // Only allow well-formed GA4 IDs — prevents a malformed env value from
 // breaking out of the inline gtag config string.
@@ -121,6 +122,7 @@ export default function RootLayout({
             />
           </>
         )}
+        <Pixels />
         <AppProviders>
           {children}
         </AppProviders>

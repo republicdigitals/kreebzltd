@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import { z } from "zod";
 import prisma from "@/lib/prisma";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
+import { sendLeadNotification } from "@/lib/notify";
 
 const noMarkup = (v: string) => v.replace(/[<>]/g, "");
 
@@ -69,6 +70,15 @@ Additional Info: ${additionalInfo || "None"}
         message,
         status: "New",
       }
+    });
+
+    await sendLeadNotification({
+      kind: "concierge request",
+      name: lead.name,
+      email: lead.email,
+      phone: lead.phone,
+      interest: "concierge",
+      message: lead.message,
     });
 
     return NextResponse.json({ success: true, leadId: lead.id }, { status: 201 });

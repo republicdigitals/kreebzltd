@@ -16,8 +16,23 @@ declare global {
   interface Window {
     dataLayer?: Record<string, unknown>[];
     gtag?: (...args: unknown[]) => void;
+    fbq?: (...args: unknown[]) => void;
+    ttq?: { track?: (event: string, params?: Record<string, unknown>) => void };
+    twq?: (...args: unknown[]) => void;
   }
 }
+
+/**
+ * Funnel events mapped to each platform's native conversion event, so a
+ * lead can be attributed back to the exact ad in Meta, TikTok, and X.
+ */
+const PIXEL_EVENTS: Record<string, { meta?: string; tiktok?: string }> = {
+  submit_enquiry_form: { meta: "Lead", tiktok: "SubmitForm" },
+  view_confirmation: { meta: "Lead" },
+  click_whatsapp: { meta: "Contact", tiktok: "Contact" },
+  click_phone: { meta: "Contact", tiktok: "Contact" },
+  brochure_sent: { meta: "Lead", tiktok: "SubmitForm" },
+};
 
 export type AnalyticsParams = Record<string, string | number | boolean | undefined>;
 
@@ -39,5 +54,33 @@ export function trackEvent(event: string, params: AnalyticsParams = {}) {
     }
   } catch {
     // no-op
+  }
+
+  const pixel = PIXEL_EVENTS[event];
+  if (pixel) {
+    try {
+      if (pixel.meta && typeof window.fbq === "function") {
+        window.fbq("track", pixel.meta);
+      }
+    } catch {
+      // no-op
+    }
+    try {
+      if (pixel.tiktok && typeof window.ttq?.track === "function") {
+        window.ttq.track(pixel.tiktok);
+      }
+    } catch {
+      // no-op
+    }
+    try {
+      // X conversion events are keyed to an event ID created in the ads
+      // manager; the runtime config publishes it when present.
+      if (typeof window.twq === "function" && event === "submit_enquiry_form") {
+        const xEvent = (window as unknown as { __xEventLead?: string }).__xEventLead;
+        if (xEvent) window.twq("event", xEvent);
+      }
+    } catch {
+      // no-op
+    }
   }
 }

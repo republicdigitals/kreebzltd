@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { Save, User, Building2, Bell, Shield, Loader2, Check } from "lucide-react";
+import { Save, User, Building2, Bell, Shield, Loader2, Check, Megaphone } from "lucide-react";
+import MarketingSettings from "@/components/admin/MarketingSettings";
 
 type AgencySettings = {
   id: string;
@@ -110,6 +111,7 @@ export default function SettingsPage() {
     { id: "notifications", label: "Notifications",   Icon: Bell },
     { id: "principal",     label: "Principal Info",  Icon: User },
     { id: "homepage",      label: "Homepage",        Icon: Building2 },
+    { id: "marketing",     label: "Marketing",       Icon: Megaphone },
     { id: "security",      label: "Security",        Icon: Shield },
   ];
 
@@ -327,6 +329,17 @@ export default function SettingsPage() {
                 </div>
               )}
 
+              {/* Marketing — self-contained: loads and saves its own config */}
+              {activeTab === "marketing" && (
+                <div className="space-y-6">
+                  <div>
+                    <h2 className="font-accent text-xl font-medium text-off-white">Marketing Pixels</h2>
+                    <p className="text-sm text-muted mt-1">Attribution for Instagram, TikTok, and X campaigns.</p>
+                  </div>
+                  <MarketingSettings />
+                </div>
+              )}
+
               {/* Security */}
               {activeTab === "security" && (
                 <div className="py-12 flex flex-col items-center justify-center text-center">
@@ -342,7 +355,7 @@ export default function SettingsPage() {
               )}
 
               {/* Save Button */}
-              {activeTab !== "security" && (
+              {activeTab !== "security" && activeTab !== "marketing" && (
                 <div className="mt-8 pt-6 border-t border-border flex justify-between items-center">
                   {settings?.updatedAt && (
                     <p className="text-xs text-muted">
