@@ -27,10 +27,21 @@ export default function MediaLibraryPage() {
 
   const load = useCallback(async () => {
     try {
-      const res = await fetch("/api/admin/media", { credentials: "same-origin" });
-      if (!res.ok) throw new Error();
-      const data = await res.json();
-      setItems(data.items ?? []);
+      // Page through the whole library — files beyond the first 200 are
+      // unreachable otherwise.
+      const all: MediaItem[] = [];
+      let offset = 0;
+      for (;;) {
+        const res = await fetch(`/api/admin/media?offset=${offset}`, { credentials: "same-origin" });
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        const batch: MediaItem[] = data.items ?? [];
+        all.push(...batch);
+        if (batch.length < 200) break;
+        offset += batch.length;
+        if (offset >= 10000) break; // safety ceiling
+      }
+      setItems(all);
       setError(null);
     } catch {
       setError("Failed to load media library.");
