@@ -14,7 +14,7 @@ function compact(symbol: string, value: number): string {
   const strip = (n: number) => (Math.round(n * 100) / 100).toString();
   if (value >= 1_000_000_000 && exact(value / 1_000_000_000)) return `${symbol}${strip(value / 1_000_000_000)}bn`;
   if (value >= 1_000_000 && exact(value / 1_000_000)) return `${symbol}${strip(value / 1_000_000)}m`;
-  if (value >= 1_000 && value % 1000 === 0) return `${symbol}${value / 1000}k`;
+  if (value >= 1_000 && value < 1_000_000 && value % 1000 === 0) return `${symbol}${value / 1000}k`;
   return `${symbol}${value.toLocaleString()}`;
 }
 
