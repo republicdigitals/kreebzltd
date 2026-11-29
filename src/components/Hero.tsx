@@ -36,7 +36,7 @@ export default function Hero({
           transition={{ duration: 0.45, ease }}
           className="flex items-center gap-5"
         >
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#f96300] shrink-0">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#f96300] min-w-0">
             {eyebrow}
           </p>
           <span className="h-px flex-1 bg-black/15" aria-hidden="true" />
