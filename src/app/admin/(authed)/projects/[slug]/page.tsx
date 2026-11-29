@@ -87,7 +87,7 @@ function MediaEditor({
   description: string;
   accept: string;
   items: MediaRow[];
-  onChange: (items: MediaRow[]) => void;
+  onChange: (update: MediaRow[] | ((prev: MediaRow[]) => MediaRow[])) => void;
   video?: boolean;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -101,7 +101,7 @@ function MediaEditor({
       const url = await upload(file);
       if (url) added.push({ src: url, label: file.name.replace(/\.[^.]+$/, "") });
     }
-    if (added.length) onChange([...items, ...added]);
+    if (added.length) onChange((prev) => [...prev, ...added]);
     if (inputRef.current) inputRef.current.value = "";
   };
 
@@ -241,8 +241,14 @@ export default function ProjectEditorPage() {
   }, [slug]);
 
   const setProgress = (progress: ProgressRow[]) => data && setData({ ...data, progress });
-  const setMedia = (siteMedia: ProjectData["siteMedia"]) => data && setData({ ...data, siteMedia });
-  const setAssets = (assets: ProjectAssetsData) => data && setData({ ...data, assets });
+  const setMedia = (update: ProjectData["siteMedia"] | ((prev: ProjectData["siteMedia"]) => ProjectData["siteMedia"])) =>
+    setData((prev) =>
+      prev ? { ...prev, siteMedia: typeof update === "function" ? update(prev.siteMedia) : update } : prev
+    );
+  const setAssets = (update: ProjectAssetsData | ((prev: ProjectAssetsData) => ProjectAssetsData)) =>
+    setData((prev) =>
+      prev ? { ...prev, assets: typeof update === "function" ? update(prev.assets) : update } : prev
+    );
 
   const moveRow = (rows: ProgressRow[], i: number, dir: -1 | 1) => {
     const j = i + dir;
@@ -327,7 +333,7 @@ export default function ProjectEditorPage() {
             <p className="text-xs text-neutral-400">The large picture beside the project details.</p>
             <ProgressImageUpload
               value={data.assets.heroImage}
-              onChange={(url) => setAssets({ ...data.assets, heroImage: url })}
+              onChange={(url) => setAssets((prev) => ({ ...prev, heroImage: url }))}
             />
           </div>
           <div className="space-y-2">
@@ -335,7 +341,7 @@ export default function ProjectEditorPage() {
             <p className="text-xs text-neutral-400">Shown over the image — e.g. what the render depicts. Leave empty to hide.</p>
             <input
               value={data.assets.heroImageLabel}
-              onChange={(e) => setAssets({ ...data.assets, heroImageLabel: e.target.value })}
+              onChange={(e) => setAssets((prev) => ({ ...prev, heroImageLabel: e.target.value }))}
               placeholder="Concept render — proposed design"
               className={inputCls}
             />
@@ -349,7 +355,12 @@ export default function ProjectEditorPage() {
           description="The rotating angles in the compound explorer — add, remove or reorder freely."
           accept="image/*"
           items={data.assets.renders}
-          onChange={(renders) => setAssets({ ...data.assets, renders })}
+          onChange={(update) =>
+            setAssets((prev) => ({
+              ...prev,
+              renders: typeof update === "function" ? update(prev.renders) : update,
+            }))
+          }
         />
 
         <div className="border-t border-neutral-200" />
@@ -366,10 +377,10 @@ export default function ProjectEditorPage() {
                 <ProgressImageUpload
                   value={data.assets.floorImages[slot.id] ?? ""}
                   onChange={(url) =>
-                    setAssets({
-                      ...data.assets,
-                      floorImages: { ...data.assets.floorImages, [slot.id]: url },
-                    })
+                    setAssets((prev) => ({
+                      ...prev,
+                      floorImages: { ...prev.floorImages, [slot.id]: url },
+                    }))
                   }
                 />
               </div>
@@ -385,7 +396,7 @@ export default function ProjectEditorPage() {
             <p className="text-xs text-neutral-400">Looping clip on the developments listing. Remove it and the poster image shows instead.</p>
             <ProgressImageUpload
               value={data.assets.video}
-              onChange={(url) => setAssets({ ...data.assets, video: url })}
+              onChange={(url) => setAssets((prev) => ({ ...prev, video: url }))}
               accept="video/mp4,video/webm"
               video
             />
@@ -395,7 +406,7 @@ export default function ProjectEditorPage() {
             <p className="text-xs text-neutral-400">First frame of the video — also the fallback when no video is set.</p>
             <ProgressImageUpload
               value={data.assets.videoPoster}
-              onChange={(url) => setAssets({ ...data.assets, videoPoster: url })}
+              onChange={(url) => setAssets((prev) => ({ ...prev, videoPoster: url }))}
             />
           </div>
         </div>
@@ -480,7 +491,9 @@ export default function ProjectEditorPage() {
           description="MP4/WebM up to 60MB — autoplay muted in the gallery on the project page and linked listings."
           accept="video/mp4,video/webm"
           items={data.siteMedia.clips}
-          onChange={(clips) => setMedia({ ...data.siteMedia, clips })}
+          onChange={(update) =>
+            setMedia((prev) => ({ ...prev, clips: typeof update === "function" ? update(prev.clips) : update }))
+          }
           video
         />
         <div className="border-t border-neutral-200" />
@@ -489,7 +502,9 @@ export default function ProjectEditorPage() {
           description="JPEG/PNG/WebP up to 10MB — shown in the photo grid."
           accept="image/*"
           items={data.siteMedia.photos}
-          onChange={(photos) => setMedia({ ...data.siteMedia, photos })}
+          onChange={(update) =>
+            setMedia((prev) => ({ ...prev, photos: typeof update === "function" ? update(prev.photos) : update }))
+          }
         />
       </section>
 

@@ -56,9 +56,9 @@ export default function DevelopmentCard({ project, priority = false }: Developme
               playsInline
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
-          ) : project.image ? (
+          ) : project.videoPoster || project.image ? (
             <Image
-              src={project.image}
+              src={(project.videoPoster || project.image) as string}
               alt={`${project.name}, ${project.location ?? "Kreebz development"}`}
               fill
               priority={priority}

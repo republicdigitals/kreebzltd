@@ -38,7 +38,7 @@ export async function DELETE(request: NextRequest) {
         select: { id: true, address: true, image: true, gallery: true, floorPlans: true },
       }),
       prisma.jet.findMany({ select: { id: true, name: true, image: true } }),
-      prisma.project.findMany({ select: { id: true, name: true, progress: true, siteMedia: true } }),
+      prisma.project.findMany({ select: { id: true, name: true, progress: true, siteMedia: true, assets: true } }),
     ]);
     const usedBy: string[] = [];
     for (const prop of properties) {
@@ -50,7 +50,7 @@ export async function DELETE(request: NextRequest) {
       if (jet.image?.includes(name)) usedBy.push(`jet "${jet.name}"`);
     }
     for (const project of projects) {
-      if (JSON.stringify([project.progress, project.siteMedia]).includes(name)) {
+      if (JSON.stringify([project.progress, project.siteMedia, project.assets]).includes(name)) {
         usedBy.push(`project "${project.name}"`);
       }
     }
