@@ -82,7 +82,7 @@ export default async function InvestorPackPage({
   return (
     <div className="min-h-screen bg-white text-black print:bg-white">
       {/* Screen-only toolbar */}
-      <div className="print:hidden sticky top-0 z-10 bg-white border-b border-black/10 px-6 lg:px-12 py-4 flex items-center justify-between">
+      <div className="print:hidden sticky top-[var(--nav-height-mobile)] lg:top-[var(--nav-height-desktop)] z-10 bg-white border-b border-black/10 px-6 lg:px-12 py-4 flex items-center justify-between">
         <p className="text-xs text-black/60">Investor pack — {displayAddress}</p>
         <PackPrintButton />
       </div>
