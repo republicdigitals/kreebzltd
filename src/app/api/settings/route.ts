@@ -18,6 +18,9 @@ const updateSettingsSchema = z.object({
   principalTitle: z.string().trim().max(120).optional(),
   notifyNewLeads: z.boolean().optional(),
   notifyEmail: optionalEmail,
+  heroEyebrow: z.string().trim().max(120).optional(),
+  heroTitle: z.string().trim().max(200).optional(),
+  heroSubtitle: z.string().trim().max(500).optional(),
 }).strict();
 
 /**

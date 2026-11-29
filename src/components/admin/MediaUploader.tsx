@@ -130,19 +130,18 @@ export default function MediaUploader({ media, onChange }: MediaUploaderProps) {
   };
 
   const removeMedia = (id: string) => {
-    onChange(
-      media.map((item) => {
-        if (item.id === id) {
-          return { ...item, isDeleted: true, isCover: false };
-        }
-        return item;
-      })
+    // Compute the deletion and any cover reassignment in a single onChange —
+    // two sequential onChange calls would both derive from the same stale
+    // `media` state and the second would wipe the deletion.
+    const removed = media.map((item) =>
+      item.id === id ? { ...item, isDeleted: true, isCover: false } : item
     );
-    
-    // If we removed the cover, make the first available image the cover
-    const remainingActive = media.filter(m => m.id !== id && !m.isDeleted);
+    const remainingActive = removed.filter(m => !m.isDeleted);
     if (remainingActive.length > 0 && !remainingActive.some(m => m.isCover)) {
-      setAsCover(remainingActive[0].id);
+      const firstActiveId = remainingActive[0].id;
+      onChange(removed.map((item) => ({ ...item, isCover: item.id === firstActiveId })));
+    } else {
+      onChange(removed);
     }
   };
 
@@ -203,7 +202,7 @@ export default function MediaUploader({ media, onChange }: MediaUploaderProps) {
                   />
                 </div>
 
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-2">
+                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity flex flex-col justify-between p-2">
                   <div className="flex justify-between">
                     <button
                       type="button"

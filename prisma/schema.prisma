@@ -167,10 +167,23 @@ model AgencySettings {
   principalTitle String   @default("Key Principal")
   notifyNewLeads Boolean  @default(true)
   notifyEmail    String   @default("")
+  heroEyebrow    String   @default("")
+  heroTitle      String   @default("")
+  heroSubtitle   String   @default("")
   updatedAt      DateTime @updatedAt
 }
 
 
+
+model ListingAlert {
+  id        String   @id @default(cuid())
+  email     String
+  interest  String   @default("everything") // "buying" | "leasing" | "investing" | "everything"
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@unique([email, interest])
+}
 
 model User {
   id        String   @id @default(cuid())
