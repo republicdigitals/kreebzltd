@@ -42,15 +42,15 @@ const STATUS_OPTIONS = [
 
 function statusClass(status: string) {
   switch (status) {
-    case "New":                 return "bg-cyan-900/30 text-cyan-500";
-    case "Contacted":           return "bg-gold/10 text-gold";
-    case "Qualified":           return "bg-emerald-900/30 text-emerald-500";
-    case "Consultation booked": return "bg-emerald-900/30 text-emerald-400";
-    case "Viewing booked":      return "bg-emerald-900/30 text-emerald-400";
-    case "Nurture":             return "bg-violet-900/30 text-violet-400";
+    case "New":                 return "bg-cyan-50 text-cyan-700";
+    case "Contacted":           return "bg-amber-50 text-amber-700";
+    case "Qualified":           return "bg-emerald-50 text-emerald-700";
+    case "Consultation booked": return "bg-emerald-50 text-emerald-700";
+    case "Viewing booked":      return "bg-emerald-50 text-emerald-700";
+    case "Nurture":             return "bg-violet-50 text-violet-700";
     case "Closed":              return "bg-neutral-100 text-neutral-500";
-    case "Not suitable":        return "bg-red-900/30 text-red-400";
-    case "Lost":                return "bg-red-900/30 text-red-500";
+    case "Not suitable":        return "bg-red-50 text-red-600";
+    case "Lost":                return "bg-red-50 text-red-600";
     default:                    return "bg-obsidian-light text-muted";
   }
 }
@@ -178,7 +178,7 @@ export default function LeadsPage() {
       </div>
 
       {error && (
-        <div className="px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm">
+        <div className="px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-600 text-sm">
           {error}
         </div>
       )}
