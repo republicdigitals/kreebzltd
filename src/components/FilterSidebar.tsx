@@ -68,6 +68,7 @@ export default function FilterSidebar() {
                 label={`${n}+`}
                 isSelected={filters.beds === n}
                 onClick={() => setFilter("beds", filters.beds === n ? null : n)}
+                variant="pill"
                 className="w-12 h-10 flex items-center justify-center"
               />
             ))}
@@ -82,6 +83,7 @@ export default function FilterSidebar() {
                 label={`${n}+`}
                 isSelected={filters.baths === n}
                 onClick={() => setFilter("baths", filters.baths === n ? null : n)}
+                variant="pill"
                 className="w-12 h-10 flex items-center justify-center"
               />
             ))}

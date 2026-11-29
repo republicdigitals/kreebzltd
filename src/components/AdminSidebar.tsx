@@ -27,7 +27,7 @@ export default function AdminSidebar() {
       {/* Mobile Header & Toggle */}
       <div className="md:hidden flex items-center justify-between bg-obsidian-light border-b border-border p-4 shrink-0 absolute top-0 left-0 right-0 z-20">
         <Link href="/admin" className="flex items-center gap-2" onClick={() => setIsOpen(false)}>
-          <span className="font-accent text-gold text-2xl font-bold tracking-wider">K.</span>
+          <span className="font-accent text-off-white text-2xl font-bold tracking-wider">K.</span>
           <span className="font-sans font-medium tracking-[0.2em] text-sm text-off-white mt-1">KREEBZ</span>
         </Link>
         <button 
@@ -55,7 +55,7 @@ export default function AdminSidebar() {
       `}>
         <div className="p-6 border-b border-border hidden md:block">
           <Link href="/admin" className="flex items-center gap-2">
-            <span className="font-accent text-gold text-2xl font-bold tracking-wider">K.</span>
+            <span className="font-accent text-off-white text-2xl font-bold tracking-wider">K.</span>
             <span className="font-sans font-medium tracking-[0.15em] text-xs text-off-white mt-1">ADMIN</span>
           </Link>
         </div>
@@ -68,10 +68,10 @@ export default function AdminSidebar() {
                 key={href}
                 href={href} 
                 onClick={() => setIsOpen(false)}
-                className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
+                className={`flex items-center gap-3 px-4 py-2.5 rounded-lg transition-colors ${
                   isActive 
-                    ? "bg-gold/5 text-gold border-r-2 border-gold font-medium rounded-r-none" 
-                    : "text-muted hover:text-off-white hover:bg-obsidian"
+                    ? "bg-surface-2 text-off-white font-medium" 
+                    : "text-muted hover:text-off-white hover:bg-obsidian/60"
                 }`}
               >
                 <Icon className="w-5 h-5" />
@@ -82,13 +82,13 @@ export default function AdminSidebar() {
         </nav>
         
         <div className="p-4 border-t border-border space-y-2">
-          <Link href="/" className="flex items-center gap-3 px-4 py-3 rounded-lg text-muted hover:text-off-white hover:bg-obsidian transition-colors">
+          <Link href="/" className="flex items-center gap-3 px-4 py-2.5 rounded-lg text-muted hover:text-off-white hover:bg-obsidian/60 transition-colors">
             <Home className="w-5 h-5" />
             <span>Public Site</span>
           </Link>
           <button 
             onClick={() => signOut({ callbackUrl: '/' })}
-            className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-red-500 hover:text-red-400 hover:bg-obsidian transition-colors"
+            className="w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-muted hover:text-red-500 hover:bg-obsidian/60 transition-colors"
           >
             <LogOut className="w-5 h-5" />
             <span>Sign Out</span>

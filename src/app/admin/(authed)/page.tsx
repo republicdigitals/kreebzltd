@@ -1,5 +1,5 @@
 import { getAdminProperties, Property } from "@/data/properties";
-import { ArrowUpRight, Building2, TrendingUp, Users, Plane, Clock, AlertTriangle, ChevronRight } from "lucide-react";
+import { ArrowUpRight, AlertTriangle, ChevronRight } from "lucide-react";
 import { propertyCompleteness } from "@/lib/property-completeness";
 import prisma from "@/lib/prisma";
 import Link from "next/link";
@@ -117,9 +117,6 @@ export default async function AdminDashboard() {
               <p className="text-xs md:text-sm text-muted font-medium">Revenue</p>
               <h3 className="text-xl md:text-3xl font-bold text-off-white mt-2">{formatNaira(revenue)}</h3>
             </div>
-            <div className="p-2.5 md:p-3 bg-gold/5 rounded-lg text-gold">
-              <TrendingUp className="w-5 h-5 md:w-6 md:h-6" />
-            </div>
           </div>
           <div className="mt-3 text-xs text-muted">
             {totalBookings} jet booking{totalBookings !== 1 ? "s" : ""} total
@@ -131,9 +128,6 @@ export default async function AdminDashboard() {
             <div>
               <p className="text-xs md:text-sm text-muted font-medium">Pending</p>
               <h3 className="text-xl md:text-3xl font-bold text-off-white mt-2">{pendingBookings}</h3>
-            </div>
-            <div className="p-2.5 md:p-3 bg-gold/5 rounded-lg text-gold">
-              <Clock className="w-5 h-5 md:w-6 md:h-6" />
             </div>
           </div>
           <div className="mt-3 text-xs text-muted">
@@ -147,11 +141,8 @@ export default async function AdminDashboard() {
               <p className="text-xs md:text-sm text-muted font-medium">Leads</p>
               <h3 className="text-xl md:text-3xl font-bold text-off-white mt-2">{totalLeads}</h3>
             </div>
-            <div className="p-2.5 md:p-3 bg-gold/5 rounded-lg text-gold">
-              <Users className="w-5 h-5 md:w-6 md:h-6" />
-            </div>
           </div>
-          <div className={`mt-3 flex items-center text-xs ${leadsDelta >= 0 ? "text-gold-light" : "text-red-400"}`}>
+          <div className={`mt-3 flex items-center text-xs ${leadsDelta >= 0 ? "text-emerald-600" : "text-red-500"}`}>
             <ArrowUpRight className={`w-3.5 h-3.5 mr-1 ${leadsDelta < 0 ? "rotate-90" : ""}`} />
             <span>{leadsDelta >= 0 ? "+" : ""}{leadsDelta} vs last month</span>
           </div>
@@ -162,9 +153,6 @@ export default async function AdminDashboard() {
             <div>
               <p className="text-xs md:text-sm text-muted font-medium">Properties</p>
               <h3 className="text-xl md:text-3xl font-bold text-off-white mt-2">{totalProperties}</h3>
-            </div>
-            <div className="p-2.5 md:p-3 bg-gold/5 rounded-lg text-gold">
-              <Building2 className="w-5 h-5 md:w-6 md:h-6" />
             </div>
           </div>
           <div className="mt-3 text-xs text-muted">
@@ -177,19 +165,19 @@ export default async function AdminDashboard() {
       {alerts.length > 0 && (
         <div className="bg-obsidian-light border border-border rounded-xl overflow-hidden">
           <div className="flex items-center gap-2 p-5 border-b border-border">
-            <AlertTriangle size={16} className="text-gold" />
+            <AlertTriangle size={15} className="text-muted" />
             <h2 className="text-off-white font-medium">Needs attention</h2>
           </div>
           <div className="divide-y divide-black/5">
             {alerts.map((a, i) => (
               <Link key={i} href={a.href} className="flex items-center justify-between gap-4 p-4 md:px-5 hover:bg-obsidian/50 transition-colors group">
                 <div className="min-w-0">
-                  <p className={`text-sm font-medium truncate ${a.tone === "warn" ? "text-gold-light" : "text-off-white"}`}>
+                  <p className={`text-sm font-medium truncate text-off-white`}>
                     {a.title}
                   </p>
                   <p className="text-muted text-xs mt-0.5 truncate">{a.detail}</p>
                 </div>
-                <ChevronRight size={16} className="text-muted group-hover:text-gold transition-colors shrink-0" />
+                <ChevronRight size={16} className="text-muted group-hover:text-off-white transition-colors shrink-0" />
               </Link>
             ))}
           </div>
@@ -199,10 +187,8 @@ export default async function AdminDashboard() {
       {/* Recent bookings */}
       <div className="bg-obsidian-light border border-border rounded-xl overflow-hidden">
         <div className="flex items-center justify-between p-5 border-b border-border">
-          <h2 className="text-off-white font-medium flex items-center gap-2">
-            <Plane size={16} className="text-gold" /> Recent bookings
-          </h2>
-          <Link href="/admin/bookings" className="text-xs text-gold hover:text-gold-light transition-colors uppercase tracking-wider">
+          <h2 className="text-off-white font-medium">Recent bookings</h2>
+          <Link href="/admin/bookings" className="text-xs text-muted hover:text-off-white transition-colors uppercase tracking-wider">
             View all
           </Link>
         </div>
@@ -219,9 +205,9 @@ export default async function AdminDashboard() {
                   </p>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="font-serif text-gold-light text-sm">{formatNaira(b.totalAmount)}</p>
+                  <p className="font-medium text-off-white text-sm">{formatNaira(b.totalAmount)}</p>
                   <p className={`text-[10px] uppercase tracking-wider mt-0.5 ${
-                    b.paymentStatus === "Paid" ? "text-emerald-400" : b.paymentStatus === "Refunded" ? "text-violet-400" : "text-gold"
+                    b.paymentStatus === "Paid" ? "text-emerald-600" : b.paymentStatus === "Refunded" ? "text-violet-500" : "text-muted"
                   }`}>
                     {b.paymentStatus}
                   </p>

@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
-import { formatConvertedPrice, type Currency } from "@/lib/currency";
+import { formatConvertedPrice, cleanPriceString, type Currency } from "@/lib/currency";
 
 interface CurrencyContextValue {
   currency: Currency;
@@ -41,9 +41,13 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
   const displayPrice = useCallback(
     (priceValue: number | null | undefined, fallback: string, listingCurrency?: string | null) => {
       if (priceValue != null && priceValue > 0) {
-        return formatConvertedPrice(priceValue, currency, listingCurrency);
+        const compact = formatConvertedPrice(priceValue, currency, listingCurrency);
+        // Preserve a billing period carried by the fallback string (leases):
+        // "₦25,000,000 / year" must not collapse to a bare compact amount.
+        const period = fallback.match(/(\s*(?:\/\s*|per\s+)(?:year|yr|annum|month|mo|week|night)s?\.?)\s*$/i);
+        return period ? compact + period[1].replace(/\s+/g, " ").replace(/\/(\S)/, "/$1") : compact;
       }
-      return fallback;
+      return cleanPriceString(fallback);
     },
     [currency]
   );

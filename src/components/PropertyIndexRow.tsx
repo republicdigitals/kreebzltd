@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Heart, ArrowRight, ShieldCheck } from "lucide-react";
 import { useSavedProperties } from "@/context/SavedPropertiesContext";
+import { useCurrency } from "@/context/CurrencyContext";
 import type { Property } from "@/data/properties";
 
 interface PropertyIndexRowProps {
@@ -14,7 +15,7 @@ interface PropertyIndexRowProps {
 export default function PropertyIndexRow({ property, index }: PropertyIndexRowProps) {
   const { savedIds, toggleSave } = useSavedProperties();
   const favourited = savedIds.has(property.id);
-  const flip = index % 2 === 1;
+  const { displayPrice } = useCurrency();
 
   return (
     <Link
@@ -23,7 +24,7 @@ export default function PropertyIndexRow({ property, index }: PropertyIndexRowPr
     >
       <article className="grid items-center gap-6 border-t border-border/25 py-10 @3xl:grid-cols-12 @3xl:gap-14 @3xl:py-14">
         {/* Image */}
-        <div className={flip ? "@3xl:order-2 @3xl:col-span-7" : "@3xl:col-span-7"}>
+        <div className="@3xl:col-span-7">
           <div className="listing-grade relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-lg)] bg-obsidian-light">
             {property.image ? (
               <Image
@@ -78,7 +79,7 @@ export default function PropertyIndexRow({ property, index }: PropertyIndexRowPr
         </div>
 
         {/* Copy */}
-        <div className={flip ? "@3xl:order-1 @3xl:col-span-5" : "@3xl:col-span-5"}>
+        <div className="@3xl:col-span-5">
           <p className="uppercase text-[10px] tracking-[0.28em] text-muted">
             {property.type} &nbsp;/&nbsp; {property.neighbourhood}
           </p>
@@ -91,8 +92,8 @@ export default function PropertyIndexRow({ property, index }: PropertyIndexRowPr
             {property.neighbourhood}, Lagos
           </p>
 
-          <p className="font-serif text-gold-light text-[clamp(20px,2.2cqw,26px)] mt-7">
-            {property.priceOnRequest ? "Price on request" : property.price}
+          <p className="font-serif text-off-white text-[clamp(20px,2.2cqw,26px)] mt-7">
+            {property.priceOnRequest ? "Price on request" : displayPrice(property.priceValue, property.price, property.priceCurrency)}
           </p>
 
           <div className="mt-7 pt-6 border-t border-border/40 flex items-center justify-between gap-4">
