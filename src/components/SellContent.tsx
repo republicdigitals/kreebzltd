@@ -1,9 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Eye, Award, Handshake, MessageCircle } from "lucide-react";
+import { Eye, Award, Handshake } from "lucide-react";
 import SellForm from "./SellForm";
 import { PRINCIPAL_WHATSAPP } from "@/lib/contact";
+import EditorialMediaHero from "./EditorialMediaHero";
 
 const steps = [
   {
@@ -45,75 +46,17 @@ export default function SellContent() {
   return (
     <div className="bg-obsidian">
       {/* ── HERO ─────────────────────────────────────────────────── */}
-      <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0">
-          <video
-            src="/video/reel/02-villa-orbital.mp4"
-            poster="/images/sell/hero.png"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className="w-full h-full object-cover object-[48%_center] md:object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-obsidian" />
-        </div>
-        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto pt-20">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="eyebrow text-gold-light mb-8"
-          >
-            Sell With Kreebz
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.1 }}
-            className="display-serif text-white mb-6 drop-shadow-2xl"
-          >
-            Sell without
-            <br />
-            <span className="italic font-light text-gold-light">the noise.</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.2 }}
-            className="font-sans text-white/70 text-[15px] leading-[1.9] max-w-xl mx-auto mb-12"
-          >
-            Your property, shown to qualified buyers — not the whole internet.
-            Honest pricing, discreet marketing, one principal throughout.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.35 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
-            <button
-              onClick={() =>
-                document.getElementById("enquire")?.scrollIntoView({ behavior: "smooth" })
-              }
-              className="group inline-flex items-center gap-3 bg-gold text-ink-fixed px-8 py-4 rounded-[var(--radius-pill)] text-[15px] font-medium transition-all duration-300 hover:bg-gold-hover"
-            >
-              Request a Valuation
-              <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
-            </button>
-            <a
-              href={PRINCIPAL_WHATSAPP}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 border border-off-white/30 text-off-white px-8 py-4 rounded-[var(--radius-pill)] text-[15px] font-medium transition-all duration-300 hover:border-gold hover:text-gold-light"
-            >
-              <MessageCircle size={15} />
-              WhatsApp a Principal
-            </a>
-          </motion.div>
-        </div>
-      </section>
+      <EditorialMediaHero
+        eyebrow="Sell With Kreebz"
+        titleRoman="Sell without"
+        titleItalic="the noise."
+        subtitle="Your property, shown to qualified buyers — not the whole internet. Honest pricing, discreet marketing, one principal throughout."
+        videoSrc="/video/reel/02-villa-orbital.mp4"
+        poster="/images/sell/hero.png"
+        mediaPosition="object-[48%_center] md:object-center"
+        primaryAction={{ label: "Request a Valuation", href: "#enquire" }}
+        secondaryAction={{ label: "WhatsApp a Principal", href: PRINCIPAL_WHATSAPP, external: true }}
+      />
 
       {/* ── MANIFESTO ────────────────────────────────────────────── */}
       <section className="py-24 lg:py-32">

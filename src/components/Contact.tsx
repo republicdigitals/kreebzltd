@@ -104,36 +104,45 @@ export default function Contact() {
       id="contact"
       className="bg-obsidian flex flex-col justify-center pt-24 lg:pt-32 pb-20 min-h-[60vh]"
     >
-      <div className="max-w-[1100px] mx-auto px-6 lg:px-12 w-full">
-        <div className="text-center mb-14">
-          <motion.p
-            initial={{ y: 20, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
-            className="eyebrow text-gold mb-5"
-          >
-            Direct line to the people who decide
-          </motion.p>
-          <motion.h2
-            initial={{ y: 20, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
-            className="display-serif text-off-white mb-6"
-          >
-            Talk to a <span className="accent-italic text-gold-light">principal.</span>
-          </motion.h2>
-          <motion.p
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 w-full">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-14 lg:mb-20">
+          <div className="lg:col-span-7">
+            <motion.div
+              initial={{ y: 20, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
+              className="flex items-center gap-3 mb-7"
+            >
+              <span className="h-1.5 w-1.5 shrink-0 bg-[#f96300]" aria-hidden="true" />
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-off-white/85">
+                Direct line to the people who decide
+              </p>
+            </motion.div>
+            <motion.h2
+              initial={{ y: 20, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+              className="font-editorial font-light text-off-white text-[clamp(2.4rem,5.5vw,4.75rem)] leading-[1.02] tracking-[-0.02em]"
+            >
+              Talk to a{" "}
+              <em className="font-light text-off-white/65">principal.</em>
+            </motion.h2>
+          </div>
+          <motion.div
             initial={{ y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, delay: 0.15, ease: [0.25, 0.1, 0.25, 1] }}
-            className="text-lead text-muted max-w-xl mx-auto"
+            className="lg:col-span-5"
           >
-            No call centre, no ticket queue. Pick whichever suits you —
-            a principal replies within one business day.
-          </motion.p>
+            <div className="h-0.5 w-8 bg-[#f96300] mb-5" aria-hidden="true" />
+            <p className="text-[15px] lg:text-[16px] leading-relaxed text-muted max-w-md">
+              No call centre, no ticket queue. Pick whichever suits you —
+              a principal replies within one business day.
+            </p>
+          </motion.div>
         </div>
 
         {/* Three contact paths */}
@@ -142,7 +151,7 @@ export default function Contact() {
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12"
+          className="border-t border-border mb-16"
         >
           {[
             {
@@ -171,18 +180,21 @@ export default function Contact() {
               key={path.label}
               href={path.href}
               {...(path.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="group bg-surface-2 border border-border rounded-[var(--radius-lg)] p-7 hover:border-gold/40 transition-colors duration-300"
+              className="group grid grid-cols-12 gap-3 items-baseline border-b border-border py-6 transition-colors duration-200"
             >
-              <p className="eyebrow text-gold mb-3">{path.label}</p>
-              <p className="text-off-white text-lg font-medium tracking-tight break-words group-hover:text-gold-light transition-colors">
+              <p className="col-span-4 sm:col-span-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#f96300]">{path.label}</p>
+              <p className="col-span-8 sm:col-span-6 font-editorial font-light text-off-white text-xl lg:text-2xl break-words group-hover:text-[#f96300] transition-colors">
                 {path.value}
               </p>
-              <p className="text-muted text-sm mt-2">{path.note}</p>
+              <p className="col-span-12 sm:col-span-4 text-muted text-sm sm:text-right">{path.note}</p>
             </a>
           ))}
         </motion.div>
 
-        <p className="eyebrow text-muted text-center mb-8">or write to us</p>
+        <div className="flex items-center gap-4 mb-10">
+          <span className="block h-px w-10 bg-[#f96300] shrink-0" aria-hidden="true" />
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-muted">Or write to us</p>
+        </div>
 
         {/* Contact Form */}
         <motion.div
@@ -190,7 +202,7 @@ export default function Contact() {
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
-          className="bg-surface-2 p-8 md:p-12 rounded-[var(--radius-lg)] border border-border shadow-2xl relative overflow-hidden"
+          className="relative max-w-3xl"
         >
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
             {/* Honeypot field - visually hidden but available to screen readers/bots */}

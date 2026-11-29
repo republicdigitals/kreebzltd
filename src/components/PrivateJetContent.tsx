@@ -8,7 +8,6 @@ import { motion } from "framer-motion";
 import { compactPrice } from "@/lib/currency";
 import {
   ArrowRight,
-  ArrowDown,
   Clock,
   Plane,
   Minus,
@@ -24,6 +23,7 @@ import {
   PRINCIPAL_EMAIL_MAILTO,
   PRINCIPAL_EMAIL,
 } from "@/lib/contact";
+import EditorialMediaHero from "./EditorialMediaHero";
 
 interface Jet {
   id: string;
@@ -182,85 +182,18 @@ export default function PrivateJetContent() {
   return (
     <div className="bg-obsidian">
       {/* ── HERO ─────────────────────────────────────────────────── */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0">
-          <video
-            src="/video/reel/04-jet-tarmac.mp4"
-            poster="/images/jets/hero.png"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className="w-full h-full object-cover object-[70%_center] md:object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-obsidian" />
-        </div>
-        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="eyebrow text-gold-light mb-8 drop-shadow-lg"
-          >
-            Private Air Charter
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.1 }}
-            className="display-serif text-white mb-6 drop-shadow-2xl leading-tight"
-          >
-            Your schedule.
-            <br />
-            <span className="italic font-light text-gold-light">Your jet.</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.2 }}
-            className="font-sans text-white/70 text-[15px] leading-[1.9] max-w-xl mx-auto mb-4"
-          >
-            Tell us where and when. We arrange the aircraft, confirm the details,
-            and you&apos;re wheels-up.
-          </motion.p>
-          {cheapestRate > 0 && (
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.9, delay: 0.35 }}
-              className="font-serif text-gold-light/80 text-[18px] italic mb-10"
-            >
-              From {formatNaira(cheapestRate)} per hour
-            </motion.p>
-          )}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.45 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
-            <button
-              onClick={() =>
-                document.getElementById("fleet")?.scrollIntoView({ behavior: "smooth" })
-              }
-              className="group inline-flex items-center gap-3 bg-gold text-ink-fixed px-8 py-4 rounded-[var(--radius-pill)] text-[15px] font-medium transition-all duration-300 hover:bg-gold-hover"
-            >
-              Browse the Fleet
-              <ArrowDown size={14} className="transition-transform duration-300 group-hover:translate-y-1" />
-            </button>
-            <a
-              href={PRINCIPAL_WHATSAPP}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 border border-off-white/30 text-off-white px-8 py-4 rounded-[var(--radius-pill)] text-[15px] font-medium transition-all duration-300 hover:border-gold hover:text-gold-light"
-            >
-              <MessageCircle size={14} />
-              Speak to the Desk
-            </a>
-          </motion.div>
-        </div>
-      </section>
+      <EditorialMediaHero
+        eyebrow="Private Air Charter"
+        titleRoman="Your schedule."
+        titleItalic="Your jet."
+        subtitle="Tell us where and when. We arrange the aircraft, confirm the details, and you're wheels-up."
+        note={cheapestRate > 0 ? `From ${formatNairaCompact(cheapestRate)} per hour` : undefined}
+        videoSrc="/video/reel/04-jet-tarmac.mp4"
+        poster="/images/jets/hero.png"
+        primaryAction={{ label: "Browse the Fleet", href: "#fleet" }}
+        secondaryAction={{ label: "Speak to the Desk", href: PRINCIPAL_WHATSAPP, external: true }}
+        minHeight="min-h-[92svh]"
+      />
 
       {/* ── MANIFESTO ────────────────────────────────────────────── */}
       <section className="py-24 lg:py-32">

@@ -155,7 +155,7 @@ export default function FeaturedProperties({ properties }: { properties: Propert
                   <div className="flex items-end justify-between gap-4">
                     <div className="min-w-0">
                       <p className="font-editorial font-light text-white text-[26px] lg:text-[32px] leading-tight truncate">
-                        {property.type} — {property.neighbourhood}
+                        {property.neighbourhood || property.type}
                       </p>
                       <p className="text-white/70 mt-1 text-sm truncate">
                         {property.address}
@@ -226,7 +226,7 @@ export default function FeaturedProperties({ properties }: { properties: Propert
                       <div className="flex items-end justify-between gap-4">
                         <div className="min-w-0">
                           <p className="font-sans font-bold text-white text-[22px] leading-tight truncate">
-                            {property.type} — {property.neighbourhood}
+                            {property.neighbourhood || property.type}
                           </p>
                           <p className="text-white/70 mt-1.5 text-sm truncate">
                             {property.address}

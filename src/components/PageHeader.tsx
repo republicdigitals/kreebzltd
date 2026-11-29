@@ -1,64 +1,51 @@
-"use client";
-
-import { useRef } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-
 interface PageHeaderProps {
   eyebrow?: string;
   title: string;
   subtitle?: string;
 }
 
+/**
+ * Obsidian editorial opening band for inner pages — mirrors the homepage
+ * hero rhythm: orange registration mark, Zodiak headline, hairline grid.
+ * Server component with pure-CSS entrance so markup is identical on both sides.
+ */
 export default function PageHeader({ eyebrow, title, subtitle }: PageHeaderProps) {
-  const containerRef = useRef<HTMLElement>(null);
-  gsap.registerPlugin(useGSAP);
-
-  useGSAP(() => {
-    const tl = gsap.timeline();
-    
-    if (eyebrow) {
-      tl.from(".header-eyebrow", {
-        y: 20,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out"
-      });
-    }
-    
-    tl.from(".header-title", {
-      y: 30,
-      opacity: 0,
-      duration: 1,
-      ease: "power3.out"
-    }, eyebrow ? "-=0.5" : 0);
-    
-    if (subtitle) {
-      tl.from(".header-subtitle", {
-        y: 20,
-        opacity: 0,
-        duration: 1,
-        ease: "power3.out"
-      }, "-=0.7");
-    }
-  }, { scope: containerRef });
-
   return (
-    <section ref={containerRef} className="bg-obsidian pt-40 pb-20 lg:pt-48 lg:pb-24 border-b border-border/20">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 text-center">
+    <section className="relative overflow-hidden bg-[#0a0a0a] text-white border-b border-white/10">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 mx-auto max-w-[1400px] px-6 lg:px-12"
+      >
+        <div className="grid h-full grid-cols-4 lg:grid-cols-12">
+          <div className="border-l border-white/[0.05] lg:col-span-4" />
+          <div className="border-l border-white/[0.05] lg:col-span-4" />
+          <div className="border-l border-white/[0.05] hidden lg:block lg:col-span-4 border-r" />
+        </div>
+      </div>
+
+      <div className="relative max-w-[1400px] mx-auto px-6 lg:px-12 pt-[calc(var(--nav-height-mobile)+44px)] pb-14 lg:pt-[calc(var(--nav-height-desktop)+64px)] lg:pb-20">
         {eyebrow && (
-          <p className="header-eyebrow uppercase text-gold-light/70 tracking-[0.3em] text-[11px] mb-6">
-            {eyebrow}
-          </p>
+          <div className="hero-enter flex items-center gap-3 mb-8 lg:mb-10">
+            <span className="h-1.5 w-1.5 shrink-0 bg-[#f96300]" aria-hidden="true" />
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/85">
+              {eyebrow}
+            </p>
+          </div>
         )}
-        <h1 className="header-title font-serif text-off-white font-light text-[clamp(40px,6vw,80px)] leading-[1.05]">
-          {title}
-        </h1>
-        {subtitle && (
-          <p className="header-subtitle mx-auto mt-8 font-sans text-muted tracking-wide max-w-2xl text-[16px] lg:text-[18px] leading-[1.7]">
-            {subtitle}
-          </p>
-        )}
+
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+          <h1 className="hero-enter hero-enter-delay-1 lg:col-span-7 font-editorial font-light text-[clamp(2.4rem,5.5vw,4.75rem)] leading-[1.02] tracking-[-0.02em]">
+            {title}
+          </h1>
+          {subtitle && (
+            <div className="hero-enter hero-enter-delay-2 lg:col-span-5">
+              <div className="h-0.5 w-8 bg-[#f96300] mb-5" aria-hidden="true" />
+              <p className="text-[15px] lg:text-[16px] leading-relaxed text-white/70 max-w-md">
+                {subtitle}
+              </p>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );
