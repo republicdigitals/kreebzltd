@@ -77,8 +77,6 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://api.fontshare.com/v2/css?f[]=zodiak@300,301,400,401&display=swap"
         />
-      </head>
-      <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
