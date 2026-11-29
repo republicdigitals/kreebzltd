@@ -34,9 +34,9 @@ export default async function InvestorPackPage({
 
   const isLease = property.status === "For Lease";
   const leaseRows = [
-    property.leaseAnnualRent && { label: "Annual rent", value: formatConvertedPrice(property.leaseAnnualRent, "USD", property.priceCurrency) },
+    property.leaseAnnualRent && { label: "Annual rent", value: property.leaseAnnualRent },
     property.leaseYearsUpfront && { label: "Years payable upfront", value: `${property.leaseYearsUpfront}` },
-    property.leaseDeposit && { label: "Deposit", value: formatConvertedPrice(property.leaseDeposit, "USD", property.priceCurrency) },
+    property.leaseDeposit && { label: "Deposit", value: property.leaseDeposit },
     property.leaseAgencyFeePct && { label: "Agency fee", value: `${property.leaseAgencyFeePct}%` },
     property.leaseLegalFeePct && { label: "Legal fee", value: `${property.leaseLegalFeePct}%` },
     property.leaseRenewalTerms && { label: "Renewal terms", value: property.leaseRenewalTerms },
