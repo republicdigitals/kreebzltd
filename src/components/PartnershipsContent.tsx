@@ -11,12 +11,12 @@ import {
   MessageCircle,
   Phone,
 } from "lucide-react";
-import Button from "./ui/Button";
 import {
   PRINCIPAL_WHATSAPP,
   PRINCIPAL_PHONE_TEL,
   PRINCIPAL_PHONE_DISPLAY,
 } from "@/lib/contact";
+import EditorialMediaHero from "./EditorialMediaHero";
 
 const models = [
   {
@@ -64,67 +64,16 @@ export default function PartnershipsContent() {
   return (
     <div className="bg-obsidian">
       {/* ── HERO ─────────────────────────────────────────────────── */}
-      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0">
-          <video
-            src="/video/reel/07-construction-towers.mp4"
-            poster="/images/partnerships/hero.png"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className="w-full h-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-obsidian" />
-        </div>
-        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto pt-20">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="eyebrow text-gold-light mb-8"
-          >
-            Developer Partnerships
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.1 }}
-            className="display-serif text-white mb-6 drop-shadow-2xl"
-          >
-            Sell more. Manage better.
-            <br />
-            <span className="italic font-light text-gold-light">Keep buyers for life.</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.2 }}
-            className="font-sans text-white/70 text-[15px] leading-[1.9] max-w-xl mx-auto mb-12"
-          >
-            We market, sell and manage your development — so units move faster
-            and residents stay happy long after handover.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.35 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
-            <Button href="/contact" className="px-12 py-5">
-              Start the Conversation
-            </Button>
-            <Link
-              href="/developments/bourdillon"
-              className="inline-flex items-center gap-3 border border-off-white/30 text-off-white px-8 py-4 rounded-[var(--radius-pill)] text-[15px] font-medium transition-all duration-300 hover:border-gold hover:text-gold-light"
-            >
-              See it in practice
-              <ArrowRight size={14} />
-            </Link>
-          </motion.div>
-        </div>
-      </section>
+      <EditorialMediaHero
+        eyebrow="Developer Partnerships"
+        titleRoman="Sell more. Manage better."
+        titleItalic="Keep buyers for life."
+        subtitle="We market, sell and manage your development — so units move faster and residents stay happy long after handover."
+        videoSrc="/video/reel/07-construction-towers.mp4"
+        poster="/images/partnerships/hero.png"
+        primaryAction={{ label: "Start the Conversation", href: "/contact" }}
+        secondaryAction={{ label: "See it in practice", href: "/developments/bourdillon" }}
+      />
 
       {/* ── MANIFESTO ────────────────────────────────────────────── */}
       <section className="py-24 lg:py-32">

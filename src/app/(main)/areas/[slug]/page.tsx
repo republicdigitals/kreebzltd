@@ -70,7 +70,7 @@ export default async function AreaPage({
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-[7fr_5fr] gap-12 lg:gap-16">
           <div>
             <div className="flex items-center gap-5 mb-8">
-              <span className="gold-rule w-12" />
+              <span className="block h-px w-10 bg-[#f96300] shrink-0" aria-hidden="true" />
               <p className="eyebrow text-gold">Why {area.name}</p>
             </div>
             <p className="font-serif text-off-white text-2xl lg:text-3xl leading-[1.4] max-w-2xl">
@@ -92,7 +92,7 @@ export default async function AreaPage({
       <section className="py-20 lg:py-28 border-b border-border/10">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
           <div className="flex items-center gap-5 mb-10">
-            <span className="gold-rule w-12" />
+            <span className="block h-px w-10 bg-[#f96300] shrink-0" aria-hidden="true" />
             <p className="eyebrow text-gold">What we check here</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -115,7 +115,7 @@ export default async function AreaPage({
           <div className="flex items-end justify-between mb-10">
             <div>
               <div className="flex items-center gap-5 mb-6">
-                <span className="gold-rule w-12" />
+                <span className="block h-px w-10 bg-[#f96300] shrink-0" aria-hidden="true" />
                 <p className="eyebrow text-gold">In {area.name} now</p>
               </div>
               <h2 className="display-serif-sm text-off-white">

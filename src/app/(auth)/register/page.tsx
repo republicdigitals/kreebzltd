@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
 import Navigation from "@/components/Navigation";
+import AuthShell, { AuthField, AuthFooterLink } from "@/components/auth/AuthShell";
 import { Suspense } from "react";
+import { Loader2 } from "lucide-react";
 
 export default function RegisterPage() {
   const [name, setName] = useState("");
@@ -12,7 +12,7 @@ export default function RegisterPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const router = useRouter();
+  const [done, setDone] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,90 +33,108 @@ export default function RegisterPage() {
       }
 
       // No auto sign-in: probing signIn right after registering would reveal
-      // whether the email was newly created vs already registered. Send the
-      // user to the login page instead — same response for every outcome.
-      router.push("/login?registered=1");
+      // whether the email was newly created vs already registered. Show a
+      // neutral confirmation — identical for every outcome.
+      setDone(true);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "An unexpected error occurred");
+    } finally {
       setLoading(false);
     }
   };
 
   return (
-    <main className="min-h-screen bg-obsidian flex flex-col font-sans">
+    <main className="min-h-screen bg-white flex flex-col font-sans">
       <Suspense fallback={null}>
         <Navigation />
       </Suspense>
-      <div className="flex-1 flex items-center justify-center px-4 pt-24 pb-12">
-        <div className="w-full max-w-md bg-obsidian border border-border rounded-[var(--radius-md)] p-8 shadow-card">
-          <div className="text-center mb-8">
-            <h1 className="text-3xl font-sans font-semibold tracking-tight text-off-white">Create Account</h1>
-            <p className="text-muted mt-2">Save properties and access premium features.</p>
+      <AuthShell
+        headlineRoman="Create your account."
+        headlineItalic="One principal from here."
+      >
+        {done ? (
+          <div role="status" aria-live="polite">
+            <span className="block h-0.5 w-8 bg-[#f96300] mb-6" aria-hidden="true" />
+            <h2 className="font-editorial font-light text-3xl text-black">
+              Check your details, then sign in.
+            </h2>
+            <p className="text-black/60 mt-4 text-sm leading-relaxed">
+              If the account was created, you can now sign in with your email and
+              password. Saved residences and enquiries will follow you across devices.
+            </p>
+            <a
+              href="/login"
+              className="mt-8 inline-block bg-[#f96300] hover:bg-black text-white font-medium py-3.5 px-8 transition-colors"
+            >
+              Continue to sign in
+            </a>
           </div>
+        ) : (
+          <>
+            <h2 className="font-editorial font-light text-3xl text-black">Register</h2>
+            <p className="text-black/55 mt-2 mb-8 text-sm">
+              Save residences and track every enquiry in one place.
+            </p>
 
-          {error && (
-            <div className="bg-red-500/10 border border-red-500/20 text-red-400 p-3 rounded-lg text-sm mb-6 text-center">
-              {error}
-            </div>
-          )}
+            {error && (
+              <div className="border-l-2 border-[#c13515] bg-[#c13515]/[0.06] text-[#c13515] px-4 py-3 text-sm mb-6" role="alert">
+                {error}
+              </div>
+            )}
 
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div>
-              <label className="block text-sm font-medium text-off-white mb-2">Full Name</label>
-              <input
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <AuthField
+                label="Full name"
                 type="text"
+                autoComplete="name"
+                disabled={loading}
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full bg-obsidian border border-border-strong rounded-[var(--radius-sm)] px-4 py-3 text-off-white placeholder:text-muted focus:outline-none focus:border-off-white transition-colors"
                 placeholder="Your name"
               />
-            </div>
 
-            <div>
-              <label className="block text-sm font-medium text-off-white mb-2">Email Address</label>
-              <input
+              <AuthField
+                label="Email address"
                 type="email"
                 autoComplete="email"
+                disabled={loading}
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-obsidian border border-border-strong rounded-[var(--radius-sm)] px-4 py-3 text-off-white placeholder:text-muted focus:outline-none focus:border-off-white transition-colors"
                 placeholder="you@example.com"
               />
-            </div>
 
-            <div>
-              <label className="block text-sm font-medium text-off-white mb-2">Password</label>
-              <input
+              <AuthField
+                label="Password"
                 type="password"
                 autoComplete="new-password"
+                disabled={loading}
                 required
+                minLength={8}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-obsidian border border-border-strong rounded-[var(--radius-sm)] px-4 py-3 text-off-white placeholder:text-muted focus:outline-none focus:border-off-white transition-colors"
-                placeholder="••••••••"
-                minLength={8}
+                placeholder="8 characters minimum"
               />
-            </div>
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full bg-gold hover:bg-gold-hover text-ink font-medium py-3 px-4 rounded-[var(--radius-sm)] transition-colors flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed mt-4"
-            >
-              {loading ? "Creating account..." : "Create Account"}
-            </button>
-          </form>
-          
-          <div className="mt-6 text-center text-sm text-muted border-t border-border pt-6">
-            Already have an account?{" "}
-            <Link href="/login" className="text-gold hover:text-gold-hover transition-colors">
-              Sign in
-            </Link>
-          </div>
-        </div>
-      </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-[#f96300] hover:bg-black text-white font-medium py-3.5 px-4 transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+              >
+                {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+                {loading ? "Creating account..." : "Create account"}
+              </button>
+            </form>
+
+            <AuthFooterLink
+              prompt="Already have an account?"
+              href="/login"
+              label="Sign in"
+            />
+          </>
+        )}
+      </AuthShell>
     </main>
   );
 }

@@ -19,7 +19,7 @@ export default function Principals() {
         <div className="grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-12 lg:gap-20 items-start">
           <div>
             <div className="flex items-center gap-5 mb-8">
-              <span className="gold-rule w-12" />
+              <span className="block h-px w-10 bg-[#f96300] shrink-0" aria-hidden="true" />
               <p className="eyebrow text-gold">Accountable, by name</p>
             </div>
             <h2 className="display-serif text-off-white mb-6">

@@ -19,6 +19,7 @@ import {
   PRINCIPAL_EMAIL_MAILTO,
   PRINCIPAL_EMAIL,
 } from "@/lib/contact";
+import EditorialMediaHero from "./EditorialMediaHero";
 
 const services = [
   {
@@ -66,78 +67,16 @@ export default function ConciergeContent() {
   return (
     <div className="bg-obsidian">
       {/* ── HERO ─────────────────────────────────────────────────── */}
-      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0">
-          <video
-            src="/video/reel/06-concierge-desk.mp4"
-            poster="/images/concierge/hero.png"
-            onLoadedMetadata={(e) => {
-              e.currentTarget.playbackRate = 0.7;
-            }}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className="hero-pan-mobile w-full h-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-obsidian" />
-        </div>
-        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto pt-20">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="eyebrow text-gold-light mb-8"
-          >
-            The Concierge Hub
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.1 }}
-            className="display-serif text-white mb-6 drop-shadow-2xl"
-          >
-            Ask once.
-            <br />
-            <span className="italic font-light text-gold-light">It&apos;s done.</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.2 }}
-            className="font-sans text-white/70 text-[15px] leading-[1.9] max-w-xl mx-auto mb-12"
-          >
-            Jets, off-market homes, reservations, contractors — if it touches your
-            life or your property, bring it to us.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.35 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
-            <a
-              href={PRINCIPAL_WHATSAPP}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-gold text-ink-fixed px-8 py-4 rounded-[var(--radius-pill)] text-[15px] font-medium transition-all duration-300 hover:bg-gold-hover"
-            >
-              <MessageCircle size={14} />
-              Message the Desk
-            </a>
-            <button
-              onClick={() =>
-                document.getElementById("services")?.scrollIntoView({ behavior: "smooth" })
-              }
-              className="inline-flex items-center gap-3 border border-off-white/30 text-off-white px-8 py-4 rounded-[var(--radius-pill)] text-[15px] font-medium transition-all duration-300 hover:border-gold hover:text-gold-light"
-            >
-              What we handle
-              <ArrowRight size={14} className="rotate-90" />
-            </button>
-          </motion.div>
-        </div>
-      </section>
+      <EditorialMediaHero
+        eyebrow="The Concierge Hub"
+        titleRoman="Ask once."
+        titleItalic="It's done."
+        subtitle="Jets, off-market homes, reservations, contractors — if it touches your life or your property, bring it to us."
+        videoSrc="/video/reel/06-concierge-desk.mp4"
+        poster="/images/concierge/hero.png"
+        primaryAction={{ label: "Message the Desk", href: PRINCIPAL_WHATSAPP, external: true }}
+        secondaryAction={{ label: "What we handle", href: "#services" }}
+      />
 
       {/* ── MANIFESTO ────────────────────────────────────────────── */}
       <section className="py-24 lg:py-32">
