@@ -306,7 +306,7 @@ export default function PropertyDetail({ property, nextProperty, projectClips, p
               ))}
 
               {/* Actions */}
-              <div className="flex items-center gap-3 pt-6">
+              <div className="flex flex-wrap items-center gap-3 pt-6">
                 <button
                   onClick={() => toggleSave(property.id)}
                   className="inline-flex items-center gap-2 px-4 py-2.5 border border-border rounded-full text-xs font-medium text-muted hover:border-gold hover:text-gold transition-colors"
