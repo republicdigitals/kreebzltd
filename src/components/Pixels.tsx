@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { flushPixelBacklog } from "@/lib/analytics";
 
 /**
  * Marketing pixels (GA4, Meta, TikTok, X), injected at runtime.
@@ -131,6 +132,11 @@ function bootPixels() {
       })
       .catch(() => {
         // marketing pixels must never affect the site
+      })
+      .finally(() => {
+        // Even a failed boot must not drop funnel events — flushing marks
+        // pixels ready so later events fire into whatever did load.
+        flushPixelBacklog();
       });
 }
 

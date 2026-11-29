@@ -19,6 +19,8 @@ declare global {
     fbq?: (...args: unknown[]) => void;
     ttq?: { track?: (event: string, params?: Record<string, unknown>) => void };
     twq?: (...args: unknown[]) => void;
+    __pixelsReady?: boolean;
+    __pixelBacklog?: Array<{ event: string; params: AnalyticsParams }>;
   }
 }
 
@@ -38,6 +40,16 @@ export type AnalyticsParams = Record<string, string | number | boolean | undefin
 
 export function trackEvent(event: string, params: AnalyticsParams = {}) {
   if (typeof window === "undefined") return;
+
+  // Pixels boot after consent + a config fetch. Events that fire in the
+  // meantime (e.g. view_project on a direct landing) are buffered here
+  // and replayed by flushPixelBacklog once the SDKs are in place.
+  if (!window.__pixelsReady) {
+    window.__pixelBacklog = window.__pixelBacklog || [];
+    if (window.__pixelBacklog.length < 100) {
+      window.__pixelBacklog.push({ event, params });
+    }
+  }
 
   const payload = { event, ...params };
 
@@ -82,5 +94,17 @@ export function trackEvent(event: string, params: AnalyticsParams = {}) {
     } catch {
       // no-op
     }
+  }
+}
+
+/** Replays buffered events once the pixel SDKs are ready. Called by the
+ * Pixels bootstrap; safe to call any number of times. */
+export function flushPixelBacklog() {
+  if (typeof window === "undefined") return;
+  window.__pixelsReady = true;
+  const backlog = window.__pixelBacklog ?? [];
+  window.__pixelBacklog = [];
+  for (const item of backlog) {
+    trackEvent(item.event, item.params);
   }
 }
