@@ -193,7 +193,7 @@ export default function FleetPage() {
         </div>
       </div>
 
-      {error && <div className="px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm">{error}</div>}
+      {error && <div className="px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-600 text-sm">{error}</div>}
       {notice && <div className="px-4 py-3 bg-gold/10 border border-gold/20 rounded-lg text-gold text-sm">{notice}</div>}
 
       {loading ? (
@@ -212,7 +212,7 @@ export default function FleetPage() {
                   <p className="text-muted text-xs mt-1">{jet.class} · {jet.tailNumber}</p>
                 </div>
                 <span className={`shrink-0 text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full ${
-                  jet.status === "Active" ? "bg-emerald-900/30 text-emerald-400" : "bg-gold/10 text-gold"
+                  jet.status === "Active" ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"
                 }`}>
                   {jet.status}
                 </span>

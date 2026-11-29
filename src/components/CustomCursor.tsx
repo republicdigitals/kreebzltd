@@ -26,6 +26,11 @@ export default function CustomCursor() {
   const ringY = useSpring(cursorY, { damping: 28, stiffness: 250, mass: 0.6 });
 
   useEffect(() => {
+    // Touch-only devices (phones, tablets without a mouse) must never see the
+    // custom cursor: taps fire synthesized mouse events, so the ring appears
+    // and then just sits there. Only run when a fine pointer actually exists.
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+
     document.body.classList.add("hide-native-cursor");
 
     const moveCursor = (e: MouseEvent) => {

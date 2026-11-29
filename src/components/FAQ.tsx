@@ -54,7 +54,7 @@ export default function FAQ({
       <div className="max-w-[800px] mx-auto px-6 lg:px-12">
         <div className="text-center mb-16">
           <h2 className="display-serif-sm text-off-white mb-4">{heading}</h2>
-          <p className="uppercase tracking-[0.2em] text-[10px] text-gold">{eyebrow}</p>
+          <p className="uppercase tracking-[0.2em] text-[10px] text-muted">{eyebrow}</p>
         </div>
 
         <div className="space-y-4">
@@ -63,14 +63,14 @@ export default function FAQ({
             return (
               <div 
                 key={faq.question} 
-                className={`border border-border rounded-lg overflow-hidden transition-colors duration-300 ${isOpen ? 'bg-obsidian border-gold/40' : 'bg-transparent'}`}
+                className={`border border-border rounded-lg overflow-hidden transition-colors duration-300 ${isOpen ? 'bg-obsidian border-border-strong' : 'bg-transparent'}`}
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : i)}
                   className="w-full flex items-center justify-between p-6 text-left focus:outline-none"
                 >
                   <span className="font-sans font-medium text-lg text-off-white pr-8">{faq.question}</span>
-                  <div className={`shrink-0 w-8 h-8 rounded-full border flex items-center justify-center transition-colors ${isOpen ? 'border-gold text-gold bg-gold/5' : 'border-border-strong text-muted'}`}>
+                  <div className={`shrink-0 w-8 h-8 rounded-full border flex items-center justify-center transition-colors ${isOpen ? 'border-off-white text-off-white' : 'border-border-strong text-muted'}`}>
                     {isOpen ? <Minus size={16} /> : <Plus size={16} />}
                   </div>
                 </button>

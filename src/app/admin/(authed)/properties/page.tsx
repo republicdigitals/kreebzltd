@@ -113,9 +113,9 @@ export default function AdminPropertiesList() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <span className={`px-2 py-1 rounded-none text-xs font-medium whitespace-nowrap ${
-                          property.status === 'For Sale' ? 'bg-cyan-900/30 text-cyan-500' :
-                          property.status === 'For Lease' ? 'bg-fuchsia-900/30 text-fuchsia-500' :
-                          'bg-emerald-900/30 text-emerald-500'
+                          property.status === 'For Sale' ? 'bg-cyan-50 text-cyan-700' :
+                          property.status === 'For Lease' ? 'bg-fuchsia-50 text-fuchsia-700' :
+                          'bg-emerald-50 text-emerald-700'
                         }`}>
                           {property.status}
                         </span>
@@ -181,9 +181,9 @@ export default function AdminPropertiesList() {
                       </div>
                     </div>
                     <span className={`px-2 py-1 rounded-none text-[10px] font-medium whitespace-nowrap ${
-                      property.status === 'For Sale' ? 'bg-cyan-900/30 text-cyan-500' :
-                      property.status === 'For Lease' ? 'bg-fuchsia-900/30 text-fuchsia-500' :
-                      'bg-emerald-900/30 text-emerald-500'
+                      property.status === 'For Sale' ? 'bg-cyan-50 text-cyan-700' :
+                      property.status === 'For Lease' ? 'bg-fuchsia-50 text-fuchsia-700' :
+                      'bg-emerald-50 text-emerald-700'
                     }`}>
                       {property.status}
                     </span>

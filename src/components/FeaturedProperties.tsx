@@ -11,6 +11,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import RevealText from "./RevealText";
+import { useCurrency } from "@/context/CurrencyContext";
 import Button from "./ui/Button";
 
 const AUTOPLAY_MS = 6000;
@@ -21,6 +22,7 @@ export default function FeaturedProperties({ properties }: { properties: Propert
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [canScroll, setCanScroll] = useState(false);
   const [paused, setPaused] = useState(false);
+  const { displayPrice } = useCurrency();
   
   const containerRef = useRef<HTMLElement>(null);
   
@@ -162,7 +164,7 @@ export default function FeaturedProperties({ properties }: { properties: Propert
                           </p>
                         </div>
                         <p className="font-sans font-bold text-white text-[15px] whitespace-nowrap shrink-0">
-                          {property.price}
+                          {property.priceOnRequest ? "Price on request" : displayPrice(property.priceValue, property.price, property.priceCurrency)}
                         </p>
                       </div>
                       <div className="flex items-center gap-4 mt-3 pt-3 border-t border-white/20 text-white/70 text-[12px] tracking-wide">

@@ -31,13 +31,13 @@ function fmtDate(d: string) {
 
 function statusClass(s: string) {
   switch (s) {
-    case "Confirmed": return "bg-emerald-900/30 text-emerald-400";
-    case "Completed": return "bg-emerald-900/30 text-emerald-500";
-    case "Pending":   return "bg-gold/10 text-gold";
-    case "Cancelled": return "bg-red-900/30 text-red-400";
-    case "Paid":      return "bg-emerald-900/30 text-emerald-400";
-    case "Unpaid":    return "bg-gold/10 text-gold";
-    case "Refunded":  return "bg-violet-900/30 text-violet-400";
+    case "Confirmed": return "bg-emerald-50 text-emerald-700";
+    case "Completed": return "bg-emerald-50 text-emerald-700";
+    case "Pending":   return "bg-amber-50 text-amber-700";
+    case "Cancelled": return "bg-red-50 text-red-600";
+    case "Paid":      return "bg-emerald-50 text-emerald-700";
+    case "Unpaid":    return "bg-amber-50 text-amber-700";
+    case "Refunded":  return "bg-violet-50 text-violet-700";
     default:          return "bg-obsidian-light text-muted";
   }
 }
@@ -151,7 +151,7 @@ export default function BookingsPage() {
       </div>
 
       {error && (
-        <div className="px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm">{error}</div>
+        <div className="px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-600 text-sm">{error}</div>
       )}
 
       {conflictingIds.size > 0 && (
