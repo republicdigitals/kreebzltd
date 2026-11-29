@@ -38,12 +38,26 @@ const PIXEL_EVENTS: Record<string, { meta?: string; tiktok?: string }> = {
 
 export type AnalyticsParams = Record<string, string | number | boolean | undefined>;
 
+function analyticsAllowed(): boolean {
+  try {
+    return localStorage.getItem("kreebz_cookie_consent") === "true";
+  } catch {
+    return false;
+  }
+}
+
 export function trackEvent(event: string, params: AnalyticsParams = {}) {
   if (typeof window === "undefined") return;
 
-  // Pixels boot after consent + a config fetch. Events that fire in the
-  // meantime (e.g. view_project on a direct landing) are buffered here
-  // and replayed by flushPixelBacklog once the SDKs are in place.
+  // Consent is checked on every call, not once at boot: a mid-session
+  // decline stops all forwarding immediately (client-side navigation
+  // keeps loaded pixels alive), and activity from before consent was
+  // given is never recorded anywhere — not even in the backlog.
+  if (!analyticsAllowed()) return;
+
+  // With consent granted, events fired while the pixel SDKs are still
+  // booting (e.g. view_project on a direct landing) are buffered and
+  // replayed by flushPixelBacklog once they are in place.
   if (!window.__pixelsReady) {
     window.__pixelBacklog = window.__pixelBacklog || [];
     if (window.__pixelBacklog.length < 100) {

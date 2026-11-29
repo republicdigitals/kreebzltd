@@ -67,7 +67,8 @@ export default function CookiePreferencesControls() {
       </div>
       {consent === "false" && (
         <p className="text-xs text-muted mt-4">
-          Declining takes full effect on your next page load.
+          No further activity is tracked from this moment. Scripts already
+          loaded in this tab are fully gone on your next page load.
         </p>
       )}
     </div>
