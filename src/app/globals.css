@@ -1,4 +1,4 @@
-@import url('https://api.fontshare.com/v2/css?f[]=satoshi@300,500,700,900&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@300,500,700,900&f[]=zodiak@300,301,400,401&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
 
@@ -240,6 +240,14 @@ body.nav-menu-open .concierge-fab {
 }
 
 /* Display editorial — brochure-style uppercase headlines */
+
+/* Zodiak (Fontshare) — the editorial serif voice for hero statements.
+   Deliberately separate from --font-serif, which aliases to Satoshi for
+   legacy reasons. */
+.font-editorial {
+  font-family: 'Zodiak', 'Georgia', serif;
+}
+
 .display-serif {
   font-family: var(--font-sans);
   font-weight: 900;
