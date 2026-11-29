@@ -187,7 +187,7 @@ export default function PropertyEditor() {
             if (Array.isArray(data.floorPlans)) {
               setFloorPlans(data.floorPlans);
             }
-            if (Array.isArray(data.amenities)) setAmenityKeys(data.amenities.map((a: string) => amenityKey(a) ?? a).filter((k: string) => AMENITY_CATALOG.some((c) => c.key === k)));
+            if (Array.isArray(data.amenities)) setAmenityKeys(data.amenities.map((a: string) => amenityKey(a) ?? a));
             if (Array.isArray(data.inclusions)) setInclusionsText(data.inclusions.join("\n"));
             if (Array.isArray(data.exclusions)) setExclusionsText(data.exclusions.join("\n"));
           } else {
@@ -664,6 +664,7 @@ export default function PropertyEditor() {
                     key={key}
                     type="button"
                     onClick={() => setAmenityKeys(checked ? amenityKeys.filter((k) => k !== key) : [...amenityKeys, key])}
+                    aria-pressed={checked}
                     className={`flex items-center gap-2 border rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${
                       checked ? "border-neutral-900 bg-neutral-900 text-white" : "border-neutral-300 bg-white text-neutral-700 hover:border-neutral-500"
                     }`}
@@ -673,6 +674,21 @@ export default function PropertyEditor() {
                   </button>
                 );
               })}
+              {/* Uncatalogued legacy/custom entries — preserved so editing never
+                  silently erases data; removable individually. */}
+              {amenityKeys.filter((k) => !AMENITY_CATALOG.some((c) => c.key === k)).map((k) => (
+                <span key={k} className="flex items-center gap-2 border border-dashed border-neutral-400 rounded-lg px-3 py-2.5 text-sm text-neutral-600">
+                  <span>{k}</span>
+                  <button
+                    type="button"
+                    aria-label={`Remove ${k}`}
+                    onClick={() => setAmenityKeys(amenityKeys.filter((x) => x !== k))}
+                    className="text-neutral-400 hover:text-red-600"
+                  >
+                    ×
+                  </button>
+                </span>
+              ))}
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
