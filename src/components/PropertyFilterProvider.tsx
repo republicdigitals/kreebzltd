@@ -11,6 +11,14 @@ import {
 } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { type Property } from "@/data/properties";
+import { NGN_PER_USD } from "@/lib/currency";
+
+/** priceValue is denominated in the listing's own currency — normalize to
+ *  USD so filtering and sorting compare like with like. */
+function usdValue(p: Property): number {
+  const ngn = (p.priceCurrency ?? "").toUpperCase().includes("NGN") || (p.priceCurrency ?? "").includes("₦");
+  return ngn ? p.priceValue / NGN_PER_USD : p.priceValue;
+}
 
 export type SortOption = "featured" | "price-asc" | "price-desc" | "newest";
 
@@ -29,6 +37,8 @@ export interface PropertyFilters {
 interface FilterContextValue {
   filters: PropertyFilters;
   filtered: Property[];
+  /** The full unfiltered portfolio — e.g. for validating recently-viewed slugs. */
+  all: Property[];
   total: number;
   activeFilterCount: number;
   setFilter: <K extends keyof PropertyFilters>(key: K, value: PropertyFilters[K]) => void;
@@ -154,8 +164,8 @@ export function PropertyFilterProvider({ children, initialProperties }: { childr
       const matchesType = filters.type === "all" || p.type === filters.type;
       const matchesBeds = filters.beds === null || p.beds >= filters.beds;
       const matchesBaths = filters.baths === null || p.baths >= filters.baths;
-      const matchesPriceMin = filters.priceMin === null || p.priceValue >= filters.priceMin;
-      const matchesPriceMax = filters.priceMax === null || p.priceValue <= filters.priceMax;
+      const matchesPriceMin = filters.priceMin === null || usdValue(p) >= filters.priceMin;
+      const matchesPriceMax = filters.priceMax === null || usdValue(p) <= filters.priceMax;
 
       return (
         matchesQuery &&
@@ -171,10 +181,10 @@ export function PropertyFilterProvider({ children, initialProperties }: { childr
 
     switch (filters.sort) {
       case "price-asc":
-        result = [...result].sort((a, b) => a.priceValue - b.priceValue);
+        result = [...result].sort((a, b) => usdValue(a) - usdValue(b));
         break;
       case "price-desc":
-        result = [...result].sort((a, b) => b.priceValue - a.priceValue);
+        result = [...result].sort((a, b) => usdValue(b) - usdValue(a));
         break;
       case "newest":
         result = [...result].sort((a, b) => b.priceValue - a.priceValue);
@@ -212,6 +222,7 @@ export function PropertyFilterProvider({ children, initialProperties }: { childr
     () => ({
       filters,
       filtered,
+      all: initialProperties,
       total: filtered.length,
       activeFilterCount,
       setFilter,
@@ -224,6 +235,7 @@ export function PropertyFilterProvider({ children, initialProperties }: { childr
     [
       filters,
       filtered,
+      initialProperties,
       activeFilterCount,
       setFilter,
       clearFilters,
