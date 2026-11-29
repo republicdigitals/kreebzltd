@@ -352,20 +352,6 @@ export default function PropertyDetail({ property, nextProperty, projectClips, p
                 <p className="text-lead text-off-white/85 leading-relaxed">
                   {property.description}
                 </p>
-                <div className="flex flex-wrap gap-3 mt-8">
-                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-obsidian-light rounded-full text-sm font-medium text-off-white">
-                    <BedDouble size={15} strokeWidth={1.5} className="text-gold" /> {property.beds} Bedrooms
-                  </span>
-                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-obsidian-light rounded-full text-sm font-medium text-off-white">
-                    <Bath size={15} strokeWidth={1.5} className="text-gold" /> {property.baths} Bathrooms
-                  </span>
-                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-obsidian-light rounded-full text-sm font-medium text-off-white">
-                    <Home size={15} strokeWidth={1.5} className="text-gold" /> {property.type}
-                  </span>
-                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-obsidian-light rounded-full text-sm font-medium text-off-white">
-                    <Tag size={15} strokeWidth={1.5} className="text-gold" /> {property.status}
-                  </span>
-                </div>
               </div>
             </div>
           </motion.div>
@@ -389,13 +375,8 @@ export default function PropertyDetail({ property, nextProperty, projectClips, p
               <div className="space-y-10">
                 {property.rooms.map((room) => (
                   <div key={room.heading}>
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="w-8 h-8 rounded-full bg-surface border border-border flex items-center justify-center text-gold shrink-0">
-                        <Home size={14} strokeWidth={1.5} />
-                      </span>
-                      <h3 className="font-sans font-bold text-off-white text-lg">{room.heading}</h3>
-                    </div>
-                    <p className="text-body text-muted leading-relaxed pl-11">{room.body}</p>
+                    <h3 className="font-sans font-bold text-off-white text-lg mb-3">{room.heading}</h3>
+                    <p className="text-body text-muted leading-relaxed">{room.body}</p>
                   </div>
                 ))}
               </div>
@@ -411,10 +392,10 @@ export default function PropertyDetail({ property, nextProperty, projectClips, p
                       <button
                         key={plan.title}
                         onClick={() => setActiveFloorPlan(index)}
-                        className={`px-4 py-2 rounded-full text-xs font-medium transition-colors ${
+                        className={`pb-2 text-xs font-medium border-b-2 transition-colors ${
                           activeFloorPlan === index
-                            ? "bg-gold text-ink"
-                            : "bg-surface border border-border text-muted hover:border-gold hover:text-gold"
+                            ? "border-off-white text-off-white"
+                            : "border-transparent text-muted hover:text-off-white"
                         }`}
                       >
                         {plan.title}
