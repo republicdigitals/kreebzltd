@@ -68,6 +68,15 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full antialiased overflow-x-clip">
       <head>
+        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://api.fontshare.com/v2/css?f[]=satoshi@300,500,700,900&display=swap"
+        />
+        <link
+          rel="stylesheet"
+          href="https://api.fontshare.com/v2/css?f[]=zodiak@300,301,400,401&display=swap"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

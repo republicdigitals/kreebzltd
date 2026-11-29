@@ -33,7 +33,7 @@ const services = [
 
 export default function ServiceCards() {
   return (
-    <section className="py-24 lg:py-32 bg-obsidian-light border-y border-border">
+    <section id="services" className="py-20 lg:py-28 bg-obsidian border-b border-border">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end mb-14 lg:mb-20">
           <div className="lg:col-span-7">

@@ -94,22 +94,91 @@ export default function FeaturedProperties({ properties }: { properties: Propert
     });
   }, { scope: containerRef });
 
+  const useStaticGrid = featured.length <= 2;
+
   return (
-    <section ref={containerRef} className="py-24 lg:py-32 bg-obsidian-light border-y border-border">
+    <section id="portfolio" ref={containerRef} className="py-20 lg:py-28 bg-obsidian border-b border-border">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-        {/* Section heading */}
-        <div className="text-center mb-14">
-          <p className="reveal-up flex items-center justify-center gap-5 eyebrow text-gold tracking-[0.25em] mb-8">
-            <span className="hidden sm:block h-px w-16 lg:w-28 bg-border" aria-hidden="true" />
-            Featured Listings
-            <span className="hidden sm:block h-px w-16 lg:w-28 bg-border" aria-hidden="true" />
-          </p>
-          <h2 className="reveal-up text-off-white display-serif-sm mb-4">
-            <RevealText text="Every listing, personally vetted" delay={0.2} />
-          </h2>
-          <p className="reveal-up text-muted text-lead">Homes for living and long-term value</p>
+        {/* Section heading — left-aligned to match Developments & Services */}
+        <div className="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end lg:mb-14">
+          <div>
+            <p className="eyebrow mb-4 text-gold">Featured Listings</p>
+            <h2 className="display-serif-sm text-off-white">
+              <RevealText text="Every listing, personally vetted" delay={0.15} />
+            </h2>
+          </div>
+          <Link
+            href="/properties"
+            className="inline-flex items-center gap-3 text-off-white/75 transition-colors hover:text-gold shrink-0"
+          >
+            <span className="eyebrow">Full portfolio</span>
+            <ArrowRight size={16} strokeWidth={1.5} />
+          </Link>
         </div>
 
+        {useStaticGrid ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            {featured.map((property) => (
+              <Link
+                key={property.id}
+                href={`/property/${property.slug}`}
+                data-cursor="View"
+                className="block w-full aspect-[4/3] group relative overflow-hidden bg-panel"
+              >
+                {property.image ? (
+                  <Image
+                    src={property.image}
+                    alt={property.address}
+                    fill
+                    priority
+                    className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center bg-surface-2">
+                    <span className="uppercase text-[11px] text-muted tracking-[0.3em]">
+                      {property.imagePlaceholder || "IMAGE PENDING"}
+                    </span>
+                  </div>
+                )}
+
+                <span className="absolute top-5 left-5 z-10 px-3 py-1.5 bg-black/70 backdrop-blur-md text-white/95 uppercase text-[9px] tracking-[0.2em] font-semibold">
+                  {property.status}
+                </span>
+
+                <span className="absolute top-5 right-5 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 bg-black/55 backdrop-blur-sm text-white text-[10px] tracking-wide">
+                  <MapPin size={11} strokeWidth={2} />
+                  {property.neighbourhood || property.city}
+                </span>
+
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent pt-28 p-6 lg:p-8">
+                  <div className="flex items-end justify-between gap-4">
+                    <div className="min-w-0">
+                      <p className="font-editorial font-light text-white text-[26px] lg:text-[32px] leading-tight truncate">
+                        {property.type} — {property.neighbourhood}
+                      </p>
+                      <p className="text-white/70 mt-1 text-sm truncate">
+                        {property.address}
+                      </p>
+                    </div>
+                    <p className="font-sans font-bold text-white text-[18px] lg:text-[20px] whitespace-nowrap shrink-0">
+                      {property.priceOnRequest ? "Price on request" : displayPrice(property.priceValue, property.price, property.priceCurrency)}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-4 mt-4 pt-3.5 border-t border-white/20 text-white/75 text-[12px] tracking-wide">
+                    <span>{property.beds} Beds</span>
+                    <span className="w-px h-3 bg-white/30" />
+                    <span>{property.baths} Baths</span>
+                    <span className="ml-auto inline-flex items-center gap-1.5 text-white/90 group-hover:text-gold text-[11px] uppercase tracking-[0.18em] font-semibold transition-colors">
+                      View residence
+                      <ArrowRight size={13} strokeWidth={1.5} className="transition-transform duration-300 group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        ) : (
         <div
           className="carousel-reveal relative"
           onMouseEnter={() => setPaused(true)}
@@ -230,14 +299,17 @@ export default function FeaturedProperties({ properties }: { properties: Propert
           </div>
           )}
         </div>
+        )}
 
-        {/* View all CTA */}
-        <div className="reveal-up flex justify-center mt-20">
-          <Button href="/properties" variant="secondary" className="inline-flex items-center gap-4">
-            See the full portfolio
-            <ArrowRight size={16} strokeWidth={1.5} className="transition-transform duration-500 group-hover:translate-x-2" />
-          </Button>
-        </div>
+        {/* View all CTA — shown for carousel mode; static grid uses the header link */}
+        {!useStaticGrid && (
+          <div className="reveal-up flex justify-start mt-12">
+            <Button href="/properties" variant="secondary" className="inline-flex items-center gap-4">
+              See the full portfolio
+              <ArrowRight size={16} strokeWidth={1.5} className="transition-transform duration-500 group-hover:translate-x-2" />
+            </Button>
+          </div>
+        )}
       </div>
     </section>
   );
