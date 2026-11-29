@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
-import { formatConvertedPrice, type Currency } from "@/lib/currency";
+import { formatConvertedPrice, cleanPriceString, type Currency } from "@/lib/currency";
 
 interface CurrencyContextValue {
   currency: Currency;
@@ -41,9 +41,17 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
   const displayPrice = useCallback(
     (priceValue: number | null | undefined, fallback: string, listingCurrency?: string | null) => {
       if (priceValue != null && priceValue > 0) {
-        return formatConvertedPrice(priceValue, currency, listingCurrency);
+        const compact = formatConvertedPrice(priceValue, currency, listingCurrency);
+        // Preserve qualifiers carried by the fallback string: billing periods
+        // ("₦25,000,000 / year" must not collapse to a bare amount) and leading
+        // qualifiers — "From $2m" is a starting price, not a fixed one.
+        const period = fallback.match(/(\s*(?:\/\s*|per\s+|p\.?a\.?\s*$)(?:year|yr|annum|month|mo|week|night)?s?\.?)\s*$/i);
+        const prefix = fallback.match(/^\s*(from|offers\s+(?:over|in excess of)|guide(?:\s+price)?|up\s+to)\s+/i);
+        const head = prefix ? prefix[1].replace(/\s+/g, " ") + " " : "";
+        const tail = period ? period[1].replace(/\s+/g, " ").replace(/\/(\S)/, "/$1") : "";
+        return head + compact + tail;
       }
-      return fallback;
+      return cleanPriceString(fallback);
     },
     [currency]
   );
