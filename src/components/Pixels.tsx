@@ -32,14 +32,24 @@ function injectScript(id: string, code: string) {
   document.head.appendChild(script);
 }
 
-export default function Pixels() {
-  useEffect(() => {
-    let cancelled = false;
+function hasConsent() {
+  try {
+    return localStorage.getItem("kreebz_cookie_consent") === "true";
+  } catch {
+    return false;
+  }
+}
 
-    fetch("/api/tracking")
+let booted = false;
+
+function bootPixels() {
+  if (booted) return;
+  booted = true;
+
+  fetch("/api/tracking")
       .then((res) => (res.ok ? res.json() : null))
       .then((config) => {
-        if (!config || cancelled) return;
+        if (!config) return;
 
         // GA4 — only when the layout has not already injected it from env
         if (config.gaId && typeof window.gtag !== "function") {
@@ -122,10 +132,20 @@ export default function Pixels() {
       .catch(() => {
         // marketing pixels must never affect the site
       });
+}
 
-    return () => {
-      cancelled = true;
-    };
+export default function Pixels() {
+  useEffect(() => {
+    // Marketing trackers load only after the visitor accepts cookies.
+    // If they accept during this session, the banner's event boots them
+    // immediately — no reload, no lost attribution on the landing page.
+    if (hasConsent()) {
+      bootPixels();
+      return;
+    }
+    const onConsent = () => bootPixels();
+    window.addEventListener("kreebz:consent", onConsent, { once: true });
+    return () => window.removeEventListener("kreebz:consent", onConsent);
   }, []);
 
   return null;

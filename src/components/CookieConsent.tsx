@@ -20,6 +20,12 @@ export default function CookieConsent() {
 
   const acceptCookies = () => {
     localStorage.setItem("kreebz_cookie_consent", "true");
+    window.dispatchEvent(new Event("kreebz:consent"));
+    setIsVisible(false);
+  };
+
+  const declineCookies = () => {
+    localStorage.setItem("kreebz_cookie_consent", "false");
     setIsVisible(false);
   };
 
@@ -57,7 +63,7 @@ export default function CookieConsent() {
               Accept
             </button>
             <button
-              onClick={() => setIsVisible(false)}
+              onClick={declineCookies}
               className="flex-1 border border-white/25 hover:border-white text-white px-3 py-2 md:px-4 md:py-2.5 rounded-[var(--radius-sm)] text-xs md:text-sm font-medium transition-colors"
             >
               Decline

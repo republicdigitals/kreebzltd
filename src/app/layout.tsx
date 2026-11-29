@@ -51,15 +51,8 @@ export const metadata: Metadata = {
   },
 };
 
-import Script from "next/script";
 import AppProviders from "@/components/AppProviders";
 import Pixels from "@/components/Pixels";
-
-// Only allow well-formed GA4 IDs — prevents a malformed env value from
-// breaking out of the inline gtag config string.
-const gaId = /^G-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GA_ID ?? "")
-  ? process.env.NEXT_PUBLIC_GA_ID
-  : undefined;
 
 export default function RootLayout({
   children,
@@ -99,29 +92,6 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col overflow-x-clip">
-        {/* Google Analytics — only rendered when a real measurement ID is configured */}
-        {gaId && (
-          <>
-            <Script
-              strategy="afterInteractive"
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-            />
-            <Script
-              id="google-analytics"
-              strategy="afterInteractive"
-              dangerouslySetInnerHTML={{
-                __html: `
-                  window.dataLayer = window.dataLayer || [];
-                  function gtag(){dataLayer.push(arguments);}
-                  gtag('js', new Date());
-                  gtag('config', '${gaId}', {
-                    page_path: window.location.pathname,
-                  });
-                `,
-              }}
-            />
-          </>
-        )}
         <Pixels />
         <AppProviders>
           {children}
