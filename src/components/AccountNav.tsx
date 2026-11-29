@@ -45,14 +45,14 @@ export default function AccountNav() {
             className={cn(
               "flex items-center gap-4 px-6 py-4 rounded-md transition-all duration-300 group",
               isActive 
-                ? "bg-gold/10 text-gold border border-gold/20" 
-                : "text-muted hover:text-off-white hover:bg-white/5 border border-transparent"
+                ? "bg-surface-2 text-off-white border border-transparent font-medium" 
+                : "text-muted hover:text-off-white hover:bg-obsidian/60 border border-transparent"
             )}
           >
             <Icon 
               size={18} 
               strokeWidth={isActive ? 2 : 1.5} 
-              className={cn(isActive ? "text-gold" : "text-muted group-hover:text-off-white")}
+              className={cn(isActive ? "text-off-white" : "text-muted group-hover:text-off-white")}
             />
             <span className="font-sans text-sm tracking-wide uppercase">{link.name}</span>
           </Link>
@@ -61,9 +61,9 @@ export default function AccountNav() {
 
       <button
         onClick={() => signOut({ callbackUrl: "/" })}
-        className="flex items-center gap-4 px-6 py-4 rounded-md transition-all duration-300 text-red-400/70 hover:text-red-400 hover:bg-red-400/10 border border-transparent group mt-8 w-full text-left"
+        className="flex items-center gap-4 px-6 py-4 rounded-md transition-all duration-300 text-muted hover:text-red-500 hover:bg-obsidian/60 border border-transparent group mt-8 w-full text-left"
       >
-        <LogOut size={18} strokeWidth={1.5} className="group-hover:text-red-400" />
+        <LogOut size={18} strokeWidth={1.5} />
         <span className="font-sans text-sm tracking-wide uppercase">Sign Out</span>
       </button>
     </nav>

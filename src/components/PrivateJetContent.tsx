@@ -5,11 +5,10 @@ import Image from "next/image";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
+import { compactPrice } from "@/lib/currency";
 import {
   ArrowRight,
   ArrowDown,
-  Users,
-  Gauge,
   Clock,
   Plane,
   Minus,
@@ -35,6 +34,10 @@ interface Jet {
   range: string;
   baseHourlyRate: number;
   image?: string;
+}
+
+function formatNairaCompact(kobo: number) {
+  return compactPrice("₦", kobo / 100);
 }
 
 function formatNaira(kobo: number) {
@@ -318,72 +321,56 @@ export default function PrivateJetContent() {
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {fleet.map((jet, i) => (
+            <div className="border-t border-border">
+              {fleet.map((jet) => (
                 <motion.div
                   key={jet.id}
-                  initial={{ opacity: 0, y: 32 }}
+                  initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.7, delay: i * 0.1 }}
-                  className="group bg-obsidian-light border border-border/30 hover:border-gold/50 transition-all duration-500"
+                  transition={{ duration: 0.6, delay: 0.05 }}
+                  className="group grid gap-8 lg:grid-cols-12 lg:items-center py-10 lg:py-14 border-b border-border"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden">
+                  <div className="relative aspect-[16/10] overflow-hidden lg:col-span-5">
                     {jet.image ? (
                       <Image
                         src={jet.image}
                         alt={jet.name}
                         fill
-                        sizes="(min-width: 768px) 33vw, 100vw"
-                        className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                        sizes="(min-width: 1024px) 42vw, 100vw"
+                        className="object-cover object-center transition-transform duration-[1.4s] ease-[cubic-bezier(0.25,0.1,0.25,1)] group-hover:scale-[1.04]"
                       />
                     ) : (
                       <div className="w-full h-full bg-surface flex items-center justify-center">
                         <Plane size={40} className="text-muted/30" />
                       </div>
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-obsidian-light via-transparent to-transparent" />
-                    <span className="absolute top-4 left-4 eyebrow text-gold-light bg-obsidian/80 backdrop-blur-sm px-3 py-1.5">
-                      {jet.class}
-                    </span>
                   </div>
 
-                  <div className="p-8">
-                    <div className="flex items-baseline justify-between mb-1">
-                      <h3 className="font-serif text-off-white text-[26px] font-light">{jet.name}</h3>
-                    </div>
-                    {jet.tailNumber && (
-                      <p className="text-muted/70 text-[11px] tracking-[0.25em] uppercase mb-4">
-                        Tail {jet.tailNumber}
-                      </p>
-                    )}
-                    <p className="font-serif text-gold-light text-[22px] italic mb-6">
-                      {formatNaira(jet.baseHourlyRate)}
-                      <span className="text-[14px] not-italic text-muted">/hr</span>
+                  <div className="lg:col-span-7 lg:pl-6">
+                    <p className="text-[11px] uppercase tracking-[0.2em] text-muted">
+                      {jet.class}{jet.tailNumber ? ` · Tail ${jet.tailNumber}` : ""}
+                    </p>
+                    <h3 className="font-serif text-off-white font-light text-[clamp(28px,3.4vw,44px)] leading-tight mt-3">
+                      {jet.name}
+                    </h3>
+                    <p className="text-muted text-sm leading-relaxed mt-4 max-w-md">
+                      Up to {jet.passengers} passengers · {jet.range} range
                     </p>
 
-                    <ul className="space-y-3 mb-8">
-                      <li className="flex items-center justify-between text-[13px] border-b border-border pb-3">
-                        <span className="flex items-center gap-2 text-gold-light/60 uppercase text-[10px] tracking-[0.18em]">
-                          <Users size={11} /> Capacity
-                        </span>
-                        <span className="text-off-white">Up to {jet.passengers} pax</span>
-                      </li>
-                      <li className="flex items-center justify-between text-[13px] border-b border-border pb-3">
-                        <span className="flex items-center gap-2 text-gold-light/60 uppercase text-[10px] tracking-[0.18em]">
-                          <Gauge size={11} /> Range
-                        </span>
-                        <span className="text-off-white">{jet.range}</span>
-                      </li>
-                    </ul>
-
-                    <button
-                      onClick={() => handleSelectJet(jet)}
-                      className="w-full flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-gold border-t border-border/20 pt-6 hover:text-gold-light transition-colors group/btn"
-                    >
-                      Charter this aircraft
-                      <ArrowRight size={14} className="transition-transform duration-300 group-hover/btn:translate-x-1" />
-                    </button>
+                    <div className="flex flex-wrap items-end justify-between gap-6 mt-8 pt-6 border-t border-border/60">
+                      <p className="font-serif font-light text-off-white text-[clamp(20px,2.2vw,28px)]">
+                        {formatNairaCompact(jet.baseHourlyRate)}
+                        <span className="text-muted text-sm font-sans"> / hour</span>
+                      </p>
+                      <button
+                        onClick={() => handleSelectJet(jet)}
+                        className="group/btn inline-flex items-center gap-3 text-off-white text-sm font-medium border-b border-off-white pb-1 hover:border-gold hover:text-gold transition-colors duration-300"
+                      >
+                        Charter this aircraft
+                        <ArrowRight size={15} strokeWidth={1.5} className="transition-transform duration-300 group-hover/btn:translate-x-1" />
+                      </button>
+                    </div>
                   </div>
                 </motion.div>
               ))}
