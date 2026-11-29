@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { getPublishedPropertyBySlug, getPublishedPropertyById } from "@/data/properties";
 import { formatConvertedPrice, cleanPriceString } from "@/lib/currency";
+import { amenityDef, completionLabel } from "@/lib/amenities";
 import PackPrintButton from "@/components/PackPrintButton";
 
 export const dynamic = "force-dynamic";
@@ -61,7 +62,7 @@ export default async function InvestorPackPage({
       value: [(property.parkingCount ?? 0) > 0 ? `${property.parkingCount}` : "", property.parkingType || ""].filter(Boolean).join(" · "),
     },
     property.furnishing && { label: "Furnishing", value: property.furnishing },
-    property.completionStatus && { label: "Completion", value: property.completionStatus },
+    property.completionStatus && { label: "Completion", value: completionLabel(property.completionStatus) },
     property.handoverDate && { label: "Handover", value: property.handoverDate },
     property.titleStatus && { label: "Title", value: property.titleStatus },
     property.tenure && { label: "Tenure", value: property.tenure },
@@ -153,7 +154,7 @@ export default async function InvestorPackPage({
               <div>
                 <h2 className="text-[10px] uppercase tracking-[0.25em] text-black/50 pb-3 border-b border-black/10">Amenities</h2>
                 <ul className="mt-3 space-y-1.5">
-                  {property.amenities.map((a) => <li key={a} className="text-sm text-black/80">{a}</li>)}
+                  {property.amenities.map((a) => <li key={a} className="text-sm text-black/80">{amenityDef(a)?.label ?? a}</li>)}
                 </ul>
               </div>
             )}
