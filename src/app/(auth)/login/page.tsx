@@ -73,7 +73,7 @@ function LoginForm() {
       </Suspense>
       <AuthShell
         headlineRoman="Welcome back."
-        headlineItalic="Your file is where you left it."
+        headlineItalic="Pick up where you left off."
       >
         <h2 className="font-editorial font-light text-3xl text-black">Sign in</h2>
         <p className="text-black/55 mt-2 mb-8 text-sm">

@@ -9,7 +9,7 @@ export default function ConciergeCTA() {
         </h3>
         <div className="lg:justify-self-end lg:text-right lg:pb-1">
           <p className="text-muted text-sm leading-relaxed max-w-sm lg:ml-auto mb-6">
-            Tell us what you&apos;re after and we&apos;ll source it — discreetly, off-market, before it ever appears here.
+            Tell us what you&apos;re after and we&apos;ll source it discreetly, off-market, before it ever appears here.
           </p>
           <a
             href="/concierge"

@@ -46,17 +46,17 @@ const pillars = [
   {
     icon: TrendingUp,
     title: "Strategic marketing & sales",
-    desc: "Pre-launch positioning, a curated buyer network, and campaigns built for absorption — not just awareness.",
+    desc: "Pre-launch positioning, a curated buyer network, and campaigns built for absorption, not just awareness.",
   },
   {
     icon: ShieldCheck,
     title: "Premium facility management",
-    desc: "Concierge cover, predictive maintenance and strict privacy — protecting the asset's value and your reputation after handover.",
+    desc: "Concierge cover, predictive maintenance and strict privacy, protecting the asset's value and your reputation after handover.",
   },
   {
     icon: Building2,
     title: "The lifestyle ecosystem",
-    desc: "Tenant management, rental oversight and advisory that turn buyers into a community — and a recurring relationship.",
+    desc: "Tenant management, rental oversight and advisory that turn buyers into a community, and into a recurring relationship.",
   },
 ];
 
@@ -68,7 +68,7 @@ export default function PartnershipsContent() {
         eyebrow="Developer Partnerships"
         titleRoman="Sell more. Manage better."
         titleItalic="Keep buyers for life."
-        subtitle="We market, sell and manage your development — so units move faster and residents stay happy long after handover."
+        subtitle="We market, sell and manage your development, so units move faster and residents stay happy long after handover."
         videoSrc="/video/reel/07-construction-towers.mp4"
         poster="/images/partnerships/hero.png"
         primaryAction={{ label: "Start the Conversation", href: "/contact" }}
@@ -84,7 +84,7 @@ export default function PartnershipsContent() {
           >
             Build-and-sell leaves money and reputation on the table. The developers
             who win keep a relationship with buyers{" "}
-            <span className="italic text-gold-light">after handover</span> — we run that for you.
+            <span className="italic text-gold-light">after handover</span>. We run that for you.
           </p>
         </div>
       </section>
@@ -163,7 +163,7 @@ export default function PartnershipsContent() {
             <h2 className="display-serif-sm text-off-white mb-4">One team, three jobs</h2>
             <p className="text-muted text-[15px] max-w-lg mx-auto leading-relaxed">
               We run the whole client journey from first viewing to long-term
-              management — so nothing falls between vendors.
+              management, so nothing falls between vendors.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -197,7 +197,7 @@ export default function PartnershipsContent() {
             <div>
               <p className="eyebrow text-gold tracking-[0.25em] mb-6">In Practice</p>
               <h2 className="display-serif-sm text-off-white mb-6">
-                We&apos;re doing it now — at Bourdillon
+                We&apos;re doing it now, at Bourdillon
               </h2>
               <p className="text-muted text-[15px] leading-[1.9] mb-8">
                 Our own Ikoyi development runs on this exact model: documented
@@ -224,7 +224,7 @@ export default function PartnershipsContent() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent" />
               <span className="absolute bottom-4 left-4 eyebrow text-gold-light bg-obsidian/80 backdrop-blur-sm px-3 py-1.5">
-                Bourdillon, Ikoyi — in progress
+                Bourdillon, Ikoyi. In progress
               </span>
             </div>
           </div>

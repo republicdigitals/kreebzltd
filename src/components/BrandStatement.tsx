@@ -45,7 +45,7 @@ export default function BrandStatement() {
           Why Kreebz
         </p>
         <h2 className="statement-reveal text-off-white display-lg mx-auto" style={{ maxWidth: "22ch" }}>
-          One call. One principal. Every detail of your property handled — from finding it to flying you home to it.
+          One call. One principal. Every detail of your property handled, from finding it to flying you home to it.
         </h2>
       </div>
     </section>

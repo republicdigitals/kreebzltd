@@ -29,13 +29,13 @@ export default function ListingAlertSignup() {
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        setErrorMsg(data?.error || "Something went wrong — try again.");
+        setErrorMsg(data?.error || "Something went wrong. Try again.");
         setState("error");
         return;
       }
       setState("done");
     } catch {
-      setErrorMsg("Network error — try again.");
+      setErrorMsg("Network error. Try again.");
       setState("error");
     }
   };
@@ -44,7 +44,7 @@ export default function ListingAlertSignup() {
     return (
       <div className="border-t border-border py-10">
         <p className="font-serif font-light text-2xl text-off-white">You&apos;re on the list.</p>
-        <p className="mt-2 text-sm text-muted">We&apos;ll write only when something genuinely new lists — never noise.</p>
+        <p className="mt-2 text-sm text-muted">We&apos;ll write only when something genuinely new lists. Never noise.</p>
       </div>
     );
   }
@@ -56,7 +56,7 @@ export default function ListingAlertSignup() {
           <h2 className="font-serif font-light text-2xl lg:text-3xl text-off-white leading-snug">
             The best homes never stay listed long.
           </h2>
-          <p className="mt-2 text-sm text-muted">Leave your email — be told first when something new lists.</p>
+          <p className="mt-2 text-sm text-muted">Leave your email and be told first when something new lists.</p>
         </div>
         <form onSubmit={submit} className="flex flex-col sm:flex-row gap-3">
           <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />

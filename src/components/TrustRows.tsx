@@ -8,19 +8,19 @@ import { ArrowUpRight } from "lucide-react";
 const rows = [
   {
     title: "Vetted homes & investments",
-    desc: "Every listing is checked — title, condition, price — before it reaches you. Ikoyi, Victoria Island, Banana Island.",
+    desc: "Every listing is checked for title, condition, and price before it reaches you. Ikoyi, Victoria Island, Banana Island.",
     href: "/properties",
     image: "/images/banana-villa-render.webp",
   },
   {
     title: "Management you never think about",
-    desc: "Staff, repairs, compliance, tenants — we run the property so you don't have to. Ideal for absentee owners.",
+    desc: "Staff, repairs, compliance, tenants. We run the property so you don't have to. Ideal for absentee owners.",
     href: "/management",
     image: null,
   },
   {
     title: "Private aviation on call",
-    desc: "Light to heavy jets, booked and confirmed through Kreebz. One call — you're wheels-up.",
+    desc: "Light to heavy jets, booked and confirmed through Kreebz. One call and you're wheels-up.",
     href: "/services/private-jet",
     image: null,
   },
@@ -41,7 +41,7 @@ export default function TrustRows() {
             One team for the whole property
           </h2>
           <p className="text-muted text-lead max-w-xl mx-auto mb-8">
-            Find it, buy it, run it — and fly home to it.
+            Find it, buy it, run it, and fly home to it.
           </p>
           <Link
             href="/about"

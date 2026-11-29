@@ -26,7 +26,7 @@ export default function PropertyCard({
           {property.image ? (
             <Image
               src={property.image}
-              alt={`${property.type} in ${property.neighbourhood} — ${property.address}`}
+              alt={`${property.type} in ${property.neighbourhood}, ${property.address}`}
               fill
               quality={85}
               className="object-cover object-center transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,0.1,0.25,1)] md:group-hover:scale-105"

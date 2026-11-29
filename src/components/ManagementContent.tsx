@@ -22,32 +22,32 @@ const scope = [
     n: "01",
     icon: Wrench,
     title: "Repairs & maintenance",
-    desc: "Planned servicing, vetted contractors, and fixes done right the first time — photographed and reported, not just \"sorted\".",
+    desc: "Planned servicing, vetted contractors, and fixes done right the first time. Photographed and reported, not just \"sorted\".",
   },
   {
     n: "02",
     icon: Shield,
     title: "Staff & security",
-    desc: "Vetted, NDA-bound personnel. Drivers, cleaners, guards — hired, managed and accountable to one principal.",
+    desc: "Vetted, NDA-bound personnel. Drivers, cleaners, guards: hired, managed, and accountable to one principal.",
   },
   {
     n: "03",
     icon: FileCheck,
     title: "Bills & compliance",
-    desc: "Service charges, rates, insurance, permits — tracked and settled on schedule so nothing lapses while you're away.",
+    desc: "Service charges, rates, insurance, permits. Tracked and settled on schedule so nothing lapses while you're away.",
   },
   {
     n: "04",
     icon: KeyRound,
     title: "Tenants & income",
-    desc: "Screening, leases, rent collection and renewals. If the property earns, we protect the yield — if it's yours alone, it stays guest-ready.",
+    desc: "Screening, leases, rent collection and renewals. If the property earns, we protect the yield. If it's yours alone, it stays guest-ready.",
   },
 ];
 
 const reporting = [
   { value: "Monthly", label: "Written statement", desc: "Spend, works and incidents in one document" },
   { value: "Photo", label: "Condition reports", desc: "Your property, documented on schedule" },
-  { value: "One", label: "Number to call", desc: "A named principal — not a ticket queue" },
+  { value: "One", label: "Number to call", desc: "A named principal, not a ticket queue" },
 ];
 
 export default function ManagementContent() {
@@ -58,7 +58,7 @@ export default function ManagementContent() {
         eyebrow="Property Management"
         titleRoman="Own property in Lagos."
         titleItalic="Live anywhere."
-        subtitle="Repairs, staff, compliance, tenants — a named principal handles it all, reports on schedule, and you get one number to call."
+        subtitle="Repairs, staff, compliance, tenants. A named principal handles it all, reports on schedule, and you get one number to call."
         videoSrc="/video/reel/05-interior-ikoyi.mp4"
         poster="/images/management/hero-ikoyi-bridge.png"
         mediaPosition="object-[62%_center] md:object-center"
@@ -73,7 +73,7 @@ export default function ManagementContent() {
             className="font-serif text-off-white font-light leading-[1.7]"
             style={{ fontSize: "clamp(22px, 2.5vw, 34px)" }}
           >
-            You didn&apos;t buy a second job. We don&apos;t just fix things — we keep your
+            You didn&apos;t buy a second job. We don&apos;t just fix things. We keep your
             property ahead of problems,{" "}
             <span className="italic text-gold-light">and report before you have to ask</span>.
           </p>
@@ -90,7 +90,7 @@ export default function ManagementContent() {
                 What we take off your plate
               </h2>
               <p className="text-muted text-[15px] leading-[1.9] max-w-md">
-                The recurring headaches of owning premium property — handled
+                The recurring headaches of owning premium property, handled
                 end to end by one accountable team.
               </p>
             </div>
@@ -160,7 +160,7 @@ export default function ManagementContent() {
           <p className="eyebrow text-gold tracking-[0.25em] mb-6">Next Step</p>
           <h2 className="display-serif-sm text-off-white mb-6">Get your week back</h2>
           <p className="text-muted text-[15px] leading-[1.9] max-w-lg mx-auto mb-12">
-            Tell us about the property — where it is, what state it&apos;s in, what you
+            Tell us about the property: where it is, what state it&apos;s in, what you
             need covered. We&apos;ll put together a management plan that fits.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

@@ -42,7 +42,7 @@ const services = [
   {
     n: "03",
     title: "Day-to-Day",
-    description: "Restaurants, events, contractors, staff — one message and it's handled.",
+    description: "Restaurants, events, contractors, staff. One message and it's handled.",
     icon: CalendarCheck,
     href: "/contact",
     image: "/images/concierge/day-to-day.png",
@@ -50,7 +50,7 @@ const services = [
   {
     n: "04",
     title: "Ongoing Care",
-    description: "Maintenance, security, tenants — your property stays in shape without you chasing it.",
+    description: "Maintenance, security, tenants. Your property stays in shape without you chasing it.",
     icon: Shield,
     href: "/management",
     image: "/images/concierge/ongoing-care.png",
@@ -58,9 +58,9 @@ const services = [
 ];
 
 const steps = [
-  { n: "01", title: "You ask", desc: "One message — WhatsApp, a call, or the form. No request is too small or too unusual." },
+  { n: "01", title: "You ask", desc: "One message. WhatsApp, a call, or the form. No request is too small or too unusual." },
   { n: "02", title: "We handle it", desc: "A principal picks it up, works our network, and sorts the details end to end." },
-  { n: "03", title: "It's confirmed", desc: "You get a clear answer — booked, delivered, done. No chasing, no ticket numbers." },
+  { n: "03", title: "It's confirmed", desc: "You get a clear answer: booked, delivered, done. No chasing, no ticket numbers." },
 ];
 
 export default function ConciergeContent() {
@@ -71,7 +71,7 @@ export default function ConciergeContent() {
         eyebrow="The Concierge Hub"
         titleRoman="Ask once."
         titleItalic="It's done."
-        subtitle="Jets, off-market homes, reservations, contractors — if it touches your life or your property, bring it to us."
+        subtitle="Jets, off-market homes, reservations, contractors. If it touches your life or your property, bring it to us."
         videoSrc="/video/reel/06-concierge-desk.mp4"
         poster="/images/concierge/hero.png"
         primaryAction={{ label: "Message the Desk", href: PRINCIPAL_WHATSAPP, external: true }}
@@ -87,7 +87,7 @@ export default function ConciergeContent() {
           >
             The point of a concierge is simple:{" "}
             <span className="italic text-gold-light">you ask once, it&apos;s done</span>.
-            Whatever touches your life or your property — that&apos;s our job.
+            Whatever touches your life or your property is our job.
           </p>
         </div>
       </section>
@@ -178,7 +178,7 @@ export default function ConciergeContent() {
       <section className="py-24 lg:py-32 border-t border-border/20">
         <div className="max-w-[900px] mx-auto px-6 lg:px-12 text-center">
           <p className="eyebrow text-gold tracking-[0.25em] mb-6">One Number</p>
-          <h2 className="display-serif-sm text-off-white mb-6">Whatever it is — ask</h2>
+          <h2 className="display-serif-sm text-off-white mb-6">Whatever it is, ask</h2>
           <p className="text-muted text-[15px] leading-[1.9] max-w-lg mx-auto mb-12">
             The desk answers on WhatsApp, on the phone, and by email.
             One message and it&apos;s moving.

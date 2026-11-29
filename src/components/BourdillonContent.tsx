@@ -332,7 +332,7 @@ export default function BourdillonContent({
                   <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[360px]">
                     <Image
                       src={update.image}
-                      alt={`${update.milestone} — ${update.imageLabel ?? "project image"}`}
+                      alt={`${update.milestone}, ${update.imageLabel ?? "project image"}`}
                       fill
                       className="object-cover"
                       sizes="(max-width: 1024px) 100vw, 50vw"
@@ -357,9 +357,9 @@ export default function BourdillonContent({
 
           {/* Site documentation — real footage & photos, not renders */}
           <motion.div {...fadeUp} className="mt-16">
-            <p className="eyebrow text-gold mb-3">Gallery — site documentation</p>
+            <p className="eyebrow text-gold mb-3">Site documentation</p>
             <p className="text-muted text-sm mb-8 max-w-xl">
-              Real footage and photographs from the Bourdillon plot — not renders.
+              Real footage and photographs from the Bourdillon plot. No renders.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
               {siteMedia.clips.map((clip) => (
@@ -438,7 +438,7 @@ export default function BourdillonContent({
       {/* ---------- 8. FAQ ---------- */}
       <FAQ
         items={bourdillon.faqs}
-        heading="Bourdillon — questions & answers"
+        heading="Bourdillon questions and answers"
         eyebrow="Before you enquire"
       />
 

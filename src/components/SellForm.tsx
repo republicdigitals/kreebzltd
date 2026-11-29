@@ -69,7 +69,7 @@ export default function SellForm() {
         <div className="w-16 h-16 mx-auto bg-gold/10 border border-gold/30 rounded-full flex items-center justify-center text-gold mb-6">
           <CheckCircle2 size={32} strokeWidth={1.5} />
         </div>
-        <h3 className="font-serif text-3xl text-off-white font-light mb-4">Got it — you&apos;re in.</h3>
+        <h3 className="font-serif text-3xl text-off-white font-light mb-4">Got it. You&apos;re in.</h3>
         <p className="font-sans text-muted tracking-wide text-sm leading-relaxed max-w-sm mx-auto">
           A principal will review your property and reach out within one business day.
         </p>

@@ -126,7 +126,7 @@ export default function PropertyDetail({ property, nextProperty, projectClips, p
     const url = window.location.href;
     try {
       if (navigator.share) {
-        await navigator.share({ title: displayAddress, text: `${displayAddress} — Kreebz`, url });
+        await navigator.share({ title: displayAddress, text: `${displayAddress}, Kreebz`, url });
         return;
       }
       throw new Error("no native share");
@@ -215,7 +215,7 @@ export default function PropertyDetail({ property, nextProperty, projectClips, p
           >
             <p className="eyebrow text-gold-light mb-4 flex items-center gap-3">
               <MapPin size={13} strokeWidth={1.5} />
-              {property.neighbourhood} &mdash; {property.city}
+              {property.neighbourhood}, {property.city}
             </p>
             <h1 className="display-serif text-white max-w-4xl">{displayAddress}</h1>
           </motion.div>
@@ -242,7 +242,7 @@ export default function PropertyDetail({ property, nextProperty, projectClips, p
               <p className="text-white/80 text-sm leading-relaxed">
                 This residence is part of the{" "}
                 <span className="font-semibold text-white">{projectName ?? project.name}</span>{" "}
-                development — real construction progress on site.
+                development, with real construction progress on site.
               </p>
               <Link
                 href={project.url}
@@ -579,7 +579,7 @@ export default function PropertyDetail({ property, nextProperty, projectClips, p
                 >
                   <Image
                     src={src}
-                    alt={`${displayAddress} — photo ${i + 1}`}
+                    alt={`${displayAddress}, photo ${i + 1}`}
                     fill
                     className="object-cover group-hover:scale-[1.03] transition-transform duration-700"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -680,7 +680,7 @@ export default function PropertyDetail({ property, nextProperty, projectClips, p
                 Talk to the principal handling {displayAddress}
               </h2>
               <p className="text-white/60 leading-relaxed max-w-lg">
-                Every Kreebz listing is physically inspected — inspection notes, detailed
+                Every Kreebz listing is physically inspected. Inspection notes, detailed
                 plans and availability are shared on request.
               </p>
             </div>
@@ -719,7 +719,7 @@ export default function PropertyDetail({ property, nextProperty, projectClips, p
                 href={`/property/${nextProperty.slug}`}
                 className="font-sans font-semibold text-off-white hover:text-gold transition-colors inline-flex items-center gap-2"
               >
-                Next Property — {nextProperty.address}
+                Next property: {nextProperty.address}
                 <ArrowRight size={15} strokeWidth={1.5} />
               </Link>
             )}
@@ -773,7 +773,7 @@ export default function PropertyDetail({ property, nextProperty, projectClips, p
                   {photoGallery[currentPhoto] ? (
                     <Image
                       src={photoGallery[currentPhoto]}
-                      alt={`${displayAddress} — photo ${currentPhoto + 1}`}
+                      alt={`${displayAddress}, photo ${currentPhoto + 1}`}
                       fill
                       quality={100}
                       className="object-contain"

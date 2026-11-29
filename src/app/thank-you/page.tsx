@@ -35,7 +35,7 @@ export default async function ThankYouPage({
         </svg>
       </div>
 
-      <h1 className="text-4xl md:text-5xl font-serif mb-4">Thanks — we&apos;ve got it.</h1>
+      <h1 className="text-4xl md:text-5xl font-serif mb-4">Thank you. We&apos;ve got it.</h1>
       <p className="text-muted max-w-md mx-auto mb-4 text-lg">
         A principal will get back to you
         {requested ? ` about ${requested}` : ""} within one business day.

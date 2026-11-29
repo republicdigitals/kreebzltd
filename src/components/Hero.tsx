@@ -1,9 +1,3 @@
-const PRACTICE_INDEX = [
-  { num: "01", label: "Private Residences", detail: "Ikoyi & Banana Island" },
-  { num: "02", label: "Developments", detail: "Bourdillon · 12 Homes" },
-  { num: "03", label: "Private Aviation", detail: "On-Demand Charter" },
-] as const;
-
 const CHAPTERS = [
   { num: "01", label: "The Standard", href: "#standard" },
   { num: "02", label: "Portfolio", href: "#portfolio" },
@@ -19,7 +13,7 @@ const CHAPTERS = [
 export default function Hero({
   eyebrow = "Kreebz Ltd · Lagos",
   title = "The right property. None of the hard part.",
-  subtitle = "A private practice for homes, management and aviation — for people who would rather be advised than sold to.",
+  subtitle = "A private practice for homes, management and aviation. For people who would rather be advised than sold to.",
 }: {
   eyebrow?: string;
   title?: string;
@@ -61,7 +55,7 @@ export default function Hero({
           </p>
         </div>
 
-        {/* Centerpiece: monumental editorial headline + practice ledger */}
+        {/* Centerpiece: monumental editorial headline + subtitle */}
         <div className="flex-1 flex flex-col justify-center py-10 lg:py-16">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-end">
             <div className="lg:col-span-7 xl:col-span-8">
@@ -81,34 +75,13 @@ export default function Hero({
               <p className="text-[15px] lg:text-[16px] leading-relaxed text-white/75 pb-6 lg:pb-7">
                 {subtitle}
               </p>
-
-              <div className="border-t border-white/15">
-                {PRACTICE_INDEX.map((item) => (
-                  <div
-                    key={item.num}
-                    className="flex items-baseline justify-between gap-4 border-b border-white/10 py-3"
-                  >
-                    <div className="flex items-baseline gap-3 min-w-0">
-                      <span className="text-[10px] font-bold tracking-[0.18em] text-[#f96300] shrink-0">
-                        {item.num}
-                      </span>
-                      <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-white/90 truncate">
-                        {item.label}
-                      </span>
-                    </div>
-                    <span className="text-[12px] text-white/45 text-right shrink-0">
-                      {item.detail}
-                    </span>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         </div>
 
         {/* Bottom bar: unmistakable scroll cue on the left (clears the floating
             concierge pill on desktop) + chapter index */}
-        <div className="hero-enter hero-enter-delay-3 flex items-center justify-between gap-6 border-t border-white/12 pt-5 pb-24 lg:pb-8 lg:pr-48">
+        <div className="hero-enter hero-enter-delay-3 flex items-center justify-between gap-6 border-t border-white/12 pt-5 pb-10 lg:pb-8 lg:pr-48">
           <a
             href="#standard"
             className="group flex w-full md:w-auto items-center justify-between md:justify-start gap-4 text-white/85 hover:text-white transition-colors"

@@ -58,7 +58,7 @@ const steps = [
   {
     n: "01",
     title: "Tell us the route",
-    desc: "Where, when, and how many. A route, a date, a party — that's all we need to start.",
+    desc: "Where, when, and how many. A route, a date, a party. That's all we need to start.",
   },
   {
     n: "02",
@@ -86,15 +86,15 @@ const faqs = [
   },
   {
     q: "Can you arrange international flights?",
-    a: "Yes — London, Dubai, Johannesburg and beyond. Heavy jets in our partner fleet cover intercontinental range; we handle permits, slots and crew duty planning.",
+    a: "Yes. London, Dubai, Johannesburg and beyond. Heavy jets in our partner fleet cover intercontinental range; we handle permits, slots and crew duty planning.",
   },
   {
     q: "What's included in the hourly rate?",
-    a: "Aircraft, crew and standard handling. Catering, ground transport and de-icing are quoted separately — you'll always see the full price before payment.",
+    a: "Aircraft, crew and standard handling. Catering, ground transport and de-icing are quoted separately. You'll always see the full price before payment.",
   },
   {
     q: "How do I pay?",
-    a: "Securely online by card or transfer. Your booking is confirmed the moment payment clears — and you'll have a named contact for the flight itself.",
+    a: "Securely online by card or transfer. Your booking is confirmed the moment payment clears, and you'll have a named contact for the flight itself.",
   },
 ];
 
@@ -202,7 +202,7 @@ export default function PrivateJetContent() {
             className="font-serif text-off-white font-light leading-[1.7]"
             style={{ fontSize: "clamp(22px, 2.5vw, 34px)" }}
           >
-            One-way, return, or a regular route — pick the aircraft, pick the time,{" "}
+            One-way, return, or a regular route. Pick the aircraft, pick the time,{" "}
             <span className="italic text-gold-light">pay securely online</span>.
             We handle everything else.
           </p>
@@ -242,7 +242,7 @@ export default function PrivateJetContent() {
             <p className="eyebrow text-gold tracking-[0.25em] mb-6">The Fleet</p>
             <h2 className="display-serif-sm text-off-white mb-4">Choose your aircraft</h2>
             <p className="text-muted text-[15px] max-w-lg mx-auto leading-relaxed">
-              Per flight hour, priced before you commit — no repositioning surprises,
+              Per flight hour, priced before you commit. No repositioning surprises,
               no hidden handling fees.
             </p>
           </div>
@@ -322,7 +322,7 @@ export default function PrivateJetContent() {
                 Where the fleet flies most
               </h2>
               <p className="text-muted text-[15px] leading-[1.9] max-w-md">
-                Regular sectors our clients fly — each quoted individually against
+                Regular sectors our clients fly, each quoted individually against
                 the aircraft that fits the stage length and your party.
               </p>
             </div>
@@ -394,7 +394,7 @@ export default function PrivateJetContent() {
             <p className="eyebrow text-gold tracking-[0.25em] mb-6">Charter Desk</p>
             <h2 className="display-serif-sm text-off-white mb-4">Plan your flight</h2>
             <p className="text-muted text-[15px] max-w-md mx-auto leading-relaxed">
-              Pick an aircraft, set the route and dates — you&apos;ll see the estimate
+              Pick an aircraft, set the route and dates. You&apos;ll see the estimate
               before anything is charged.
             </p>
           </div>
@@ -445,7 +445,7 @@ export default function PrivateJetContent() {
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Lagos — London"
+                    placeholder="e.g. Lagos to London"
                     value={form.route}
                     onChange={(e) => setForm({ ...form, route: e.target.value })}
                     className="w-full bg-obsidian-light border border-border/30 px-6 py-5 text-[14px] text-off-white placeholder:text-muted/40 focus:outline-none focus:border-gold/60 transition-colors"

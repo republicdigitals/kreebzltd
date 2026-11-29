@@ -10,12 +10,12 @@ const steps = [
   {
     n: "01",
     title: "Tell us about the property",
-    desc: "Location, spec, condition. A principal reviews every submission personally — no portals, no queues.",
+    desc: "Location, spec, condition. A principal reviews every submission personally. No portals, no queues.",
   },
   {
     n: "02",
     title: "We value it honestly",
-    desc: "A realistic price built on what buyers are actually paying in your district — not a number to win your listing.",
+    desc: "A realistic price built on what buyers are actually paying in your district, not a number to win your listing.",
   },
   {
     n: "03",
@@ -33,7 +33,7 @@ const reasons = [
   {
     icon: Award,
     title: "Positioned, not listed",
-    desc: "Photography, staging advice and pricing strategy — your property enters the market at its best, once.",
+    desc: "Photography, staging advice and pricing strategy. Your property enters the market at its best, once.",
   },
   {
     icon: Handshake,
@@ -50,7 +50,7 @@ export default function SellContent() {
         eyebrow="Sell With Kreebz"
         titleRoman="Sell without"
         titleItalic="the noise."
-        subtitle="Your property, shown to qualified buyers — not the whole internet. Honest pricing, discreet marketing, one principal throughout."
+        subtitle="Your property, shown to qualified buyers, not the whole internet. Honest pricing, discreet marketing, one principal throughout."
         videoSrc="/video/reel/02-villa-orbital.mp4"
         poster="/images/sell/hero.png"
         mediaPosition="object-[48%_center] md:object-center"
@@ -66,7 +66,7 @@ export default function SellContent() {
             style={{ fontSize: "clamp(22px, 2.5vw, 34px)" }}
           >
             Most listings sit, get stale, and sell below their worth. We take the
-            opposite approach —{" "}
+            opposite approach:{" "}
             <span className="italic text-gold-light">fewer buyers, better qualified</span>,
             and a price we can defend.
           </p>
@@ -108,7 +108,7 @@ export default function SellContent() {
                 Why owners sell through us
               </h2>
               <p className="text-muted text-[15px] leading-[1.9] max-w-md">
-                We&apos;re selective about what we take on — which is why buyers trust
+                We&apos;re selective about what we take on, which is why buyers trust
                 what we bring them.
               </p>
             </div>
@@ -144,7 +144,7 @@ export default function SellContent() {
               <p className="eyebrow text-gold tracking-[0.25em] mb-6">Enquire</p>
               <h2 className="display-serif-sm text-off-white mb-4">Start with the property</h2>
               <p className="text-muted text-[15px] leading-[1.9] max-w-md mx-auto">
-                Two short steps. Everything you share stays between us — a principal
+                Two short steps. Everything you share stays between us. A principal
                 responds within one business day.
               </p>
             </div>

@@ -26,7 +26,7 @@ export default function Principals() {
               The <span className="accent-italic text-gold-light">principals.</span>
             </h2>
             <p className="text-lead text-muted max-w-md mb-10">
-              Every mandate — a purchase, a build, a managed home — has a named
+              Every mandate, whether a purchase, a build, or a managed home, has a named
               principal answerable for it. When you call, you reach them directly.
             </p>
             <Link
@@ -74,7 +74,7 @@ export default function Principals() {
                 <div className="flex sm:flex-col gap-2 shrink-0">
                   <a
                     href={`${PRINCIPAL_WHATSAPP}?text=${encodeURIComponent(
-                      `Hello ${person.name.split(" ")[0]} — I'd like to talk about a property.`
+                      `Hello ${person.name.split(" ")[0]}, I'd like to talk about a property.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"

@@ -91,7 +91,7 @@ export default function Footer() {
               <Image src="/kreebz-logo.png" alt="Kreebz" width={60} height={55} className="w-12 h-auto" />
             </Link>
             <h2 className="font-serif italic text-white/90 text-3xl md:text-5xl leading-tight mb-10">
-              New listings, project updates, and the occasional insight — straight to your inbox.
+              New listings, project updates, and the occasional insight, straight to your inbox.
             </h2>
             {/* Newsletter Form */}
             {newsState === "success" ? (
@@ -101,7 +101,7 @@ export default function Footer() {
                     <path d="M20 6L9 17l-5-5" />
                   </svg>
                 </div>
-                <p className="text-sm text-white/70 tracking-wide">You&apos;re on the list — talk soon.</p>
+                <p className="text-sm text-white/70 tracking-wide">You&apos;re on the list. Talk soon.</p>
               </div>
             ) : (
               <form className="flex items-center w-full max-w-md relative" onSubmit={handleNewsletterSubmit}>

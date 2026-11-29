@@ -66,7 +66,7 @@ export default function AviationSection() {
               Lagos to anywhere. <span className="accent-italic text-gold-light">On your schedule.</span>
             </h2>
             <p className="av-reveal text-lead text-off-white/80 mb-10 max-w-xl">
-              One-way charters, return trips, or a standing arrangement — tell us when and where, and we handle the aircraft, the paperwork, and the payment.
+              One-way charters, return trips, or a standing arrangement. Tell us when and where, and we handle the aircraft, the paperwork, and the payment.
             </p>
             <div className="av-reveal flex flex-col sm:flex-row items-start sm:items-center gap-6">
               <Button href="/services/private-jet" className="px-10">

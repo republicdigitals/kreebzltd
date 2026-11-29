@@ -12,24 +12,24 @@ export interface FaqItem {
 
 const defaultFaqs: FaqItem[] = [
   {
-    question: "I'm abroad — how do I buy or manage property in Lagos safely?",
-    answer: "Most of our clients are. You get a named principal, verified documentation, and video walkthroughs before you commit a naira — and the same team manages the property after you buy."
+    question: "I'm abroad. How do I buy or manage property in Lagos safely?",
+    answer: "Most of our clients are. You get a named principal, verified documentation, and video walkthroughs before you commit a naira, and the same team manages the property after you buy."
   },
   {
     question: "Do you handle both residential and commercial properties?",
-    answer: "Yes — homes, penthouses, and commercial spaces across Lagos, mainly for private clients and corporate buyers."
+    answer: "Yes. Homes, penthouses, and commercial spaces across Lagos, mainly for private clients and corporate buyers."
   },
   {
     question: "What is your typical response time for property inquiries?",
-    answer: "Within one business day — from a named principal who stays on your file, not a shared inbox."
+    answer: "Within one business day, from the same named principal every time. Not a shared inbox."
   },
   {
     question: "Do you offer property management services?",
-    answer: "Yes. Repairs, staff, compliance, tenants — we run the property so you don't have to. Ideal for absentee owners and busy professionals."
+    answer: "Yes. Repairs, staff, compliance, tenants. We run the property so you don't have to. Ideal for absentee owners and busy professionals."
   },
   {
     question: "Are all your properties listed on the website?",
-    answer: "No — a lot of our best properties never get listed publicly. Tell us what you're looking for and we'll source it discreetly."
+    answer: "No. Many of our best properties never get listed publicly. Tell us what you're looking for and we'll source it discreetly."
   },
   {
     question: "How do you ensure the security of transactions?",

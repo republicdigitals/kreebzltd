@@ -50,7 +50,7 @@ export default function RegisterPage() {
       </Suspense>
       <AuthShell
         headlineRoman="Create your account."
-        headlineItalic="One principal from here."
+        headlineItalic="Save homes, track enquiries, reach one principal."
       >
         {done ? (
           <div role="status" aria-live="polite">

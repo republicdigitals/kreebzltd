@@ -8,7 +8,6 @@ import FilmGrain from "@/components/FilmGrain";
 import CustomCursor from "@/components/CustomCursor";
 import ConciergeUX from "@/components/ConciergeUX";
 import CookieConsent from "@/components/CookieConsent";
-import StickyMobileCTA from "@/components/StickyMobileCTA";
 
 export default function MainLayout({
   children,
@@ -27,7 +26,6 @@ export default function MainLayout({
           <PageTransition>{children}</PageTransition>
         </main>
         <Footer />
-        <StickyMobileCTA />
         <FilmGrain />
         <CustomCursor />
         <ConciergeUX />
