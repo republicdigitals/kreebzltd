@@ -81,7 +81,7 @@ export default function Hero({
 
         {/* Bottom bar: unmistakable scroll cue on the left (clears the floating
             concierge pill on desktop) + chapter index */}
-        <div className="hero-enter hero-enter-delay-3 flex items-center justify-between gap-6 border-t border-white/12 pt-5 pb-10 lg:pb-8 lg:pr-48">
+        <div className="hero-enter hero-enter-delay-3 flex items-center justify-between gap-6 border-t border-white/12 pt-5 pb-10 lg:pb-8 md:pr-48">
           <a
             href="#standard"
             className="group flex w-full md:w-auto items-center justify-between md:justify-start gap-4 text-white/85 hover:text-white transition-colors"
