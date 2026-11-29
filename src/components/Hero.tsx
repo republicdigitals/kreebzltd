@@ -6,7 +6,15 @@ import Magnetic from "./Magnetic";
 import Button from "./ui/Button";
 import { trackEvent } from "@/lib/analytics";
 
-export default function Hero() {
+export default function Hero({
+  eyebrow = "Kreebz Ltd * Lagos",
+  title = "The right property. None of the hard part.",
+  subtitle = "A private practice for homes, management and aviation — for people who would rather be advised than sold to.",
+}: {
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+}) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const reduceMotion = useReducedMotion();
 
@@ -31,7 +39,7 @@ export default function Hero() {
             transition={{ duration: 0.45, ease }}
             className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#f96300]"
           >
-            Kreebz Ltd <span aria-hidden="true">*</span> Lagos
+            {eyebrow}
           </motion.p>
 
           <div className="my-10 max-w-[680px] lg:my-0">
@@ -41,7 +49,7 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.08, ease }}
               className="display-serif"
             >
-              The right property. None of the hard part.
+              {title}
             </motion.h1>
             <motion.p
               initial={reduceMotion ? false : { opacity: 0, y: 18 }}
@@ -49,18 +57,18 @@ export default function Hero() {
               transition={{ duration: 0.55, delay: 0.18, ease }}
               className="mt-7 max-w-md text-[17px] leading-relaxed text-black/68"
             >
-              A private practice for homes, management and aviation — for people who would rather be advised than sold to.
+              {subtitle}
             </motion.p>
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.28, ease }}
-              className="mt-9 flex flex-col gap-4 sm:flex-row"
+              className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center"
             >
               <Magnetic>
                 <Button
                   href="/properties"
-                  className="px-9"
+                  className="px-9 w-fit"
                   onClick={() => trackEvent("click_primary_cta", { location: "hero", cta: "browse_portfolio" })}
                 >
                   Browse the portfolio
@@ -70,7 +78,7 @@ export default function Hero() {
                 <Button
                   href="/contact"
                   variant="secondary"
-                  className="px-9"
+                  className="px-9 w-fit"
                   onClick={() => trackEvent("click_secondary_cta", { location: "hero", cta: "talk_to_principal" })}
                 >
                   Talk to a principal
@@ -100,6 +108,7 @@ export default function Hero() {
           <video
             ref={videoRef}
             src="/videos/morphix/hero-dusk-lagoon.mp4"
+            poster="/videos/morphix/hero-dusk-lagoon-poster.jpg"
             autoPlay={!reduceMotion}
             muted
             loop
@@ -107,7 +116,7 @@ export default function Hero() {
             preload="metadata"
             className="absolute inset-0 h-full w-full object-cover"
           />
-          <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-black px-5 py-4 text-[10px] font-bold uppercase tracking-[0.16em] text-white sm:px-7">
+          <div className="absolute inset-x-0 bottom-0 hidden lg:flex items-center justify-between bg-black px-5 py-4 text-[10px] font-bold uppercase tracking-[0.16em] text-white sm:px-7">
             <span>Property, built around the owner</span>
             <span className="text-[#f96300]">Lagos</span>
           </div>

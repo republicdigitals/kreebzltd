@@ -13,6 +13,9 @@ type AgencySettings = {
   principalTitle: string;
   notifyNewLeads: boolean;
   notifyEmail: string;
+  heroEyebrow: string;
+  heroTitle: string;
+  heroSubtitle: string;
   updatedAt: string;
 };
 
@@ -36,6 +39,9 @@ export default function SettingsPage() {
     principalTitle: "",
     notifyNewLeads: true,
     notifyEmail: "",
+    heroEyebrow: "",
+    heroTitle: "",
+    heroSubtitle: "",
   });
 
   const loadSettings = useCallback(async () => {
@@ -61,6 +67,9 @@ export default function SettingsPage() {
           principalName: data.principalName,
           principalTitle: data.principalTitle,
           notifyNewLeads: data.notifyNewLeads,
+          heroEyebrow: data.heroEyebrow ?? "",
+          heroTitle: data.heroTitle ?? "",
+          heroSubtitle: data.heroSubtitle ?? "",
           notifyEmail: data.notifyEmail,
         });
         setLoading(false);
@@ -100,6 +109,7 @@ export default function SettingsPage() {
     { id: "agency",        label: "Agency Details",  Icon: Building2 },
     { id: "notifications", label: "Notifications",   Icon: Bell },
     { id: "principal",     label: "Principal Info",  Icon: User },
+    { id: "homepage",      label: "Homepage",        Icon: Building2 },
     { id: "security",      label: "Security",        Icon: Shield },
   ];
 
@@ -186,6 +196,48 @@ export default function SettingsPage() {
                         value={form.agencyAddress}
                         onChange={(e) => set("agencyAddress", e.target.value)}
                         placeholder="Lagos, Nigeria"
+                        className={INPUT_CLASS}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Homepage content */}
+              {activeTab === "homepage" && (
+                <div className="space-y-6">
+                  <div>
+                    <h2 className="font-accent text-xl font-medium text-off-white">Homepage hero</h2>
+                    <p className="text-sm text-muted mt-1">The first words a visitor reads. Leave a field empty to keep the default.</p>
+                  </div>
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium text-off-white">Eyebrow line</label>
+                      <input
+                        type="text"
+                        value={form.heroEyebrow}
+                        onChange={(e) => set("heroEyebrow", e.target.value)}
+                        placeholder="Kreebz Ltd * Lagos"
+                        className={INPUT_CLASS}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium text-off-white">Headline</label>
+                      <input
+                        type="text"
+                        value={form.heroTitle}
+                        onChange={(e) => set("heroTitle", e.target.value)}
+                        placeholder="The right property. None of the hard part."
+                        className={INPUT_CLASS}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium text-off-white">Supporting line</label>
+                      <textarea
+                        rows={3}
+                        value={form.heroSubtitle}
+                        onChange={(e) => set("heroSubtitle", e.target.value)}
+                        placeholder="A private practice for homes, management and aviation — for people who would rather be advised than sold to."
                         className={INPUT_CLASS}
                       />
                     </div>

@@ -9,6 +9,7 @@ import MapPlaceholder from "./MapPlaceholder";
 import FilterSidebar from "./FilterSidebar";
 import MobileFilterDrawer from "./MobileFilterDrawer";
 import RecentlyViewed from "./RecentlyViewed";
+import ListingAlertSignup from "@/components/ListingAlertSignup";
 
 type ViewMode = "list" | "split";
 
@@ -89,6 +90,10 @@ export default function PropertiesClient() {
             </div>
           )}
         </div>
+      </div>
+
+      <div className="max-w-[1600px] mx-auto w-full px-6 lg:px-12 pb-16">
+        <ListingAlertSignup />
       </div>
 
       <MobileFilterDrawer

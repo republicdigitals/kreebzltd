@@ -160,26 +160,11 @@ export default function Navigation() {
               <div className="lg:hidden flex items-center gap-5">
                 <CurrencyToggle />
                 <Link
-                  href="/account/saved"
-                  className="text-white hover:text-gold active:scale-[0.95] transition-all duration-300"
-                  aria-label="Saved properties"
-                >
-                  <Heart size={17} strokeWidth={1.5} />
-                </Link>
-                <Link
                   href={accountLink}
                   className="text-white hover:text-gold active:scale-[0.95] transition-all duration-300"
                   aria-label="Account"
                 >
                   <User size={17} strokeWidth={1.5} />
-                </Link>
-                <Link
-                  href="/properties"
-                  onClick={() => setMenuOpen(false)}
-                  className="text-white hover:text-gold active:scale-[0.95] transition-all duration-300"
-                  aria-label="Search properties"
-                >
-                  <Search size={18} strokeWidth={1.5} />
                 </Link>
               </div>
 

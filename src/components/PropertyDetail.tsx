@@ -8,6 +8,7 @@ import {
   Heart,
   Share2,
   Printer,
+  FileText,
   ArrowLeft,
   ArrowRight,
   ChevronLeft,
@@ -330,6 +331,13 @@ export default function PropertyDetail({ property, nextProperty, projectClips, p
                 >
                   <Printer size={14} strokeWidth={1.5} /> Print
                 </button>
+                <Link
+                  href={`/property/${property.slug || property.id}/pack`}
+                  target="_blank"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-border rounded-full text-xs font-medium text-muted hover:border-gold hover:text-gold transition-colors"
+                >
+                  <FileText size={14} strokeWidth={1.5} /> Investor pack
+                </Link>
               </div>
             </div>
           </motion.div>
