@@ -53,7 +53,7 @@ export default function RegisterPage() {
         headlineItalic="One principal from here."
       >
         {done ? (
-          <div>
+          <div role="status" aria-live="polite">
             <span className="block h-0.5 w-8 bg-[#f96300] mb-6" aria-hidden="true" />
             <h2 className="font-editorial font-light text-3xl text-black">
               Check your details, then sign in.
