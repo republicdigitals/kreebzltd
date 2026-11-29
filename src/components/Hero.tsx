@@ -85,15 +85,7 @@ export default function Hero({
           <div className="flex items-end justify-between pb-6">
             <div className="flex items-center gap-4">
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/45">Scroll</span>
-              <span className="relative block h-10 w-px bg-black/20 overflow-hidden" aria-hidden="true">
-                {!reduceMotion && (
-                  <motion.span
-                    className="absolute left-0 top-0 h-3 w-px bg-black/70"
-                    animate={{ y: [-12, 40] }}
-                    transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-                  />
-                )}
-              </span>
+              <span className="scroll-cue relative block h-10 w-px bg-black/20 overflow-hidden" aria-hidden="true" />
             </div>
           </div>
           <div className="flex items-center justify-between border-t border-black/15 pt-4 text-[10px] font-bold uppercase tracking-[0.14em] text-black/56">
