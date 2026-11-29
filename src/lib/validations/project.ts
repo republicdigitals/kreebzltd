@@ -18,8 +18,18 @@ export const siteMediaSchema = z.object({
   photos: z.array(projectMediaItemSchema).default([]),
 });
 
+export const projectAssetsSchema = z.object({
+  heroImage: z.string().max(2048).default(""),
+  heroImageLabel: z.string().max(500).default(""),
+  video: z.string().max(2048).default(""),
+  videoPoster: z.string().max(2048).default(""),
+  renders: z.array(projectMediaItemSchema).max(24).default([]),
+  floorImages: z.record(z.string(), z.string().max(2048)).default({}),
+});
+
 export const updateProjectSchema = z.object({
   name: z.string().min(1, "Project name is required").optional(),
   progress: z.array(progressUpdateSchema).default([]),
   siteMedia: siteMediaSchema,
+  assets: projectAssetsSchema.optional(),
 });

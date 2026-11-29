@@ -1,17 +1,62 @@
 import prisma from "@/lib/prisma";
-import { FILE_PROJECT_CONTENT, type ProjectContent } from "./projects";
+import { FILE_PROJECT_CONTENT, FILE_PROJECT_ASSETS, type ProjectAssets, type ProjectContent } from "./projects";
 
-export type { ProjectContent };
+export type { ProjectContent, ProjectAssets };
+
+type DbAssets = Partial<{
+  heroImage: string;
+  heroImageLabel: string;
+  video: string;
+  videoPoster: string;
+  renders: { src: string; label: string }[];
+  floorImages: Record<string, string>;
+}>;
 
 /**
- * Living project content (progress updates + site media).
+ * Merge DB asset overrides over the file defaults.
+ * A key present in the DB wins even when empty — an empty string or empty
+ * list is a deliberate admin removal, not a missing value.
+ */
+export function mergeProjectAssets(db: unknown, slug: string): ProjectAssets {
+  const fallback = FILE_PROJECT_ASSETS[slug] ?? {
+    heroImage: "",
+    heroImageLabel: "",
+    video: "",
+    videoPoster: "",
+    renders: [],
+    floorImages: {},
+  };
+  if (!db || typeof db !== "object") return fallback;
+  const overrides = db as DbAssets;
+  return {
+    heroImage: typeof overrides.heroImage === "string" ? overrides.heroImage : fallback.heroImage,
+    heroImageLabel:
+      typeof overrides.heroImageLabel === "string" ? overrides.heroImageLabel : fallback.heroImageLabel,
+    video: typeof overrides.video === "string" ? overrides.video : fallback.video,
+    videoPoster: typeof overrides.videoPoster === "string" ? overrides.videoPoster : fallback.videoPoster,
+    renders: Array.isArray(overrides.renders)
+      ? overrides.renders.filter((r) => r && typeof r.src === "string")
+      : fallback.renders,
+    floorImages:
+      overrides.floorImages && typeof overrides.floorImages === "object"
+        ? { ...fallback.floorImages, ...overrides.floorImages }
+        : fallback.floorImages,
+  };
+}
+
+/**
+ * Living project content (progress updates, site media, page imagery).
  * Reads the `Project` DB row when present so admins can publish updates
  * without a deploy; falls back to the file defaults otherwise.
  *
  * Server-only — client components receive this data via props.
  */
 export async function getProjectContent(slug: string): Promise<ProjectContent> {
-  const fallback = FILE_PROJECT_CONTENT[slug] ?? { progress: [], siteMedia: { clips: [], photos: [] } };
+  const fallback = FILE_PROJECT_CONTENT[slug] ?? {
+    progress: [],
+    siteMedia: { clips: [], photos: [] },
+    assets: mergeProjectAssets(null, slug),
+  };
   try {
     const row = await prisma.project.findUnique({ where: { slug } });
     if (!row) return fallback;
@@ -24,6 +69,7 @@ export async function getProjectContent(slug: string): Promise<ProjectContent> {
         dbMedia && (dbMedia.clips?.length || dbMedia.photos?.length)
           ? { clips: dbMedia.clips ?? [], photos: dbMedia.photos ?? [] }
           : fallback.siteMedia,
+      assets: mergeProjectAssets(row.assets, slug),
     };
   } catch (error) {
     console.error("Failed to fetch project content", error);

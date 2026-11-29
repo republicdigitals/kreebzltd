@@ -19,7 +19,7 @@ import {
   Navigation,
 } from "lucide-react";
 import { bourdillon, getApprovedProofPoints, type FeatureStatus, type ProgressUpdate } from "@/data/bourdillon";
-import type { SiteMedia } from "@/data/projects";
+import { FILE_PROJECT_ASSETS, type ProjectAssets, type SiteMedia } from "@/data/projects";
 import type { Property } from "@/data/properties";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
@@ -56,12 +56,41 @@ interface BourdillonContentProps {
   residences?: Property[];
   progress?: ProgressUpdate[];
   siteMedia?: SiteMedia;
+  assets?: ProjectAssets;
+}
+
+function HeroImagePanel({ assets, className, sizes, priority }: {
+  assets: ProjectAssets;
+  className: string;
+  sizes: string;
+  priority?: boolean;
+}) {
+  if (!assets.heroImage) {
+    return (
+      <div className={`${className} flex items-center justify-center bg-neutral-900`}>
+        <p className="text-[10px] uppercase tracking-[0.2em] text-white/40 px-6 text-center">
+          Photography coming soon
+        </p>
+      </div>
+    );
+  }
+  return (
+    <Image
+      src={assets.heroImage}
+      alt={bourdillon.heroImageAlt}
+      fill
+      priority={priority}
+      className="object-cover"
+      sizes={sizes}
+    />
+  );
 }
 
 export default function BourdillonContent({
   residences = [],
   progress = bourdillon.progress,
   siteMedia = bourdillon.siteMedia,
+  assets = FILE_PROJECT_ASSETS.bourdillon,
 }: BourdillonContentProps) {
   const proofPoints = getApprovedProofPoints();
   const representativeResidence = residences.find((residence) => residence.slug === "townhouse-ibj");
@@ -132,22 +161,22 @@ export default function BourdillonContent({
           </div>
 
           <div className="relative min-h-[42svh] overflow-hidden lg:min-h-0">
-            <Image
-              src={bourdillon.heroImage}
-              alt={bourdillon.heroImageAlt}
-              fill
-              priority
-              className="object-cover"
+            <HeroImagePanel
+              assets={assets}
+              className="absolute inset-0"
               sizes="(max-width: 1024px) 100vw, 58vw"
+              priority
             />
-            <div className="absolute bottom-0 left-0 max-w-[360px] bg-black p-5 text-white sm:p-6">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/60">
-                Concept render
-              </p>
-              <p className="mt-2 text-sm font-bold uppercase leading-snug tracking-[0.08em]">
-                {bourdillon.heroImageLabel}
-              </p>
-            </div>
+            {assets.heroImageLabel ? (
+              <div className="absolute bottom-0 left-0 max-w-[360px] bg-black p-5 text-white sm:p-6">
+                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/60">
+                  Concept render
+                </p>
+                <p className="mt-2 text-sm font-bold uppercase leading-snug tracking-[0.08em]">
+                  {assets.heroImageLabel}
+                </p>
+              </div>
+            ) : null}
             <div className="bd-slash-motif absolute right-6 top-6 invert" aria-hidden="true" />
           </div>
         </div>
@@ -161,11 +190,9 @@ export default function BourdillonContent({
             className="bg-surface border border-border rounded-[var(--radius-lg)] overflow-hidden grid grid-cols-1 lg:grid-cols-2 shadow-[var(--shadow-card)]"
           >
             <div className="relative aspect-video lg:aspect-auto lg:min-h-[420px]">
-              <Image
-                src={bourdillon.heroImage}
-                alt={bourdillon.heroImageAlt}
-                fill
-                className="object-cover"
+              <HeroImagePanel
+                assets={assets}
+                className="absolute inset-0"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
               <span className="absolute top-4 left-4 text-[9px] uppercase tracking-[0.2em] text-white/90 bg-black/50 backdrop-blur-sm px-3 py-1.5 rounded-full">
@@ -205,7 +232,11 @@ export default function BourdillonContent({
         </div>
       </section>
 
-      <BourdillonExplorer representativeHref={representativeResidence ? `/property/${representativeResidence.slug}` : undefined} />
+      <BourdillonExplorer
+        representativeHref={representativeResidence ? `/property/${representativeResidence.slug}` : undefined}
+        renders={assets.renders}
+        floorImages={assets.floorImages}
+      />
 
       {/* ---------- 3. Project overview card ---------- */}
       <section className="pb-10 lg:pb-14">

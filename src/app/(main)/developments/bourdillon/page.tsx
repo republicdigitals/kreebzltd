@@ -30,6 +30,7 @@ export default async function BourdillonPage() {
       residences={residences}
       progress={content.progress}
       siteMedia={content.siteMedia}
+      assets={content.assets}
     />
   );
 }

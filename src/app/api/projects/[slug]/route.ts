@@ -57,16 +57,19 @@ export async function PUT(
         ...(parsed.data.name ? { name: parsed.data.name } : {}),
         progress: parsed.data.progress,
         siteMedia: parsed.data.siteMedia,
+        ...(parsed.data.assets ? { assets: parsed.data.assets } : {}),
       },
       create: {
         slug,
         name: parsed.data.name ?? project.name,
         progress: parsed.data.progress,
         siteMedia: parsed.data.siteMedia,
+        ...(parsed.data.assets ? { assets: parsed.data.assets } : {}),
       },
     });
 
     revalidatePath(project.url);
+    revalidatePath("/developments");
     revalidatePath("/properties");
     return NextResponse.json(updated);
   } catch (error) {
