@@ -1,9 +1,9 @@
 import Link from "next/link";
 
-const PRACTICE_INDEX = [
-  { num: "01", label: "Private Residences", detail: "Ikoyi & Banana Island" },
-  { num: "02", label: "Developments", detail: "Bourdillon · 12 Homes" },
-  { num: "03", label: "Private Aviation", detail: "On-Demand Charter" },
+const ACCOUNT_INCLUDES = [
+  { num: "01", label: "Saved Homes", detail: "Your shortlist, synced" },
+  { num: "02", label: "Enquiries", detail: "Every answer in one place" },
+  { num: "03", label: "One Principal", detail: "A named direct line" },
 ] as const;
 
 /**
@@ -51,7 +51,7 @@ export default function AuthShell({
 
           <div className="hidden lg:block mt-auto pt-16">
             <div className="border-t border-white/15">
-              {PRACTICE_INDEX.map((item) => (
+              {ACCOUNT_INCLUDES.map((item) => (
                 <div
                   key={item.num}
                   className="flex items-baseline justify-between gap-4 border-b border-white/10 py-3"

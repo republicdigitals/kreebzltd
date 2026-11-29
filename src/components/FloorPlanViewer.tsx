@@ -168,7 +168,7 @@ export default function FloorPlanViewer({
             <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-border">
               <div className="flex items-center gap-4">
                 <p className="uppercase text-[10px] tracking-[0.2em] text-muted">
-                  Floor Plan —{" "}
+                  Floor Plan{" "}
                   <span className="text-gold">{activePlan.title}</span>
                 </p>
                 {/* Plan selector when multiple floor plans */}

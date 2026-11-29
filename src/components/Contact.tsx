@@ -139,7 +139,7 @@ export default function Contact() {
           >
             <div className="h-0.5 w-8 bg-[#f96300] mb-5" aria-hidden="true" />
             <p className="text-[15px] lg:text-[16px] leading-relaxed text-muted max-w-md">
-              No call centre, no ticket queue. Pick whichever suits you —
+              No call centre, no ticket queue. Pick whichever suits you.
               a principal replies within one business day.
             </p>
           </motion.div>
@@ -157,7 +157,7 @@ export default function Contact() {
             {
               label: "WhatsApp",
               value: PRINCIPAL_PHONE_DISPLAY,
-              note: "Fastest — typically same day",
+              note: "Fastest. Typically same day",
               href: PRINCIPAL_WHATSAPP,
               external: true,
             },

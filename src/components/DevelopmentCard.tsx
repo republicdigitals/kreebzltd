@@ -49,7 +49,7 @@ export default function DevelopmentCard({ project, priority = false }: Developme
           {project.image && (
             <Image
               src={project.image}
-              alt={`${project.name} — ${project.location ?? "Kreebz development"}`}
+              alt={`${project.name}, ${project.location ?? "Kreebz development"}`}
               fill
               priority={priority}
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"

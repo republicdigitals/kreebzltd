@@ -2,7 +2,7 @@ const PILLARS = [
   {
     num: "01",
     title: "Named Principal",
-    detail: "One accountable adviser from first briefing to keys — never a shared inbox or call centre.",
+    detail: "One accountable adviser from first briefing to keys. Never a shared inbox or a call centre.",
   },
   {
     num: "02",

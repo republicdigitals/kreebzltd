@@ -11,7 +11,7 @@ const stats = [
   {
     value: "5",
     label: "Districts covered",
-    desc: "Ground we know street by street — nothing we can't inspect",
+    desc: "Ground we know street by street. Nothing we can't inspect",
   },
   {
     value: "24/7",

@@ -18,7 +18,7 @@ const pillars = [
   },
   {
     title: "Lifestyle & resident care",
-    body: "Private aviation, concierge services, and a trusted network of contractors — plumbers, electricians, and more — ready for residents whenever needed.",
+    body: "Private aviation, concierge services, and a trusted network of contractors, from plumbers to electricians, ready for residents whenever needed.",
   },
 ];
 
@@ -85,7 +85,7 @@ export default function AboutContent() {
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
           <p className="philosophy-text font-editorial font-light text-[clamp(1.6rem,3.2vw,2.6rem)] text-off-white leading-[1.3] max-w-4xl">
             We market developments, manage properties, arrange flights, and look after
-            residents — <span className="italic text-gold-light">one team, one phone number, one standard</span>. Where others manage, we represent.
+            residents with <span className="italic text-gold-light">one team, one phone number, one standard</span>. Where others manage, we represent.
           </p>
         </div>
       </section>

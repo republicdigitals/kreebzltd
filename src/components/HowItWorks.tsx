@@ -10,7 +10,7 @@ import { ArrowRight } from "lucide-react";
 const journeys = [
   {
     title: "Buy",
-    description: "Find a vetted home or investment — on-market or off-.",
+    description: "Find a vetted home or investment, on-market or off.",
     href: "/properties?intent=buy",
     number: "01",
   },

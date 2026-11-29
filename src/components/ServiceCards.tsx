@@ -7,13 +7,13 @@ import { ArrowRight } from "lucide-react";
 const services = [
   {
     title: "Buyers & Renters",
-    desc: "Vetted listings, video walkthroughs, and a named principal on your file — from first viewing to keys.",
+    desc: "Vetted listings, video walkthroughs, and a named principal beside you, from first viewing to keys.",
     href: "/properties",
     cta: "Browse homes",
   },
   {
     title: "Owners & Landlords",
-    desc: "Full management — staff, repairs, compliance, tenants — plus concierge and aviation when you need it.",
+    desc: "Full management of staff, repairs, compliance, and tenants, plus concierge and aviation when you need it.",
     href: "/management",
     cta: "See management",
   },
@@ -25,7 +25,7 @@ const services = [
   },
   {
     title: "Private Aviation",
-    desc: "Charter on your schedule — aircraft, crew and ground movement arranged through one principal.",
+    desc: "Charter on your schedule. Aircraft, crew, and ground movement arranged through one principal.",
     href: "/services/private-jet",
     cta: "Charter a jet",
   },
@@ -41,7 +41,7 @@ export default function ServiceCards() {
             <h2 className="display-serif-sm text-off-white">One partner, end to end</h2>
           </div>
           <p className="text-muted text-lead lg:col-span-4 lg:col-start-9 lg:pb-2">
-            Homes, management and aviation — arranged through one principal who answers for all of it.
+            Homes, management, and aviation, arranged through one principal who answers for all of it.
           </p>
         </div>
 

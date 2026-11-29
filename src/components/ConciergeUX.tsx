@@ -127,7 +127,7 @@ export default function ConciergeUX() {
                     }}
                     className="text-left py-6 border-b border-border text-off-white/70 hover:text-gold hover:border-gold/50 transition-all duration-300 font-sans uppercase tracking-[0.15em] text-[11px] flex justify-between items-center group"
                   >
-                          <span>0{idx + 1} — {option}</span>
+                          <span>0{idx + 1}. {option}</span>
                           <ArrowRight size={16} className="opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500" />
                         </button>
                       ))}
@@ -180,7 +180,7 @@ export default function ConciergeUX() {
                         Inquiry: {inquiryType}
                       </p>
                       <h2 className="font-serif italic text-4xl md:text-5xl text-off-white font-light">
-                        Leave your details — a real person gets back to you within one business day.
+                        Leave your details and a real person gets back to you within one business day.
                       </h2>
                     </div>
 
@@ -267,7 +267,7 @@ export default function ConciergeUX() {
                       Request Received.
                     </h2>
                     <p className="text-off-white/60 font-sans text-sm tracking-wide max-w-md mx-auto leading-relaxed">
-                      Done — your request about {inquiryType.toLowerCase()} is with the concierge team. Expect a reply within 24 hours.
+                      Done. Your request about {inquiryType.toLowerCase()} is with the concierge team. Expect a reply within 24 hours.
                     </p>
                     <div className="flex flex-col gap-4 mt-12 items-center">
                       <button
