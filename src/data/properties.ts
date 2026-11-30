@@ -55,6 +55,33 @@ function mapPrismaProperty(p: PrismaProperty & { media?: PropertyMedia[] }): Pro
   };
 }
 
+/**
+ * Homepage featured listings: admin-ordered via `featuredOrder` (1 first).
+ * Falls back to the newest published listings when nothing is featured yet,
+ * so the homepage never renders an empty strip.
+ */
+export async function getFeaturedProperties(limit = 4): Promise<Property[]> {
+  try {
+    const featured = await prisma.property.findMany({
+      where: { publicationStatus: "PUBLISHED", featuredOrder: { not: null } },
+      include: { media: true },
+      orderBy: { featuredOrder: "asc" },
+      take: limit,
+    });
+    if (featured.length > 0) return featured.map(mapPrismaProperty);
+    const latest = await prisma.property.findMany({
+      where: { publicationStatus: "PUBLISHED" },
+      include: { media: true },
+      orderBy: { priceValue: "desc" },
+      take: limit,
+    });
+    return latest.map(mapPrismaProperty);
+  } catch (error) {
+    console.error("Failed to fetch featured properties from database", error);
+    return [];
+  }
+}
+
 export async function getPublishedProperties(): Promise<Property[]> {
   try {
     const properties = await prisma.property.findMany({

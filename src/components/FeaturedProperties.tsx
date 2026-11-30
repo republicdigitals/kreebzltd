@@ -155,10 +155,10 @@ export default function FeaturedProperties({ properties }: { properties: Propert
                   <div className="flex items-end justify-between gap-4">
                     <div className="min-w-0">
                       <p className="font-editorial font-light text-white text-[26px] lg:text-[32px] leading-tight truncate">
-                        {property.neighbourhood || property.type}
+                        {property.address || property.neighbourhood}
                       </p>
                       <p className="text-white/70 mt-1 text-sm truncate">
-                        {property.address}
+                        {property.neighbourhood}, Lagos
                       </p>
                     </div>
                     <p className="font-sans font-bold text-white text-[18px] lg:text-[20px] whitespace-nowrap shrink-0">
@@ -226,10 +226,10 @@ export default function FeaturedProperties({ properties }: { properties: Propert
                       <div className="flex items-end justify-between gap-4">
                         <div className="min-w-0">
                           <p className="font-sans font-bold text-white text-[22px] leading-tight truncate">
-                            {property.neighbourhood || property.type}
+                            {property.address || property.neighbourhood}
                           </p>
                           <p className="text-white/70 mt-1.5 text-sm truncate">
-                            {property.address}
+                            {property.neighbourhood}, Lagos
                           </p>
                         </div>
                         <p className="font-sans font-bold text-white text-[15px] whitespace-nowrap shrink-0">

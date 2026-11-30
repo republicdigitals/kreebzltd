@@ -24,6 +24,7 @@ const basePropertySchema = z.object({
   id: z.string().min(3, "ID must be at least 3 characters"),
   price: z.string(),
   address: z.string(),
+  featuredOrder: z.number().int().nullable().optional(),
   neighbourhood: z.string().min(1, "Neighbourhood is required"),
   city: z.string().min(1, "City is required"),
   beds: z.coerce.number().min(0, "Must be at least 0"),
@@ -325,13 +326,26 @@ export default function PropertyEditor() {
           </div>
 
           <div className="space-y-2 md:col-span-2">
-            <label className="text-sm font-medium text-neutral-700">Address</label>
+            <label className="text-sm font-medium text-neutral-700">Name</label>
             <input 
               {...register("address")} 
               className={`w-full bg-white border ${errors.address ? 'border-red-500' : 'border-neutral-300 focus:border-neutral-900'} rounded-lg px-4 py-3 text-neutral-900 transition-colors`} 
-              placeholder="e.g. 123 Banana Island Road" 
+              placeholder="e.g. The Town House, Villa One" 
             />
             {errors.address && <p className="text-sm text-red-500">{errors.address.message}</p>}
+            <p className="text-xs text-neutral-400">This name leads the listing cards and the property page.</p>
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-neutral-700">Homepage featured position</label>
+            <input
+              type="number"
+              min={1}
+              {...register("featuredOrder", { setValueAs: (v) => (v === "" || v === null || Number.isNaN(Number(v)) ? null : Number(v)) })}
+              className="w-full bg-white border border-neutral-300 focus:border-neutral-900 rounded-lg px-4 py-3 text-neutral-900 transition-colors"
+              placeholder="Empty = not featured"
+            />
+            <p className="text-xs text-neutral-400">1 shows first, 2 second, and so on. Featured listings appear on the homepage.</p>
           </div>
 
           <div className="space-y-2">
