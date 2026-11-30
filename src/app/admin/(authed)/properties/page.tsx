@@ -75,9 +75,9 @@ export default function AdminPropertiesList() {
         </div>
 
         {loading ? (
-          <div className="p-8 text-center text-muted">Loading properties...</div>
+          <div className="p-4 sm:p-6 lg:p-8 text-center text-muted">Loading properties...</div>
         ) : properties.length === 0 ? (
-          <div className="p-8 text-center text-muted">No properties found. Add one to get started.</div>
+          <div className="p-4 sm:p-6 lg:p-8 text-center text-muted">No properties found. Add one to get started.</div>
         ) : (
           <>
             {/* Desktop Table View */}

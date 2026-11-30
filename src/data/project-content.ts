@@ -6,6 +6,8 @@ export type { ProjectContent, ProjectAssets };
 type DbAssets = Partial<{
   heroImage: string;
   heroImageLabel: string;
+  cardImage: string;
+  detailImage: string;
   video: string;
   videoPoster: string;
   renders: { src: string; label: string }[];
@@ -21,6 +23,8 @@ export function mergeProjectAssets(db: unknown, slug: string): ProjectAssets {
   const fallback = FILE_PROJECT_ASSETS[slug] ?? {
     heroImage: "",
     heroImageLabel: "",
+    cardImage: "",
+    detailImage: "",
     video: "",
     videoPoster: "",
     renders: [],
@@ -30,6 +34,8 @@ export function mergeProjectAssets(db: unknown, slug: string): ProjectAssets {
   const overrides = db as DbAssets;
   return {
     heroImage: typeof overrides.heroImage === "string" ? overrides.heroImage : fallback.heroImage,
+    cardImage: typeof overrides.cardImage === "string" ? overrides.cardImage : fallback.cardImage,
+    detailImage: typeof overrides.detailImage === "string" ? overrides.detailImage : fallback.detailImage,
     heroImageLabel:
       typeof overrides.heroImageLabel === "string" ? overrides.heroImageLabel : fallback.heroImageLabel,
     video: typeof overrides.video === "string" ? overrides.video : fallback.video,
@@ -83,17 +89,42 @@ export async function getProjectContent(slug: string): Promise<ProjectContent> {
  * what public listing surfaces (homepage, developments index) should use.
  */
 export async function getMergedProjects(): Promise<ProjectRef[]> {
-  return Promise.all(
+  const registryProjects = await Promise.all(
     getAllProjects().map(async (project) => {
       const content = await getProjectContent(project.slug);
       return {
         ...project,
         name: content.name ?? project.name,
         status: content.status ?? project.status,
-        image: content.assets.heroImage || undefined,
+        image: content.assets.cardImage || content.assets.heroImage || undefined,
         video: content.assets.video || undefined,
         videoPoster: content.assets.videoPoster || undefined,
       };
     })
   );
+  try {
+    const registrySlugs = new Set(registryProjects.map((p) => p.slug));
+    const rows = await prisma.project.findMany({ orderBy: { createdAt: "asc" } });
+    const dbOnly = rows
+      .filter((row) => !registrySlugs.has(row.slug))
+      .map((row) => {
+        const assets = mergeProjectAssets(row.assets, row.slug);
+        const media = row.siteMedia as unknown as ProjectRef["siteMedia"];
+        return {
+          slug: row.slug,
+          name: row.name,
+          url: `/developments/${row.slug}`,
+          location: row.location ?? undefined,
+          status: row.status ?? undefined,
+          siteMedia: media && typeof media === "object" ? media : { clips: [], photos: [] },
+          image: assets.cardImage || assets.heroImage || undefined,
+          video: assets.video || undefined,
+          videoPoster: assets.videoPoster || undefined,
+        } satisfies ProjectRef;
+      });
+    return [...registryProjects, ...dbOnly];
+  } catch (error) {
+    console.error("Failed to fetch DB-created projects", error);
+    return registryProjects;
+  }
 }

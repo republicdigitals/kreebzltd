@@ -18,13 +18,18 @@ export async function GET(
 
     const { slug } = await params;
     const project = getProjectBySlug(slug);
-    if (!project) {
+    const row = await prisma.project.findUnique({ where: { slug } });
+    if (!project && !row) {
       return NextResponse.json({ error: "Project not found" }, { status: 404 });
     }
 
     const content = await getProjectContent(slug);
-    const row = await prisma.project.findUnique({ where: { slug } });
-    return NextResponse.json({ slug: project.slug, name: row?.name ?? project.name, url: project.url, ...content });
+    return NextResponse.json({
+      slug,
+      name: row?.name ?? project?.name ?? slug,
+      url: project?.url ?? `/developments/${slug}`,
+      ...content,
+    });
   } catch (error) {
     console.error("Project fetch error:", error instanceof Error ? error.message : "Unknown error");
     return NextResponse.json({ error: "Failed to fetch project" }, { status: 500 });
@@ -42,7 +47,10 @@ export async function PUT(
     const { slug } = await params;
     const project = getProjectBySlug(slug);
     if (!project) {
-      return NextResponse.json({ error: "Project not found" }, { status: 404 });
+      const existing = await prisma.project.findUnique({ where: { slug } });
+      if (!existing) {
+        return NextResponse.json({ error: "Project not found" }, { status: 404 });
+      }
     }
 
     const body = await request.json();
@@ -62,7 +70,7 @@ export async function PUT(
       },
       create: {
         slug,
-        name: parsed.data.name ?? project.name,
+        name: parsed.data.name ?? project?.name ?? slug,
         ...(parsed.data.status !== undefined ? { status: parsed.data.status || null } : {}),
         progress: parsed.data.progress,
         siteMedia: parsed.data.siteMedia,
@@ -70,7 +78,7 @@ export async function PUT(
       },
     });
 
-    revalidatePath(project.url);
+    revalidatePath(project?.url ?? `/developments/${slug}`);
     revalidatePath("/developments");
     revalidatePath("/properties");
     return NextResponse.json(updated);

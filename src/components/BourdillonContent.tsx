@@ -61,13 +61,15 @@ interface BourdillonContentProps {
   projectStatus?: string;
 }
 
-function HeroImagePanel({ assets, className, sizes, priority }: {
+function HeroImagePanel({ assets, src, className, sizes, priority }: {
   assets: ProjectAssets;
+  src?: string;
   className: string;
   sizes: string;
   priority?: boolean;
 }) {
-  if (!assets.heroImage) {
+  const image = src ?? assets.heroImage;
+  if (!image) {
     return (
       <div className={`${className} flex items-center justify-center bg-neutral-900`}>
         <p className="text-[10px] uppercase tracking-[0.2em] text-white/40 px-6 text-center">
@@ -78,7 +80,7 @@ function HeroImagePanel({ assets, className, sizes, priority }: {
   }
   return (
     <Image
-      src={assets.heroImage}
+      src={image}
       alt={bourdillon.heroImageAlt}
       fill
       priority={priority}
@@ -194,6 +196,7 @@ export default function BourdillonContent({
             <div className="relative aspect-video lg:aspect-auto lg:min-h-[420px]">
               <HeroImagePanel
                 assets={assets}
+                src={assets.detailImage || assets.heroImage}
                 className="absolute inset-0"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
