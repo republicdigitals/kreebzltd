@@ -24,8 +24,8 @@ export default async function AdminAlertsPage() {
           <p className="text-sm text-muted">No signups yet — the notify-me strip sits at the bottom of the portfolio page.</p>
         </div>
       ) : (
-        <div className="border border-border rounded-lg overflow-hidden">
-          <table className="w-full text-sm">
+        <div className="border border-border rounded-lg overflow-x-auto">
+          <table className="w-full text-sm min-w-[640px]">
             <thead>
               <tr className="border-b border-border bg-surface-2">
                 <th className="text-left font-medium text-muted px-4 py-3">Email</th>

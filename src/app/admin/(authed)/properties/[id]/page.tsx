@@ -277,11 +277,11 @@ export default function PropertyEditor() {
   };
 
   if (loadingData) {
-    return <div className="p-8 text-neutral-400">Loading property data...</div>;
+    return <div className="p-4 sm:p-6 lg:p-8 text-neutral-400">Loading property data...</div>;
   }
 
   return (
-    <div className="p-8 max-w-4xl mx-auto space-y-6">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto space-y-6">
       <div className="flex items-center gap-4">
         <Link href="/admin/properties" className="p-2 bg-white border border-neutral-200 rounded-lg text-neutral-500 hover:text-neutral-900 transition-colors">
           <ArrowLeft className="w-5 h-5" />
@@ -792,7 +792,7 @@ export default function PropertyEditor() {
           </div>
         )}
 
-        <div className="flex justify-end pt-4 border-t border-neutral-200">
+        <div className="sticky bottom-0 z-10 -mx-4 px-4 sm:mx-0 sm:px-0 py-3 bg-white/95 backdrop-blur border-t border-neutral-200 flex justify-end">
           <button
             type="submit"
             disabled={isSubmitting || planUploading}

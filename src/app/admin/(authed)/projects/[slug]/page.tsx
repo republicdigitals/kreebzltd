@@ -284,14 +284,14 @@ export default function ProjectEditorPage() {
     }
   };
 
-  if (loading) return <div className="p-8 text-neutral-400">Loading project…</div>;
-  if (!data) return <div className="p-8 text-neutral-400">Project not found.</div>;
+  if (loading) return <div className="p-4 sm:p-6 lg:p-8 text-neutral-400">Loading project…</div>;
+  if (!data) return <div className="p-4 sm:p-6 lg:p-8 text-neutral-400">Project not found.</div>;
 
   const inputCls =
     "w-full bg-white border border-neutral-300 focus:border-neutral-900 rounded-lg px-4 py-2.5 text-neutral-900 text-sm transition-colors";
 
   return (
-    <div className="p-8 max-w-4xl mx-auto space-y-6">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto space-y-6">
       <div className="flex items-center gap-4">
         <Link href="/admin/projects" className="p-2 bg-white border border-neutral-200 rounded-lg text-neutral-500 hover:text-neutral-900 transition-colors">
           <ArrowLeft className="w-5 h-5" />
@@ -535,7 +535,7 @@ export default function ProjectEditorPage() {
         />
       </section>
 
-      <div className="flex justify-end">
+      <div className="sticky bottom-0 z-10 -mx-4 px-4 sm:mx-0 sm:px-0 py-3 bg-neutral-50/95 backdrop-blur border-t border-neutral-200 flex justify-end">
         <button
           type="button"
           onClick={onSave}
