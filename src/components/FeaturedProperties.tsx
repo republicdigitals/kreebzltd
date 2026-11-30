@@ -158,7 +158,7 @@ export default function FeaturedProperties({ properties }: { properties: Propert
                         {property.address || property.neighbourhood}
                       </p>
                       <p className="text-white/70 mt-1 text-sm truncate">
-                        {property.neighbourhood}, Lagos
+                        {property.neighbourhood}, {property.city}
                       </p>
                     </div>
                     <p className="font-sans font-bold text-white text-[18px] lg:text-[20px] whitespace-nowrap shrink-0">
@@ -229,7 +229,7 @@ export default function FeaturedProperties({ properties }: { properties: Propert
                             {property.address || property.neighbourhood}
                           </p>
                           <p className="text-white/70 mt-1.5 text-sm truncate">
-                            {property.neighbourhood}, Lagos
+                            {property.neighbourhood}, {property.city}
                           </p>
                         </div>
                         <p className="font-sans font-bold text-white text-[15px] whitespace-nowrap shrink-0">
