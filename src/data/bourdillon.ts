@@ -43,7 +43,7 @@ export interface ProjectFeature {
 }
 
 export const bourdillon = {
-  name: "Bourdillon",
+  name: "The Town House",
   slug: "bourdillon",
   url: "/developments/bourdillon",
   location: "Bourdillon, Ikoyi",

@@ -1,5 +1,5 @@
 import prisma from "@/lib/prisma";
-import { FILE_PROJECT_CONTENT, FILE_PROJECT_ASSETS, type ProjectAssets, type ProjectContent } from "./projects";
+import { FILE_PROJECT_CONTENT, FILE_PROJECT_ASSETS, getAllProjects, type ProjectAssets, type ProjectContent, type ProjectRef } from "./projects";
 
 export type { ProjectContent, ProjectAssets };
 
@@ -75,4 +75,23 @@ export async function getProjectContent(slug: string): Promise<ProjectContent> {
     console.error("Failed to fetch project content", error);
     return fallback;
   }
+}
+
+/**
+ * All registered projects with DB-backed names and imagery merged in —
+ * what public listing surfaces (homepage, developments index) should use.
+ */
+export async function getMergedProjects(): Promise<ProjectRef[]> {
+  return Promise.all(
+    getAllProjects().map(async (project) => {
+      const content = await getProjectContent(project.slug);
+      return {
+        ...project,
+        name: content.name ?? project.name,
+        image: content.assets.heroImage || undefined,
+        video: content.assets.video || undefined,
+        videoPoster: content.assets.videoPoster || undefined,
+      };
+    })
+  );
 }

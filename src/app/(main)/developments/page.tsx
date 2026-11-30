@@ -3,8 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import DevelopmentCard from "@/components/DevelopmentCard";
-import { getAllProjects, type ProjectRef } from "@/data/projects";
-import { getProjectContent } from "@/data/project-content";
+import { getMergedProjects } from "@/data/project-content";
 
 export const metadata: Metadata = {
   title: "Developments | Kreebz Ltd",
@@ -14,18 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default async function DevelopmentsPage() {
-  const projects: ProjectRef[] = await Promise.all(
-    getAllProjects().map(async (project) => {
-      const content = await getProjectContent(project.slug);
-      return {
-        ...project,
-        name: content.name ?? project.name,
-        image: content.assets.heroImage || undefined,
-        video: content.assets.video || undefined,
-        videoPoster: content.assets.videoPoster || undefined,
-      };
-    })
-  );
+  const projects = await getMergedProjects();
 
   return (
     <div className="bg-obsidian min-h-screen">

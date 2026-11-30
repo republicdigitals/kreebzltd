@@ -217,7 +217,7 @@ export default function PropertyDetail({ property, nextProperty, projectClips, p
               <span className="block w-2 h-2 bg-[#f96300] shrink-0" aria-hidden="true" />
               {property.neighbourhood}, {property.city}
             </p>
-            <h1 className="font-editorial font-light text-white text-[clamp(2.2rem,5.2vw,4.25rem)] leading-[1.04] tracking-[-0.01em] max-w-4xl">{displayAddress}</h1>
+            <h1 className="font-editorial font-light text-white text-[clamp(2.2rem,5.2vw,4.25rem)] leading-[1.04] tracking-[-0.01em] max-w-4xl">{project ? (projectName ?? project.name) : displayAddress}</h1>
           </motion.div>
         </div>
 

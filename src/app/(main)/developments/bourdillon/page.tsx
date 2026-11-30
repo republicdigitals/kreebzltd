@@ -5,11 +5,11 @@ import { getPropertiesByProjectSlug } from "@/data/properties";
 import { getProjectContent } from "@/data/project-content";
 
 export const metadata: Metadata = {
-  title: "Bourdillon, Ikoyi — Current Project | Kreebz Ltd",
+  title: "The Town House, Bourdillon Road, Ikoyi — Current Project | Kreebz Ltd",
   description:
-    "Bourdillon is a private compound of 12 six-floor homes on Bourdillon Road, Ikoyi, currently at foundation stage. Request the approved brochure or arrange a private consultation with the Kreebz team.",
+    "The Town House is a private compound of 12 six-floor homes on Bourdillon Road, Ikoyi, currently at foundation stage. Request the approved brochure or arrange a private consultation with the Kreebz team.",
   openGraph: {
-    title: "Bourdillon, Ikoyi — Current Project | Kreebz Ltd",
+    title: "The Town House, Bourdillon Road, Ikoyi — Current Project | Kreebz Ltd",
     description:
       "A private compound of 12 six-floor homes on Bourdillon Road, Ikoyi — currently at foundation stage. Request the approved project information.",
     url: "/developments/bourdillon",
@@ -31,6 +31,7 @@ export default async function BourdillonPage() {
       progress={content.progress}
       siteMedia={content.siteMedia}
       assets={content.assets}
+      projectName={content.name}
     />
   );
 }

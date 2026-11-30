@@ -6,13 +6,13 @@ import ServiceCards from "@/components/ServiceCards";
 import FAQ from "@/components/FAQ";
 import { getPublishedProperties } from "@/data/properties";
 import prisma from "@/lib/prisma";
-import { getAllProjects } from "@/data/projects";
+import { getMergedProjects } from "@/data/project-content";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const properties = await getPublishedProperties();
-  const projects = getAllProjects();
+  const projects = await getMergedProjects();
   const settings = await prisma.agencySettings.findUnique({ where: { id: "singleton" } }).catch(() => null);
 
   return (
