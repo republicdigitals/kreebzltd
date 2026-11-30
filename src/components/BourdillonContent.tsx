@@ -57,6 +57,7 @@ interface BourdillonContentProps {
   progress?: ProgressUpdate[];
   siteMedia?: SiteMedia;
   assets?: ProjectAssets;
+  projectName?: string;
 }
 
 function HeroImagePanel({ assets, className, sizes, priority }: {
@@ -91,6 +92,7 @@ export default function BourdillonContent({
   progress = bourdillon.progress,
   siteMedia = bourdillon.siteMedia,
   assets = FILE_PROJECT_ASSETS.bourdillon,
+  projectName,
 }: BourdillonContentProps) {
   const proofPoints = getApprovedProofPoints();
   const representativeResidence = residences.find((residence) => residence.slug === "townhouse-ibj");
@@ -130,9 +132,7 @@ export default function BourdillonContent({
               className="py-14 lg:py-10"
             >
               <h1 className="max-w-[10ch] text-[clamp(52px,8vw,112px)] font-black uppercase leading-[0.86] tracking-[-0.06em]">
-                Bourdillon
-                <br />
-                12 homes
+                {projectName ?? bourdillon.name}
               </h1>
               <p className="mt-7 max-w-md text-base leading-relaxed text-black/72">
                 A private off-plan compound of six-floor homes on Bourdillon Road, Ikoyi.

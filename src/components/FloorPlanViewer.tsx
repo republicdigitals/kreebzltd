@@ -30,6 +30,14 @@ export default function FloorPlanViewer({
   const lastPinchDist = useRef<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    for (const plan of floorPlans) {
+      if (!plan.image) continue;
+      const img = new window.Image();
+      img.src = plan.image;
+    }
+  }, [floorPlans]);
+
   const activePlan = floorPlans[activeIndex];
 
   const zoom = useCallback((delta: number) => {
