@@ -58,11 +58,54 @@ export function getAllProjects(): ProjectRef[] {
   return Object.values(registry);
 }
 
+
+export interface ProjectRenderView {
+  src: string;
+  label: string;
+}
+
+export interface ProjectAssets {
+  heroImage: string;
+  heroImageLabel: string;
+  video: string;
+  videoPoster: string;
+  /** Concept renders rotated in the compound explorer. */
+  renders: ProjectRenderView[];
+  /** Floor-plan imagery keyed by floor id (ground, first…rooftop). */
+  floorImages: Record<string, string>;
+}
+
+/** File defaults for page imagery — used until an admin saves overrides. */
+export const FILE_PROJECT_ASSETS: Record<string, ProjectAssets> = {
+  bourdillon: {
+    heroImage: bourdillon.heroImage,
+    heroImageLabel: bourdillon.heroImageLabel,
+    video: "/videos/morphix/bourdillon-concept-wide.mp4",
+    videoPoster: "/videos/morphix/bourdillon-concept-wide-poster.jpg",
+    renders: [
+      { src: "/images/townhouse-ibj-render-aerial.webp", label: "Aerial" },
+      { src: "/images/bourdillon/facade-one.webp", label: "Facade 01" },
+      { src: "/images/bourdillon/facade-two.webp", label: "Facade 02" },
+      { src: "/images/townhouse-ibj-render-angle.webp", label: "Angle" },
+    ],
+    floorImages: {
+      ground: "/images/bourdillon/floor-ground-crop.webp",
+      first: "/images/bourdillon/floor-first-crop.webp",
+      second: "/images/bourdillon/floor-second-crop.webp",
+      third: "/images/bourdillon/floor-third-crop.webp",
+      fourth: "/images/bourdillon/floor-fourth-crop.webp",
+      fifth: "/images/bourdillon/floor-fifth-crop.webp",
+      rooftop: "/images/bourdillon/floor-rooftop-crop.webp",
+    },
+  },
+};
+
 export interface ProjectContent {
   /** DB-backed display name override — absent when only file defaults exist. */
   name?: string;
   progress: ProgressUpdate[];
   siteMedia: SiteMedia;
+  assets: ProjectAssets;
 }
 
 /**
@@ -70,5 +113,9 @@ export interface ProjectContent {
  * Server code should prefer `getProjectContent` from `./project-content`.
  */
 export const FILE_PROJECT_CONTENT: Record<string, ProjectContent> = {
-  bourdillon: { progress: bourdillon.progress, siteMedia: bourdillon.siteMedia },
+  bourdillon: {
+    progress: bourdillon.progress,
+    siteMedia: bourdillon.siteMedia,
+    assets: FILE_PROJECT_ASSETS.bourdillon,
+  },
 };

@@ -46,15 +46,29 @@ export default function DevelopmentCard({ project, priority = false }: Developme
         </div>
 
         <div className="relative order-2 aspect-[16/9] overflow-hidden bg-black lg:order-1 lg:aspect-auto lg:min-h-[420px]">
-          {project.image && (
+          {project.video ? (
+            <video
+              src={project.video}
+              poster={project.videoPoster || undefined}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            />
+          ) : project.videoPoster || project.image ? (
             <Image
-              src={project.image}
+              src={(project.videoPoster || project.image) as string}
               alt={`${project.name}, ${project.location ?? "Kreebz development"}`}
               fill
               priority={priority}
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center bg-neutral-900">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-white/40">Photography coming soon</p>
+            </div>
           )}
           {project.imageLabel && (
             <span className="absolute left-4 top-4 max-w-[calc(100%-2rem)] bg-black/68 px-3 py-2 text-[9px] uppercase tracking-[0.16em] text-white/82 backdrop-blur-sm sm:left-5 sm:top-5">

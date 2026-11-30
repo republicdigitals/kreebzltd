@@ -11,31 +11,10 @@ import {
   describeBourdillonHome,
   type BourdillonHome,
 } from "@/data/bourdillon-inventory";
+import { FILE_PROJECT_ASSETS } from "@/data/projects";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
-const renderViews = [
-  {
-    src: "/images/townhouse-ibj-render-aerial.webp",
-    label: "Aerial",
-    alt: "Aerial concept render of the Bourdillon homes",
-  },
-  {
-    src: "/images/bourdillon/facade-one.webp",
-    label: "Facade 01",
-    alt: "Facade concept render of the Bourdillon homes",
-  },
-  {
-    src: "/images/bourdillon/facade-two.webp",
-    label: "Facade 02",
-    alt: "Opposite facade concept render of the Bourdillon homes",
-  },
-  {
-    src: "/images/townhouse-ibj-render-angle.webp",
-    label: "Angle",
-    alt: "Angled concept render of the Bourdillon homes",
-  },
-];
 
 function homePosition(home: BourdillonHome) {
   return `${home.row === "north" ? "North" : "South"} ${home.column}`;
@@ -43,17 +22,27 @@ function homePosition(home: BourdillonHome) {
 
 interface BourdillonExplorerProps {
   representativeHref?: string;
+  renders?: { src: string; label: string }[];
+  floorImages?: Record<string, string>;
 }
 
-export default function BourdillonExplorer({ representativeHref }: BourdillonExplorerProps) {
+export default function BourdillonExplorer({
+  representativeHref,
+  renders,
+  floorImages,
+}: BourdillonExplorerProps) {
   const [selectedHomeId, setSelectedHomeId] = useState("south-2");
   const [selectedFloorId, setSelectedFloorId] = useState("ground");
   const [viewIndex, setViewIndex] = useState(0);
   const dragStartX = useRef<number | null>(null);
 
+  const renderViews = (renders ?? FILE_PROJECT_ASSETS.bourdillon.renders).filter((view) => view.src);
+  const floorImageMap = floorImages ?? FILE_PROJECT_ASSETS.bourdillon.floorImages;
+
   const selectedHome = bourdillonHomes.find((home) => home.id === selectedHomeId) ?? bourdillonHomes[0];
-  const selectedFloor = bourdillonFloors.find((floor) => floor.id === selectedFloorId) ?? bourdillonFloors[0];
-  const activeView = renderViews[viewIndex];
+  const baseFloor = bourdillonFloors.find((floor) => floor.id === selectedFloorId) ?? bourdillonFloors[0];
+  const selectedFloor = { ...baseFloor, image: floorImageMap[baseFloor.id] ?? baseFloor.image };
+  const activeView = renderViews[Math.min(viewIndex, Math.max(renderViews.length - 1, 0))];
 
   const selectHome = (home: BourdillonHome) => {
     setSelectedHomeId(home.id);
@@ -71,6 +60,7 @@ export default function BourdillonExplorer({ representativeHref }: BourdillonExp
   };
 
   const rotateView = (direction: 1 | -1) => {
+    if (renderViews.length === 0) return;
     setViewIndex((current) => (current + direction + renderViews.length) % renderViews.length);
     trackEvent("rotate_bourdillon_render", { direction });
   };
@@ -153,7 +143,7 @@ export default function BourdillonExplorer({ representativeHref }: BourdillonExp
             <div
               className="bd-render-stage group"
               role="img"
-              aria-label={`${activeView.label} concept render of the Bourdillon homes`}
+              aria-label={`${activeView?.label ?? "Concept"} render of the Bourdillon homes`}
               onPointerDown={(event) => {
                 dragStartX.current = event.clientX;
                 event.currentTarget.setPointerCapture(event.pointerId);
@@ -178,10 +168,19 @@ export default function BourdillonExplorer({ representativeHref }: BourdillonExp
                   draggable={false}
                 />
               ))}
-              <span className="bd-render-badge">
-                <MoveHorizontal size={13} strokeWidth={1.8} />
-                {activeView.label} · illustrative render
-              </span>
+              {renderViews.length === 0 && (
+                <div className="absolute inset-0 flex items-center justify-center bg-neutral-900">
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-white/40">
+                    Renders coming soon
+                  </p>
+                </div>
+              )}
+              {activeView && (
+                <span className="bd-render-badge">
+                  <MoveHorizontal size={13} strokeWidth={1.8} />
+                  {activeView.label} · illustrative render
+                </span>
+              )}
             </div>
 
             <div className="flex flex-wrap gap-2 mt-4" aria-label="Render angle selector">
@@ -359,14 +358,22 @@ export default function BourdillonExplorer({ representativeHref }: BourdillonExp
 
               <div className="p-4 sm:p-6 lg:p-8">
                 <div className="relative aspect-[16/9] bg-[#f1f1f1] border border-black overflow-hidden">
-                  <Image
-                    key={selectedFloor.image}
-                    src={selectedFloor.image}
-                    alt={`${selectedFloor.label} floor plan for the Bourdillon homes`}
-                    fill
-                    className="object-contain bd-floor-image"
-                    sizes="(max-width: 1024px) 100vw, 55vw"
-                  />
+                  {selectedFloor.image ? (
+                    <Image
+                      key={selectedFloor.image}
+                      src={selectedFloor.image}
+                      alt={`${selectedFloor.label} floor plan for the Bourdillon homes`}
+                      fill
+                      className="object-contain bd-floor-image"
+                      sizes="(max-width: 1024px) 100vw, 55vw"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <p className="text-[10px] uppercase tracking-[0.2em] text-black/35">
+                        Plan coming soon
+                      </p>
+                    </div>
+                  )}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-4 mt-5 items-end">
                   <div>
