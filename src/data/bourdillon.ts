@@ -144,7 +144,7 @@ export const bourdillon = {
     {
       question: "What is the current construction stage?",
       answer:
-        "The project is at foundation stage. Substructure works are underway and each milestone is verified by the project team before it is published.",
+        "Construction is underway and each milestone is verified by the project team before it is published. The current stage is shown at the top of this page and updated as work progresses.",
     },
     {
       question: "What is the expected completion timeline?",
