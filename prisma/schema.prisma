@@ -76,6 +76,8 @@ model Property {
   completionStatus String?
   handoverDate     String?
   addressPublic    Boolean  @default(true)
+  /// Homepage featured position — null means not featured; lower numbers first
+  featuredOrder    Int?
 
   // Lease terms
   leaseAnnualRent   String?
