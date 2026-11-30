@@ -20,6 +20,7 @@ const basePropertySchema = z.object({
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Slug must contain only lowercase letters, numbers, and hyphens"),
   price: z.string().default(""),
   address: z.string().default(""),
+  featuredOrder: z.number().int().nullable().optional(),
   neighbourhood: z.string().default(""),
   city: z.string().default(""),
   beds: z.number().int().nonnegative().default(0),
