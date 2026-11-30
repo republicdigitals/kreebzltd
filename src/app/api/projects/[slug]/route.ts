@@ -55,6 +55,7 @@ export async function PUT(
       where: { slug },
       update: {
         ...(parsed.data.name ? { name: parsed.data.name } : {}),
+        ...(parsed.data.status !== undefined ? { status: parsed.data.status || null } : {}),
         progress: parsed.data.progress,
         siteMedia: parsed.data.siteMedia,
         ...(parsed.data.assets ? { assets: parsed.data.assets } : {}),
@@ -62,6 +63,7 @@ export async function PUT(
       create: {
         slug,
         name: parsed.data.name ?? project.name,
+        ...(parsed.data.status !== undefined ? { status: parsed.data.status || null } : {}),
         progress: parsed.data.progress,
         siteMedia: parsed.data.siteMedia,
         ...(parsed.data.assets ? { assets: parsed.data.assets } : {}),

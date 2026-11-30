@@ -58,6 +58,7 @@ interface BourdillonContentProps {
   siteMedia?: SiteMedia;
   assets?: ProjectAssets;
   projectName?: string;
+  projectStatus?: string;
 }
 
 function HeroImagePanel({ assets, className, sizes, priority }: {
@@ -93,6 +94,7 @@ export default function BourdillonContent({
   siteMedia = bourdillon.siteMedia,
   assets = FILE_PROJECT_ASSETS.bourdillon,
   projectName,
+  projectStatus,
 }: BourdillonContentProps) {
   const proofPoints = getApprovedProofPoints();
   const representativeResidence = residences.find((residence) => residence.slug === "townhouse-ibj");
@@ -107,7 +109,7 @@ export default function BourdillonContent({
   };
 
   const specRows = [
-    { icon: Tag, label: "Current Status", value: bourdillon.status },
+    { icon: Tag, label: "Current Status", value: projectStatus ?? bourdillon.status },
     { icon: Home, label: "Project Type", value: "12-home compound" },
     { icon: MapPin, label: "Location", value: "Bourdillon Road, Ikoyi" },
     { icon: CalendarCheck, label: "Completion", value: "Confirmed on enquiry" },
@@ -142,7 +144,7 @@ export default function BourdillonContent({
             <div className="space-y-7">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="border border-black/25 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-black/78">
-                  {bourdillon.statusLabel}: {bourdillon.status}
+                  {bourdillon.statusLabel}: {projectStatus ?? bourdillon.status}
                 </span>
                 <span className="border border-black/25 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-black/78">
                   {bourdillon.location}

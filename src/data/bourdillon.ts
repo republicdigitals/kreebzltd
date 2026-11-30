@@ -51,7 +51,7 @@ export const bourdillon = {
   positioning:
     "A private compound of 12 six-floor homes on Bourdillon Road, Ikoyi — designed, built and managed by one accountable team.",
   /** Approved current status. Keep this accurate — it is shown publicly. */
-  status: "Foundation stage",
+  status: "First floor complete, second floor underway",
   statusLabel: "Current status",
   heroImage: "/images/townhouse-ibj-render-aerial.webp",
   /** Required whenever the hero image is not a photograph of completed work. */

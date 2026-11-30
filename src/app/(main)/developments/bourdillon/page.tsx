@@ -32,6 +32,7 @@ export default async function BourdillonPage() {
       siteMedia={content.siteMedia}
       assets={content.assets}
       projectName={content.name}
+      projectStatus={content.status}
     />
   );
 }

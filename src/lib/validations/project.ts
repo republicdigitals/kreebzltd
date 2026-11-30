@@ -29,6 +29,7 @@ export const projectAssetsSchema = z.object({
 
 export const updateProjectSchema = z.object({
   name: z.string().min(1, "Project name is required").optional(),
+  status: z.string().max(200).optional(),
   progress: z.array(progressUpdateSchema).default([]),
   siteMedia: siteMediaSchema,
   assets: projectAssetsSchema.optional(),
