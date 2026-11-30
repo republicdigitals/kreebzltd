@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { getAllProjects } from "@/data/projects";
+import { getMergedProjects } from "@/data/project-content";
+import NewProjectForm from "@/components/admin/NewProjectForm";
 import { Landmark, ArrowRight } from "lucide-react";
 import { requireAdminPage } from "@/lib/auth-guard";
 
@@ -7,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminProjectsPage() {
   await requireAdminPage();
-  const projects = getAllProjects();
+  const projects = await getMergedProjects();
 
   return (
     <div className="p-8 max-w-4xl mx-auto space-y-6">
@@ -17,6 +18,8 @@ export default async function AdminProjectsPage() {
           Manage living project content — construction progress and site media.
         </p>
       </div>
+
+      <NewProjectForm />
 
       <div className="grid gap-4">
         {projects.map((p) => (

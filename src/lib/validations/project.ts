@@ -32,7 +32,15 @@ export const projectAssetsSchema = z.object({
 export const updateProjectSchema = z.object({
   name: z.string().min(1, "Project name is required").optional(),
   status: z.string().max(200).optional(),
+  location: z.string().max(200).optional(),
+  summary: z.string().max(2000).optional(),
   progress: z.array(progressUpdateSchema).default([]),
   siteMedia: siteMediaSchema,
   assets: projectAssetsSchema.optional(),
+});
+
+export const createProjectSchema = z.object({
+  name: z.string().min(1, "Project name is required").max(120),
+  location: z.string().max(200).optional(),
+  summary: z.string().max(2000).optional(),
 });

@@ -98,6 +98,10 @@ model Project {
   name      String
   /// Editable construction status line shown publicly (e.g. "First floor complete")
   status    String?
+  /// Display location for DB-created projects (registry projects use file data)
+  location  String?
+  /// Short positioning summary for DB-created projects
+  summary   String?
   /// ProgressUpdate[] — [{date, milestone, detail, image?, imageLabel?}]
   progress  Json     @default("[]")
   /// {clips: [{src,label}], photos: [{src,label}]}

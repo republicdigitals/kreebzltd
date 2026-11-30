@@ -89,7 +89,7 @@ export async function getProjectContent(slug: string): Promise<ProjectContent> {
  * what public listing surfaces (homepage, developments index) should use.
  */
 export async function getMergedProjects(): Promise<ProjectRef[]> {
-  return Promise.all(
+  const registryProjects = await Promise.all(
     getAllProjects().map(async (project) => {
       const content = await getProjectContent(project.slug);
       return {
@@ -102,4 +102,29 @@ export async function getMergedProjects(): Promise<ProjectRef[]> {
       };
     })
   );
+  try {
+    const registrySlugs = new Set(registryProjects.map((p) => p.slug));
+    const rows = await prisma.project.findMany({ orderBy: { createdAt: "asc" } });
+    const dbOnly = rows
+      .filter((row) => !registrySlugs.has(row.slug))
+      .map((row) => {
+        const assets = mergeProjectAssets(row.assets, row.slug);
+        const media = row.siteMedia as unknown as ProjectRef["siteMedia"];
+        return {
+          slug: row.slug,
+          name: row.name,
+          url: `/developments/${row.slug}`,
+          location: row.location ?? undefined,
+          status: row.status ?? undefined,
+          siteMedia: media && typeof media === "object" ? media : { clips: [], photos: [] },
+          image: assets.cardImage || assets.heroImage || undefined,
+          video: assets.video || undefined,
+          videoPoster: assets.videoPoster || undefined,
+        } satisfies ProjectRef;
+      });
+    return [...registryProjects, ...dbOnly];
+  } catch (error) {
+    console.error("Failed to fetch DB-created projects", error);
+    return registryProjects;
+  }
 }
