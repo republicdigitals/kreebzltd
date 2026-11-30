@@ -144,6 +144,7 @@ export default function FloorPlanViewer({
             alt={activePlan.title}
             fill
             priority
+            unoptimized
             className="object-contain"
             sizes="100vw"
           />
@@ -274,6 +275,7 @@ export default function FloorPlanViewer({
                   alt={activePlan.title}
                   fill
                   priority
+                  unoptimized
                   className="object-contain pointer-events-none"
                   sizes="100vw"
                   draggable={false}
