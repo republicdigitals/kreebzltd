@@ -7,11 +7,11 @@ import { getProjectContent } from "@/data/project-content";
 export const metadata: Metadata = {
   title: "The Town House, Bourdillon Road, Ikoyi — Current Project | Kreebz Ltd",
   description:
-    "The Town House is a private compound of 12 six-floor homes on Bourdillon Road, Ikoyi, currently at foundation stage. Request the approved brochure or arrange a private consultation with the Kreebz team.",
+    "The Town House is a private compound of 12 six-floor homes on Bourdillon Road, Ikoyi, currently in construction. Request the approved brochure or arrange a private consultation with the Kreebz team.",
   openGraph: {
     title: "The Town House, Bourdillon Road, Ikoyi — Current Project | Kreebz Ltd",
     description:
-      "A private compound of 12 six-floor homes on Bourdillon Road, Ikoyi — currently at foundation stage. Request the approved project information.",
+      "A private compound of 12 six-floor homes on Bourdillon Road, Ikoyi — currently in construction. Request the approved project information.",
     url: "/developments/bourdillon",
     images: [bourdillon.heroImage],
   },
@@ -32,6 +32,7 @@ export default async function BourdillonPage() {
       siteMedia={content.siteMedia}
       assets={content.assets}
       projectName={content.name}
+      projectStatus={content.status}
     />
   );
 }

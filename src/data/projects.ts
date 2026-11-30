@@ -103,6 +103,8 @@ export const FILE_PROJECT_ASSETS: Record<string, ProjectAssets> = {
 export interface ProjectContent {
   /** DB-backed display name override — absent when only file defaults exist. */
   name?: string;
+  /** DB-backed construction status override — absent falls back to file default. */
+  status?: string;
   progress: ProgressUpdate[];
   siteMedia: SiteMedia;
   assets: ProjectAssets;

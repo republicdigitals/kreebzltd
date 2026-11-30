@@ -51,7 +51,7 @@ export const bourdillon = {
   positioning:
     "A private compound of 12 six-floor homes on Bourdillon Road, Ikoyi — designed, built and managed by one accountable team.",
   /** Approved current status. Keep this accurate — it is shown publicly. */
-  status: "Foundation stage",
+  status: "First floor complete, second floor underway",
   statusLabel: "Current status",
   heroImage: "/images/townhouse-ibj-render-aerial.webp",
   /** Required whenever the hero image is not a photograph of completed work. */
@@ -144,7 +144,7 @@ export const bourdillon = {
     {
       question: "What is the current construction stage?",
       answer:
-        "The project is at foundation stage. Substructure works are underway and each milestone is verified by the project team before it is published.",
+        "Construction is underway and each milestone is verified by the project team before it is published. The current stage is shown at the top of this page and updated as work progresses.",
     },
     {
       question: "What is the expected completion timeline?",

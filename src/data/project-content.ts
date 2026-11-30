@@ -64,6 +64,7 @@ export async function getProjectContent(slug: string): Promise<ProjectContent> {
     const dbMedia = row.siteMedia as unknown as ProjectContent["siteMedia"];
     return {
       name: row.name,
+      status: row.status ?? undefined,
       progress: Array.isArray(dbProgress) && dbProgress.length > 0 ? dbProgress : fallback.progress,
       siteMedia:
         dbMedia && (dbMedia.clips?.length || dbMedia.photos?.length)
@@ -88,6 +89,7 @@ export async function getMergedProjects(): Promise<ProjectRef[]> {
       return {
         ...project,
         name: content.name ?? project.name,
+        status: content.status ?? project.status,
         image: content.assets.heroImage || undefined,
         video: content.assets.video || undefined,
         videoPoster: content.assets.videoPoster || undefined,

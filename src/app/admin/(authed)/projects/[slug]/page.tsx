@@ -31,6 +31,7 @@ interface ProjectAssetsData {
 interface ProjectData {
   slug: string;
   name: string;
+  status: string;
   url: string;
   progress: ProgressRow[];
   siteMedia: { clips: MediaRow[]; photos: MediaRow[] };
@@ -235,7 +236,7 @@ export default function ProjectEditorPage() {
   useEffect(() => {
     fetch(`/api/projects/${slug}`)
       .then((res) => (res.ok ? res.json() : null))
-      .then((d) => setData(d))
+      .then((d) => setData(d ? { ...d, status: d.status ?? "" } : d))
       .catch(() => setError("Failed to load project"))
       .finally(() => setLoading(false));
   }, [slug]);
@@ -267,7 +268,7 @@ export default function ProjectEditorPage() {
       const res = await fetch(`/api/projects/${slug}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: data.name, progress: data.progress, siteMedia: data.siteMedia, assets: data.assets }),
+        body: JSON.stringify({ name: data.name, status: data.status, progress: data.progress, siteMedia: data.siteMedia, assets: data.assets }),
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
@@ -300,6 +301,14 @@ export default function ProjectEditorPage() {
             onChange={(e) => setData({ ...data, name: e.target.value })}
             className="w-full text-3xl font-bold text-neutral-900 tracking-tight bg-transparent border-b border-transparent hover:border-neutral-300 focus:border-neutral-900 focus:outline-none transition-colors"
           />
+          <label className="mt-3 block text-xs uppercase tracking-wider text-neutral-400">Construction status</label>
+          <input
+            value={data.status}
+            onChange={(e) => setData({ ...data, status: e.target.value })}
+            placeholder="e.g. First floor complete, second floor underway"
+            className="w-full text-sm text-neutral-900 bg-transparent border-b border-transparent hover:border-neutral-300 focus:border-neutral-900 focus:outline-none transition-colors py-1"
+          />
+          <p className="text-[11px] text-neutral-400 mt-1">Shown publicly on the project page. Leave blank to use the built-in default.</p>
           <p className="text-neutral-500 mt-1">
             Edit construction progress and site media — publishes to{" "}
             <Link href={data.url} className="underline hover:text-neutral-900" target="_blank">{data.url}</Link>{" "}

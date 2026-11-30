@@ -94,6 +94,8 @@ model Project {
   /// Registry slug matching src/data/projects.ts (e.g. "bourdillon")
   slug      String   @unique
   name      String
+  /// Editable construction status line shown publicly (e.g. "First floor complete")
+  status    String?
   /// ProgressUpdate[] — [{date, milestone, detail, image?, imageLabel?}]
   progress  Json     @default("[]")
   /// {clips: [{src,label}], photos: [{src,label}]}
