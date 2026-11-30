@@ -89,6 +89,7 @@ export async function getMergedProjects(): Promise<ProjectRef[]> {
       return {
         ...project,
         name: content.name ?? project.name,
+        status: content.status ?? project.status,
         image: content.assets.heroImage || undefined,
         video: content.assets.video || undefined,
         videoPoster: content.assets.videoPoster || undefined,
