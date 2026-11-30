@@ -47,7 +47,10 @@ export async function PUT(
     const { slug } = await params;
     const project = getProjectBySlug(slug);
     if (!project) {
-      return NextResponse.json({ error: "Project not found" }, { status: 404 });
+      const existing = await prisma.project.findUnique({ where: { slug } });
+      if (!existing) {
+        return NextResponse.json({ error: "Project not found" }, { status: 404 });
+      }
     }
 
     const body = await request.json();
