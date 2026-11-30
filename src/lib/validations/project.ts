@@ -21,6 +21,8 @@ export const siteMediaSchema = z.object({
 export const projectAssetsSchema = z.object({
   heroImage: z.string().max(2048).default(""),
   heroImageLabel: z.string().max(500).default(""),
+  cardImage: z.string().max(2048).default(""),
+  detailImage: z.string().max(2048).default(""),
   video: z.string().max(2048).default(""),
   videoPoster: z.string().max(2048).default(""),
   renders: z.array(projectMediaItemSchema).max(24).default([]),

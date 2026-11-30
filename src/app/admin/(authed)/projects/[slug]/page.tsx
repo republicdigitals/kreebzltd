@@ -22,6 +22,8 @@ interface MediaRow {
 interface ProjectAssetsData {
   heroImage: string;
   heroImageLabel: string;
+  cardImage: string;
+  detailImage: string;
   video: string;
   videoPoster: string;
   renders: MediaRow[];
@@ -343,6 +345,22 @@ export default function ProjectEditorPage() {
             <ProgressImageUpload
               value={data.assets.heroImage}
               onChange={(url) => setAssets((prev) => ({ ...prev, heroImage: url }))}
+            />
+          </div>
+          <div className="space-y-2">
+            <p className="text-sm font-medium text-neutral-700">Listing card image</p>
+            <p className="text-xs text-neutral-400">Shown on the homepage and developments index cards. Falls back to the hero image when empty.</p>
+            <ProgressImageUpload
+              value={data.assets.cardImage}
+              onChange={(url) => setAssets((prev) => ({ ...prev, cardImage: url }))}
+            />
+          </div>
+          <div className="space-y-2">
+            <p className="text-sm font-medium text-neutral-700">Image beside the details</p>
+            <p className="text-xs text-neutral-400">The picture next to the spec sheet further down the project page. Falls back to the hero image when empty.</p>
+            <ProgressImageUpload
+              value={data.assets.detailImage}
+              onChange={(url) => setAssets((prev) => ({ ...prev, detailImage: url }))}
             />
           </div>
           <div className="space-y-2">

@@ -6,6 +6,8 @@ export type { ProjectContent, ProjectAssets };
 type DbAssets = Partial<{
   heroImage: string;
   heroImageLabel: string;
+  cardImage: string;
+  detailImage: string;
   video: string;
   videoPoster: string;
   renders: { src: string; label: string }[];
@@ -21,6 +23,8 @@ export function mergeProjectAssets(db: unknown, slug: string): ProjectAssets {
   const fallback = FILE_PROJECT_ASSETS[slug] ?? {
     heroImage: "",
     heroImageLabel: "",
+    cardImage: "",
+    detailImage: "",
     video: "",
     videoPoster: "",
     renders: [],
@@ -30,6 +34,8 @@ export function mergeProjectAssets(db: unknown, slug: string): ProjectAssets {
   const overrides = db as DbAssets;
   return {
     heroImage: typeof overrides.heroImage === "string" ? overrides.heroImage : fallback.heroImage,
+    cardImage: typeof overrides.cardImage === "string" ? overrides.cardImage : fallback.cardImage,
+    detailImage: typeof overrides.detailImage === "string" ? overrides.detailImage : fallback.detailImage,
     heroImageLabel:
       typeof overrides.heroImageLabel === "string" ? overrides.heroImageLabel : fallback.heroImageLabel,
     video: typeof overrides.video === "string" ? overrides.video : fallback.video,
@@ -90,7 +96,7 @@ export async function getMergedProjects(): Promise<ProjectRef[]> {
         ...project,
         name: content.name ?? project.name,
         status: content.status ?? project.status,
-        image: content.assets.heroImage || undefined,
+        image: content.assets.cardImage || content.assets.heroImage || undefined,
         video: content.assets.video || undefined,
         videoPoster: content.assets.videoPoster || undefined,
       };

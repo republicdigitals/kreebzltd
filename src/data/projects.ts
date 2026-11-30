@@ -67,6 +67,10 @@ export interface ProjectRenderView {
 export interface ProjectAssets {
   heroImage: string;
   heroImageLabel: string;
+  /** Listing-card picture (homepage + developments index); falls back to heroImage. */
+  cardImage: string;
+  /** Picture beside the spec sheet on the project page; falls back to heroImage. */
+  detailImage: string;
   video: string;
   videoPoster: string;
   /** Concept renders rotated in the compound explorer. */
@@ -80,6 +84,8 @@ export const FILE_PROJECT_ASSETS: Record<string, ProjectAssets> = {
   bourdillon: {
     heroImage: bourdillon.heroImage,
     heroImageLabel: bourdillon.heroImageLabel,
+    cardImage: "/images/bourdillon/facade-one.webp",
+    detailImage: "/images/bourdillon/facade-two.webp",
     video: "/videos/morphix/bourdillon-concept-wide.mp4",
     videoPoster: "/videos/morphix/bourdillon-concept-wide-poster.jpg",
     renders: [
